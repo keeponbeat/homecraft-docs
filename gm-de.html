@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT – GM-Handbuch</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-gm">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT – GM-Handbuch</h1><p class="tagline">Das Team-Fenster und die Aufgabenteilung zwischen KI und Menschen</p></div></div>
+    <nav class="doc-links"><a href="index.html">Alle Dokumente</a> · <a href="gm-ja.html">日本語版</a> · <a href="pdf/gm-de.pdf">PDF (zum Ausdrucken)</a></nav>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1>HOMECRAFT – GM-Handbuch</h1>
+  <p class="cover-sub">Das Team-Fenster und die Aufgabenteilung zwischen KI und Menschen</p>
+  <p class="cover-for">Für Testspieler und GMs (Stand 2026-12-05)</p>
+  <dl class="cover-urls">
+    <dt>HTML-Version (im Browser lesen)</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-de.html">https://keeponbeat.github.io/homecraft-docs/gm-de.html</a></dd>
+    <dt>Repository des Spiels</dt><dd><a href="https://github.com/keeponbeat/homecraft-roblox">https://github.com/keeponbeat/homecraft-roblox</a></dd>
+  </dl>
+  <p class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2>Inhalt</h2><ol><li><a href="#policy">Aufgabe der GMs und Arbeitsteilung zwischen KI und Menschen</a></li><li><a href="#become">GM werden (Einladung und Rechte)</a></li><li><a href="#alert">Neue Meldungen bemerken</a></li><li><a href="#open">Das Team-Fenster öffnen</a></li><li><a href="#detail">Den Inhalt lesen</a></li><li><a href="#assign">Übernehmen und lösen</a></li><li><a href="#go">Zum Ort reisen (［行く］)</a></li><li><a href="#replay">Bewegungen abspielen (［再生］)</a></li><li><a href="#events">Server-Ereignisse (die letzte Stunde)</a></li><li><a href="#notices">Mitteilungen veröffentlichen</a></li><li><a href="#cheats">Befehlsliste</a></li><li><a href="#audit">GM-Aktionsprotokoll</a></li><li><a href="#player">Was Spieler sehen</a></li><li><a href="#rules">Regeln</a></li><li><a href="#notyet">Werkzeuge, die es noch nicht gibt</a></li></ol></nav>
+  <main id="content"><section id="policy">
+<h2>Aufgabe der GMs und Arbeitsteilung zwischen KI und Menschen</h2>
+<p>GMs (Game Master) beantworten Nachrichten der Spieler („Ans Team schreiben“: Meinungen, Fehler, Fragen) und Meldungen (Betrug, Vandalismus, Cheaten, Ausnutzen von Bugs) und sorgen dafür, dass das Spiel ein sicherer Ort bleibt.</p>
+<p class="note">Hinweis: Die Spieloberfläche ist derzeit auf Japanisch. Bei Schaltflächen steht in dieser Anleitung zuerst der japanische Text, dann die Übersetzung, z. B. ［担当する］ (Übernehmen).</p>
+<div class="box">
+<p><strong>Grundsatz: Die GM-Arbeit übernimmt zuerst eine KI.</strong> Ein „KI-GM“ mit einem günstigen Modell wie Kimi reagiert als Erstes auf Meldungen und Nachrichten. Menschliche GMs übernehmen die Fälle, die die KI nicht lösen konnte.</p>
+</div>
+<h3>Fälle für menschliche GMs (Beispiele)</h3>
+<ul>
+<li><strong>Die KI war schon im Einsatz, aber dieselbe Person meldet sich innerhalb einer Woche wieder beim Team</strong> (ein Zeichen, dass die KI das Problem nicht gelöst hat)</li>
+<li>Entscheidungen über Strafen wie Kick oder Bann. Strafen gibt es erst nach Freigabe durch einen Menschen (auch einen eiligen Kick der KI prüft später ein Mensch)</li>
+<li>Fälle, die die KI als „nicht entscheidbar“ zurückstellt, oder bei denen die Aufzeichnungen nicht eindeutig sind</li>
+<li>Heikle Fälle mit Spielern unter 13 Jahren</li>
+<li>Löschanfragen und andere Fälle mit persönlichen Daten oder rechtlichen Fragen (übernimmt der Eigentümer)</li>
+</ul>
+<h3>Ablauf</h3>
+<ol class="flow">
+<li>Ein Spieler drückt im Einstellungsfenster auf „Ans Team schreiben“ oder „Melden“. Einer Meldung hängt der Server die Ereignisse der letzten Stunde an (Position, Inventar, Geld, Aktionen). Chat wird nicht angehängt</li>
+<li>Eindeutige Fälle (z. B. klar zu hohe Geschwindigkeit) werden allein durch Regeln protokolliert und behandelt</li>
+<li>Bei Fällen, die ein Urteil brauchen, rückt der KI-GM aus: Er liest die Aufzeichnungen, spricht bei Bedarf im Spiel mit den Spielern und schreibt seine Lösung in „Lösung“</li>
+<li>Meldet sich dieselbe Person innerhalb einer Woche wieder, ist eine Strafe nötig oder hat die KI den Fall zurückgestellt, geht er an einen menschlichen GM</li>
+<li>Der menschliche GM übernimmt, prüft und löst den Fall im Team-Fenster</li>
+</ol>
+<div class="box warn">
+<p><strong>Aktueller Stand (2026-12-05):</strong> Das System, das bei jedem Alarm einen KI-GM startet (Issue #66), ist noch nicht gebaut. <strong>Während der Testphase bearbeiten menschliche GMs alles direkt im Team-Fenster.</strong> Die Bedienung in dieser Anleitung bleibt auch später für menschliche GMs gleich.</p>
+</div>
+</section>
+
+<section id="become">
+<h2>GM werden (Einladung und Rechte)</h2>
+<p>Die GM-Liste kann nur der Eigentümer (der Ersteller des Spiels) im Tab 「GM 権限」 (GM-Rechte) des Team-Fensters ändern. Benutzername oder UserId eingeben und ［GM に招待］ (Als GM einladen) drücken. Neue GMs haben zuerst alle Rechte auf AUS; der Eigentümer schaltet die nötigen Rechte EIN.</p>
+<figure class="shot"><img src="img/gm/permissions.jpg" alt="Tab GM-Rechte" loading="lazy"><figcaption>Abb. 1　Tab 「GM 権限」 (GM-Rechte). Oben die GM-Liste mit 7 Rechten, unten das Protokoll der Rechteänderungen</figcaption></figure>
+<table>
+<thead><tr><th>Recht (Spaltenkopf)</th><th>Was es erlaubt</th></tr></thead>
+<tbody>
+<tr><td>通報・ポストを読む (Meldungen/Posts lesen)</td><td>Liste und Inhalt lesen; übernehmen, abgeben, als gelöst markieren, auf unbearbeitet zurücksetzen</td></tr>
+<tr><td>通報現場へ行く (Zum Ort der Meldung)</td><td>Mit ［行く］ (Hingehen) zum Ort einer Meldung reisen</td></tr>
+<tr><td>ポスト現場へ行く (Zum Ort des Posts)</td><td>Mit ［行く］ zum Ort reisen, von dem ein Post gesendet wurde</td></tr>
+<tr><td>イベントを閲覧する (Ereignisse ansehen)</td><td>Die angehängten Ereignisse der letzten Stunde (Server-Ereignisse) und die Wiedergabe ansehen</td></tr>
+<tr><td>お知らせの作成・投稿 (Mitteilungen)</td><td>Mitteilungen im Spiel schreiben, veröffentlichen, ändern, löschen</td></tr>
+<tr><td>チート一覧を閲覧する (Befehlsliste ansehen)</td><td>Die Liste der Chat-Befehle sehen</td></tr>
+<tr><td>チートコードを使う (Befehle benutzen)</td><td>Befehle benutzen (im Live-Spiel nur /height)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Änderungen an Rechten gelten sofort auf allen Servern (kein Neueinstieg nötig)</li>
+<li>Der Server prüft die Rechte. Aktionen ohne Recht werden abgelehnt – und auch diese Ablehnungen werden protokolliert</li>
+<li>Wird jemand als GM entfernt, gehen alle seine übernommenen Fälle zurück auf „unbearbeitet“. Sein Aktionsprotokoll bleibt erhalten</li>
+<li>Zum Entfernen ［外す］ (Entfernen) zweimal drücken (Schutz vor Fehlklicks)</li>
+</ul>
+</section>
+
+<section id="alert">
+<h2>Neue Meldungen bemerken</h2>
+<p>Kommt eine neue Meldung, erscheint bei allen GMs mit dem Recht „Meldungen/Posts lesen“ – egal auf welchem Server – ein großer Hinweis: Von rechts gleitet ein rot-blau blinkendes Blaulicht 🚨 herein, darunter 「通報が届きました！」 (Eine Meldung ist eingegangen!) und die Art. Dazu ertönt eine Polizeisirene.</p>
+<p>Bei einem Post („Ans Team schreiben“) erscheinen ein großer, schräger Brief ✉ und 「運営さんにご連絡です！」 (Nachricht ans Team!), mit einem Mail-Ton. Beide Texte stehen auch im Chat (nur auf dem eigenen Bildschirm).</p>
+<figure class="shot"><img src="img/gm/alert.jpg" alt="Hinweis bei neuer Meldung" loading="lazy"><figcaption>Abb. 2　Hinweis bei einer neuen Meldung (Art: Vandalismus)</figcaption></figure>
+</section>
+
+<section id="open">
+<h2>Das Team-Fenster öffnen</h2>
+<p>Die Schaltfläche ［運］ oben rechts öffnet das Team-Fenster. ［運］ sehen nur GMs. Das Team-Fenster liegt immer vor allen anderen Fenstern. Schließen mit ［×］ oben rechts.</p>
+<p>Oben gibt es 5 Tabs: <strong>運営（ポスト・通報）</strong> (Team: Posts und Meldungen), <strong>サーバーイベント</strong> (Server-Ereignisse), <strong>お知らせ</strong> (Mitteilungen), <strong>チートコード一覧</strong> (Befehlsliste) und <strong>GM 権限</strong> (GM-Rechte). Tabs ohne Recht werden nicht angezeigt.</p>
+<figure class="shot"><img src="img/gm/ops_list.jpg" alt="Liste im Team-Fenster" loading="lazy"><figcaption>Abb. 3　Tab „Posts und Meldungen“: links die Liste, rechts der Inhalt</figcaption></figure>
+<ul>
+<li>Mit ［通報］ (Meldungen) und ［運営ポスト］ (Posts) wechselt man die Liste</li>
+<li>Die drei Kästchen bei 「表示」 (Anzeigen) – 未対応 (unbearbeitet), 対応中 (in Bearbeitung), 解決済 (gelöst) – wählen, welche Fälle in der Liste stehen. Anfangs: unbearbeitet und in Bearbeitung</li>
+<li>▼▲ über der Zeit ändert die Sortierung (▼ = älteste zuerst, ▲ = neueste zuerst). Die Wahl wird pro GM gespeichert</li>
+<li>Meldungen haben Nummern wie <strong>R-12</strong>, Posts wie <strong>P-12</strong></li>
+</ul>
+</section>
+
+<section id="detail">
+<h2>Den Inhalt lesen</h2>
+<p>Ein Klick auf eine Zeile zeigt rechts den Inhalt: Nummer, Art, Zeit (echte Zeit und Spieldatum), Absender (UserId), Ziel (eine Person oder „Ort/Gegenstand“), Koordinaten, Server, Text und alle Personen, die zu dem Zeitpunkt auf dem Server waren.</p>
+<figure class="shot"><img src="img/gm/ops_detail.jpg" alt="Inhalt einer Meldung" loading="lazy"><figcaption>Abb. 4　Inhalt der Meldung R-1. Status „unbearbeitet“ mit ［担当する］ (Übernehmen), ［行く］ (Hingehen), ［再生］ (Wiedergabe)</figcaption></figure>
+<p>Ganz unten stehen der Status und die passenden Schaltflächen.</p>
+<table>
+<thead><tr><th>Status</th><th>Schaltflächen</th></tr></thead>
+<tbody>
+<tr><td>未対応 (unbearbeitet)</td><td>［担当する］ (Übernehmen), ［行く］ (Hingehen), ggf. ［再生］ (Wiedergabe)</td></tr>
+<tr><td>あなたが対応中 (du bearbeitest)</td><td>［担当を外れる］ (Abgeben), ［行く］, ［解決した］ (Gelöst)</td></tr>
+<tr><td>〇〇が対応中 (XY bearbeitet)</td><td>［行く］ (der Eigentümer zusätzlich ［担当を外す］ = Zuständigkeit entziehen)</td></tr>
+<tr><td>解決済 (gelöst, von wem, wann)</td><td>［行く］, ［未対応に戻す］ (Auf unbearbeitet zurücksetzen)</td></tr>
+</tbody>
+</table>
+<p>［行く］ steht absichtlich nur unter dem Inhalt und nicht in der Liste, damit man nicht aus Versehen auf einen anderen Server springt.</p>
+</section>
+
+<section id="assign">
+<h2>Übernehmen und lösen</h2>
+<ol class="flow">
+<li><strong>［担当する］ (Übernehmen)</strong> drücken. Der Status wird „du bearbeitest“, andere GMs sehen „XY bearbeitet“. Drücken zwei GMs gleichzeitig, gewinnt die zuerst angekommene Anfrage (der andere sieht „XY hat bereits übernommen“)</li>
+<li>Nachforschen (Server-Ereignisse, Wiedergabe, zum Ort reisen)</li>
+<li><strong>［解決した］ (Gelöst)</strong> öffnet einen Dialog für die Lösung. Beschreiben, was getan wurde, dann ［解決する］ (Lösen). Darf nicht leer sein, höchstens 1.000 Zeichen. Andere GMs lesen den Text, darum wird er vorher durch den Roblox-Filter geschickt</li>
+<li>Bei einem Fehlklick setzt <strong>［未対応に戻す］</strong> einen gelösten Fall zurück. Um einen Fall abzugeben: <strong>［担当を外れる］</strong></li>
+</ol>
+<div class="two">
+<figure class="shot"><img src="img/gm/ops_doing.jpg" alt="Du bearbeitest" loading="lazy"><figcaption>Abb. 5　Übernommen („du bearbeitest“)</figcaption></figure>
+<figure class="shot"><img src="img/gm/resolve_dialog.jpg" alt="Lösungsdialog" loading="lazy"><figcaption>Abb. 6　Lösungsdialog: die Lösung beschreiben</figcaption></figure>
+</div>
+<figure class="shot"><img src="img/gm/ops_done.jpg" alt="Gelöst" loading="lazy"><figcaption>Abb. 7　Gelöst: Lösungstext und ［行く］, ［未対応に戻す］, ［再生］</figcaption></figure>
+<ul>
+<li>Nur wer den Fall bearbeitet, kann ihn lösen (auch der Eigentümer muss ihn erst selbst übernehmen)</li>
+<li>Alle Schritte (übernehmen, lösen, zurücksetzen …) stehen im Verlauf „運営のしたこと“ (Aktionen des Teams)</li>
+<li>Gelöste Fälle werden ein Jahr nach der Lösung automatisch gelöscht. Offene Fälle werden nicht gelöscht</li>
+</ul>
+</section>
+
+<section id="go">
+<h2>Zum Ort reisen (［行く］)</h2>
+<p>［行く］ (Hingehen) bringt dich sofort auf den Server der Meldung (ohne Rückfrage). Ist die gemeldete Person noch da, landest du neben ihr; sonst an ihrem letzten Ort oder am Ort der Meldung. Auf demselben Server wirst du direkt versetzt.</p>
+<ul>
+<li>［行く］ bei Meldungen und bei Posts sind getrennte Rechte</li>
+<li>Auch ［行く］ wird im Team-Verlauf und im GM-Aktionsprotokoll festgehalten</li>
+<li>Der Sprung auf einen anderen Server lässt sich erst im veröffentlichten Spiel mit zwei Servern testen (in Studio wurde nur der Sprung innerhalb eines Servers geprüft)</li>
+</ul>
+</section>
+
+<section id="replay">
+<h2>Bewegungen abspielen (［再生］)</h2>
+<p>Bei Meldungen mit Aufzeichnung zeigt ［再生］ (Wiedergabe) die Bewegungen der letzten Stunde in 3D im Spiel. Das Team-Fenster verschwindet, und halbtransparente Figuren erscheinen nur auf deinem Bildschirm (andere sehen nichts).</p>
+<figure class="shot"><img src="img/gm/replay.jpg" alt="Wiedergabeleiste" loading="lazy"><figcaption>Abb. 8　Während der Wiedergabe: Die Leiste unten steuert Abspielen, Tempo, Zeit und Blickwinkel</figcaption></figure>
+<ul>
+<li>Farben: meldende Person = blau, gemeldete Person = rot, andere = grau</li>
+<li>Leiste unten: ［▶／II］, Tempo (×1, ×5, ×20, ×60), Zeitregler, ［視点］ (Blickwinkel: wem folgen), 「当事者のみ」 (nur Beteiligte), ［閉じる］ (Schließen)</li>
+<li>Positionen sind alle 5 Sekunden aufgezeichnet und gerade verbunden – also eine <strong>Schätzung</strong>. Gelände und Gebäude sind der <strong>heutige</strong> Stand (später Umgebautes sieht anders aus als damals)</li>
+<li>Weit entferntes Gelände ist eventuell nicht geladen. Dann zuerst mit ［行く］ hinreisen und danach abspielen</li>
+</ul>
+</section>
+
+<section id="events">
+<h2>Server-Ereignisse (die letzte Stunde)</h2>
+<p>Dieser Tab zeigt zeitlich geordnet die Ereignisse der letzten Stunde, die der im Tab „Posts und Meldungen“ gewählten Meldung angehängt sind: Betreten/Verlassen, Position alle 5 Sekunden, Inventaränderungen, Geldbewegungen und Aktionen (bauen, platzieren, aufheben, herstellen, kaufen/verkaufen, Land, Ausrüstung …). Chat ist nicht enthalten.</p>
+<figure class="shot"><img src="img/gm/events.jpg" alt="Server-Ereignisse" loading="lazy"><figcaption>Abb. 9　Tab „Server-Ereignisse“: 257 Einträge der Beteiligten von Meldung R-1</figcaption></figure>
+<ul>
+<li>„今選択されているメッセージの当事者のみに絞る“ (nur Beteiligte der gewählten Nachricht): nur meldende und gemeldete Person (anfangs EIN)</li>
+<li>UserId oder Namen eingeben und ［絞り込む］ (Filtern) drücken (oder Enter). Kästchen und Namensfilter gelten zusammen (UND)</li>
+<li>150 Zeilen pro Seite; mit ＜ ＞ oben blättern</li>
+<li>Rote Zeilen sind Aktionen, die der Server mangels Rechten abgelehnt hat (bei GMs wie bei normalen Spielern)</li>
+</ul>
+</section>
+
+<section id="notices">
+<h2>Mitteilungen veröffentlichen</h2>
+<p>In diesem Tab schreibt man Mitteilungen im Spiel (erscheinen im Anleitungsfenster unter „Mitteilungen des Teams“). ［新しく書く］ (Neu schreiben) drücken, die Art wählen, Titel und Text schreiben.</p>
+<figure class="shot"><img src="img/gm/notice_edit.jpg" alt="Mitteilung schreiben" loading="lazy"><figcaption>Abb. 10　Tab „Mitteilungen“: ein Beispiel der Art „Event“ (nicht veröffentlicht)</figcaption></figure>
+<ul>
+<li>4 Arten: 更新 (Update), イベント (Event), メンテナンス (Wartung), 大事なお知らせ (Wichtig)</li>
+<li>Titel bis 40, Text bis 2.000 Zeichen. <strong>Keine URLs</strong> (Roblox-Regel). Zurzeit <strong>nur auf Japanisch</strong> – deutschsprachige GMs schreiben Mitteilungen bitte zusammen mit dem Eigentümer</li>
+<li>Formatierung: „#“ am Zeilenanfang = Überschrift, **fett**, Farben wie [赤]…[/赤] (rot), [大]…[/大] (groß), [小]…[/小] (klein)</li>
+<li>Bis zu 3 Bilder über die Nummer eines bei Roblox hochgeladenen Bildes. Eine Zeile nur mit [画像1]–[画像3] zeigt dort das Bild</li>
+<li>Beginn und Ende in japanischer Zeit (JST). Leer = „sofort“ bzw. „unbegrenzt“</li>
+<li>Höchstens 50 Mitteilungen (ist es voll, werden die ältesten beendeten gelöscht)</li>
+</ul>
+<p>Vor dem Veröffentlichen immer mit <strong>［見え方を確かめる］</strong> (Vorschau) prüfen, wie es für Spieler aussieht, und erst dann <strong>［出す］</strong> (Veröffentlichen) drücken.</p>
+<figure class="shot"><img src="img/gm/notice_preview.jpg" alt="Vorschau der Mitteilung" loading="lazy"><figcaption>Abb. 11　Vorschau: So sehen Spieler die Mitteilung</figcaption></figure>
+</section>
+
+<section id="cheats">
+<h2>Befehlsliste</h2>
+<p>Die Liste der Chat-Befehle mit Schreibweise, Erklärung und wer sie benutzen darf.</p>
+<figure class="shot"><img src="img/gm/cheats.jpg" alt="Befehlsliste" loading="lazy"><figcaption>Abb. 12　Tab „Befehlsliste“</figcaption></figure>
+<ul>
+<li><strong>/height</strong>: legt die maximale Bauhöhe des Grundstücks fest, auf dem man steht (Recht „Befehle benutzen“; funktioniert auch im Live-Spiel)</li>
+<li><strong>/delete_record</strong>: löscht auf eine Löschanfrage hin Meldungen, Posts und Aufzeichnungen einer Person. <strong>Nur der Eigentümer.</strong> Zwei Schritte (zuerst wird angezeigt, was gelöscht wird, dann innerhalb von 60 Sekunden „confirm“). Nicht rückgängig zu machen</li>
+<li>Die übrigen Befehle (/mountain, /weather, /speed …) sind nur zum Testen in Studio und funktionieren im Live-Spiel nicht</li>
+</ul>
+</section>
+
+<section id="audit">
+<h2>GM-Aktionsprotokoll</h2>
+<p>Alles, was GMs tun und ansehen, wird protokolliert (Liste oder Inhalt angesehen, übernommen, gelöst, hingereist, Ereignisse angesehen, Mitteilung veröffentlicht, Befehl benutzt, mangels Rechten abgelehnt …). Der Eigentümer liest es im Tab „GM-Rechte“ unten unter ［GM の行動履歴］ (GM-Aktionsprotokoll), Tag für Tag.</p>
+<figure class="shot"><img src="img/gm/audit.jpg" alt="GM-Aktionsprotokoll" loading="lazy"><figcaption>Abb. 13　GM-Aktionsprotokoll (pro Tag in japanischer Zeit)</figcaption></figure>
+<p>GM-Aktionen erscheinen auch im Protokoll der Spieler (Server-Ereignisse) als „gm“-Aktion. Wer kein GM mehr ist, behält sein Protokoll.</p>
+</section>
+
+<section id="player">
+<h2>Was Spieler sehen</h2>
+<p>Spieler öffnen oben rechts das Zahnrad (Einstellungen) und drücken im Abschnitt „運営“ (Team) auf ［運営に送る］ (Ans Team schreiben) oder ［通報する］ (Melden).</p>
+<div class="two">
+<figure class="shot"><img src="img/gm/player_post.jpg" alt="Ans Team schreiben" loading="lazy"><figcaption>Abb. 14　Ans Team schreiben (Meinung/Wunsch, Fehler, Frage, Sonstiges)</figcaption></figure>
+<figure class="shot"><img src="img/gm/player_report.jpg" alt="Melden" loading="lazy"><figcaption>Abb. 15　Melden (Betrug, Vandalismus, Cheaten, Bug-Ausnutzung, Sonstiges)</figcaption></figure>
+</div>
+<table>
+<thead><tr><th></th><th>Ans Team schreiben</th><th>Melden</th></tr></thead>
+<tbody>
+<tr><td>Art</td><td>Meinung/Wunsch, Fehler, Frage, Sonstiges</td><td>Betrug, Vandalismus, Cheaten, Bug-Ausnutzung, Sonstiges</td></tr>
+<tr><td>Ziel</td><td>keins</td><td>eine Person auf demselben Server oder „Ort/Gegenstand“ (wo man gerade steht)</td></tr>
+<tr><td>Länge</td><td>Text bis 500 Zeichen</td><td>Kommentar bis 200 Zeichen (optional)</td></tr>
+<tr><td>Anzahl</td><td>5 pro Tag, 60 Sekunden Abstand</td><td>10 pro Tag, 60 Sekunden Abstand</td></tr>
+<tr><td>Angehängt</td><td>Zeit, Ort, Version, Spieldatum</td><td>Ereignisse der letzten Stunde und alle Personen auf dem Server</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Die gemeldete Person erfährt nichts von der Meldung</li>
+<li>Für Beleidigungen, Belästigung und Chat bitten wir Spieler, auch die Roblox-Meldefunktion zu nutzen (das Spiel speichert keinen Chat)</li>
+</ul>
+</section>
+
+<section id="rules">
+<h2>Regeln</h2>
+<ul>
+<li><strong>Inhalte von Meldungen (UserId, Namen, Texte, Aufzeichnungen) nie nach außen kopieren – nicht in Discord, nicht in soziale Netzwerke.</strong> Sie bleiben im Team-Fenster. Wer sich mit anderen GMs auf Discord abspricht, nennt nur die Nummer („bitte R-12 ansehen“)</li>
+<li>Niemals der gemeldeten Person oder anderen Spielern sagen, wer gemeldet hat</li>
+<li>Das Spiel speichert keinen Chat. Chat prüft man über Roblox selbst (Nur-Lese-Chat für Teammitglieder ab 18, sobald das Spiel einer Gruppe gehört)</li>
+<li>Auch Kinder unter 13 Jahren spielen. Im Spiel freundlich und einfach sprechen, nicht drängen, nicht beschuldigen</li>
+<li>Strafen (Kick, Bann) entscheiden Menschen. Grundlage sind die vom Server erstellten Aufzeichnungen – nicht allein der Text einer Meldung oder der Chat</li>
+<li>Die Lösung so beschreiben, dass andere GMs verstehen, was geprüft und getan wurde</li>
+<li>Löschanfragen an den Eigentümer (Murakami) weitergeben</li>
+</ul>
+</section>
+
+<section id="notyet">
+<h2>Werkzeuge, die es noch nicht gibt</h2>
+<ul>
+<li>Einsatz des KI-GMs (bei jedem Alarm wird eine KI gestartet; inklusive eiliger Kicks/Banns) – Issue #66</li>
+<li>Schaltflächen für Kick und Bann (das Team-Fenster hat sie noch nicht)</li>
+<li>GM-Befehle /give (Gegenstände geben) und /teleport toplayer (zu einer Person springen) – Issue #35</li>
+<li>Speicherung der Aufzeichnungen außerhalb des Spiels (Google Cloud) – Issues #1–#6</li>
+<li>Das Spiel einer Gruppe übertragen, damit Teammitglieder den Chat lesen können – Issue #27</li>
+<li>Bei Löschanfragen alle Daten einer Person löschen (Inventar, Land usw.) – Issue #26</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

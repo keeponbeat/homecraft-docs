@@ -1,0 +1,60 @@
+/* メンバー向け資料の上乗せ（guide.css は web/style.css の写し）。紙にも刷るので、いつも明るい色で */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #f4ecdc; --paper: #fffaf0; --ink: #2e2618; --muted: #7a6c55; --line: #e0d3b8;
+		--accent: #b5652b; --accent-soft: #f3dcc4; --head: #3b2f1e; --head-ink: #fbf3e2; --cell: #efe5d0;
+	}
+}
+.doc-links { font-size: 14px; }
+.doc-links a { color: #f3d3ae; }
+
+/* 表紙 */
+.cover { max-width: 1180px; margin: 24px auto 0; padding: 36px 40px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.cover-logo { width: 64px; height: 64px; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 36px; }
+.cover h1 { font-size: 34px; margin: 18px 0 4px; color: var(--head); }
+.cover-sub { font-size: 18px; margin: 0 0 18px; color: var(--muted); }
+.cover-for { font-weight: 600; }
+.cover-urls { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 18px 0; font-size: 15px; }
+.cover-urls dt { color: var(--muted); }
+.cover-urls dd { margin: 0; word-break: break-all; }
+.cover-urls a { color: var(--accent); }
+.cover-wip { font-size: 13px; color: var(--muted); }
+
+/* 写真 */
+figure.shot { margin: 14px 0; }
+figure.shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.web-note { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+/* 本文の小物（これから作るもの・GM） */
+main ul, main ol { margin: 6px 0; padding-left: 24px; }
+main li { margin: 2px 0; }
+.tag { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; vertical-align: middle; }
+.box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.box.warn { border-color: #d9a27a; background: #fbeadb; }
+.flow { counter-reset: step; list-style: none; padding-left: 0; }
+.flow > li { counter-increment: step; position: relative; padding-left: 34px; margin: 6px 0; }
+.flow > li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } .cover { margin: 12px; padding: 22px; } }
+
+/* 印刷（A4）：表紙で 1 ページ、目次は 1 段で、節は写真の途中で切らない */
+@page { size: A4; margin: 12mm 12mm 14mm; }
+@media print {
+	body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.site-header { display: none; }
+	.cover { box-shadow: none; border: none; margin: 0; padding: 40mm 6mm 0; min-height: 260mm; break-after: page; }
+	.cover h1 { font-size: 40px; }
+	.layout { display: block; padding: 0; max-width: none; }
+	.toc { position: static; box-shadow: none; break-after: page; }
+	.toc ol { columns: 2; }
+	main section { box-shadow: none; break-inside: auto; padding: 12px 16px; }
+	main h2, main h3, main h2 + p { break-after: avoid; }
+	/* これから作るもの・GM は、節ごとにページを改める（見出しだけがページの下に残らないように） */
+	.doc-roadmap main section + section, .doc-gm main section + section { break-before: page; }
+	figure.shot { break-inside: avoid; }
+	figure.shot img { max-height: 120mm; width: auto; max-width: 100%; }
+	.recipe, tr { break-inside: avoid; }
+	a { color: inherit; text-decoration: none; }
+	.cover-urls a { color: var(--accent); }
+}

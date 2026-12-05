@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT GM 業務マニュアル</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-gm">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT GM 業務マニュアル</h1><p class="tagline">運営画面の使い方と、AI と人の分担</p></div></div>
+    <nav class="doc-links"><a href="index.html">資料の一覧</a> · <a href="gm-de.html">Deutsche Version</a> · <a href="pdf/gm-ja.pdf">PDF（印刷用）</a></nav>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1>HOMECRAFT GM 業務マニュアル</h1>
+  <p class="cover-sub">運営画面の使い方と、AI と人の分担</p>
+  <p class="cover-for">テストプレイヤー・GM のみなさんへ（2026-12-05 版）</p>
+  <dl class="cover-urls">
+    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-ja.html">https://keeponbeat.github.io/homecraft-docs/gm-ja.html</a></dd>
+    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/keeponbeat/homecraft-roblox">https://github.com/keeponbeat/homecraft-roblox</a></dd>
+  </dl>
+  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#policy">GM の役目と、AI と人の分担</a></li><li><a href="#become">GM になる（招待と権限）</a></li><li><a href="#alert">届いたことに気づく</a></li><li><a href="#open">運営の窓を開く</a></li><li><a href="#detail">中身を読む</a></li><li><a href="#assign">担当する・解決する</a></li><li><a href="#go">現場へ行く（［行く］）</a></li><li><a href="#replay">動きを再生する（［再生］）</a></li><li><a href="#events">サーバーイベント（直前 1 時間の記録）</a></li><li><a href="#notices">お知らせを出す</a></li><li><a href="#cheats">チートコード一覧</a></li><li><a href="#audit">GM の行動履歴</a></li><li><a href="#player">プレイヤー側の画面</a></li><li><a href="#rules">守ること</a></li><li><a href="#notyet">まだない道具（これから作る物）</a></li></ol></nav>
+  <main id="content"><section id="policy">
+<h2>GM の役目と、AI と人の分担</h2>
+<p>GM（ゲームマスター）は、プレイヤーからの「運営に送る（ご意見・不具合・質問）」と「通報（詐欺・荒らし・ずる・バグの悪用）」に応え、ゲームの場を安全に保つ係です。</p>
+<div class="box">
+<p><strong>方針：GM の仕事は、まず AI が代わりに受け持ちます。</strong>Kimi などの安いモデルを使った「AI の GM」が、届いた通報や連絡に先に出動します。人の GM は、AI では片づかなかった件を受け持ちます。</p>
+</div>
+<h3>人の GM に回ってくる件（例）</h3>
+<ul>
+<li><strong>AI がいちど出動したのに、同じ人が 1 週間以内にまた運営に連絡してきた件</strong>（AI の対応で解決しなかったしるし）</li>
+<li>キック・BAN などの罰を決める件。罰は人が承認してから行います（急ぎで AI がキックした件も、あとで人が見直します）</li>
+<li>AI が「判断できない」と保留した件、記録だけでは白黒がつかない件</li>
+<li>13 歳未満のプレイヤーが関わる、気をつけて扱うべき件</li>
+<li>データの消去の依頼など、個人のデータや決まりに関わる件（オーナーが対応します）</li>
+</ul>
+<h3>流れ</h3>
+<ol class="flow">
+<li>プレイヤーが設定の窓から「運営に送る」か「通報する」を押す。通報には直前 1 時間の出来事（位置・持ち物・お金・操作）がサーバーで添えられる。会話は添えられない</li>
+<li>はっきりしたもの（明らかな速度違反など）は、ルールだけで記録・対応する</li>
+<li>判断が要るものに、AI の GM が出動する。記録を読み、必要ならゲームの中で話しかけ、対応を「解決方法」に書いて解決にする</li>
+<li>同じ人から 1 週間以内にまた連絡が来た、罰が要る、AI が保留した――という件が、人の GM に回る</li>
+<li>人の GM が、この運営の窓で担当し、調べ、解決する</li>
+</ol>
+<div class="box warn">
+<p><strong>いまの状態（2026-12-05）：</strong>AI の GM を警報のたびに出動させる仕組み（Issue #66）は、まだ作っていません。テストプレイの間は、<strong>人の GM がこの運営の窓で直接対応</strong>します。このマニュアルの操作は、AI の GM ができてからも人の GM がそのまま使います。</p>
+</div>
+</section>
+
+<section id="become">
+<h2>GM になる（招待と権限）</h2>
+<p>GM の名簿は、運営の窓の「GM 権限」タブで、オーナー（ゲームの作者）だけが変えられます。ユーザー名か UserId を入れて［GM に招待］を押すと GM になります。招待したばかりの GM は、権限が全部 OFF です。オーナーが、仕事に合わせてスイッチを ON にします。</p>
+<figure class="shot"><img src="img/gm/permissions.jpg" alt="GM 権限タブ" loading="lazy"><figcaption>図 1　「GM 権限」タブ。上が GM の名簿と 7 つの権限、下が権限を変えた記録</figcaption></figure>
+<table>
+<thead><tr><th>権限（表の見出し）</th><th>できること</th></tr></thead>
+<tbody>
+<tr><td>通報・ポストを読む</td><td>一覧と中身を読む。担当する・担当を外れる・解決した・未対応に戻す</td></tr>
+<tr><td>通報現場へ行く</td><td>通報の［行く］で現場へ移る</td></tr>
+<tr><td>ポスト現場へ行く</td><td>ポスト（運営に送る）の［行く］で、送った場所へ移る</td></tr>
+<tr><td>イベントを閲覧する</td><td>通報に添えた直前 1 時間の記録（サーバーイベント）と［再生］を見る</td></tr>
+<tr><td>お知らせの作成・投稿</td><td>ゲームの中のお知らせを書く・出す・直す・消す</td></tr>
+<tr><td>チート一覧を閲覧する</td><td>チャットに打つコマンドの一覧を見る</td></tr>
+<tr><td>チートコードを使う</td><td>コマンドを使う（本番で使えるのは /height だけ）</td></tr>
+</tbody>
+</table>
+<ul>
+<li>権限を変えると、どのサーバーにもすぐ効きます（入り直さなくてよい）</li>
+<li>権限はサーバーで確かめます。権限のない操作は断られ、その「断られた操作」も記録に残ります</li>
+<li>GM から外すと、その人が担当していた件は全部「未対応」に戻ります。その人の行動履歴は消えません</li>
+<li>外すときは［外す］を 2 回押します（押し間違えを防ぐため）</li>
+</ul>
+</section>
+
+<section id="alert">
+<h2>届いたことに気づく</h2>
+<p>新しい通報が届くと、「通報・ポストを読む」権限のある GM の画面に、どのサーバーにいても大きな知らせが出ます。右から赤と青に光るパトランプ 🚨 がすべって来て、「通報が届きました！」と種類が出ます。音はパトカーのサイレンです。</p>
+<p>運営に送る（ポスト）が届いたときは、傾いた大きなメール ✉ と「運営さんにご連絡です！」が出て、メールの届いた音が鳴ります。どちらも同じ文がチャットにも出ます（自分の画面だけ）。</p>
+<figure class="shot"><img src="img/gm/alert.jpg" alt="通報が届いたときの知らせ" loading="lazy"><figcaption>図 2　通報が届いたときの知らせ（種類：荒らし）</figcaption></figure>
+</section>
+
+<section id="open">
+<h2>運営の窓を開く</h2>
+<p>右上の［運］のボタンで、運営の窓が開きます。［運］は GM にだけ出ます。運営の窓は、いつもほかの窓より手前に出ます。閉じるときは右上の［×］です。</p>
+<p>上のタブは 5 つです：<strong>運営（ポスト・通報）</strong>・<strong>サーバーイベント</strong>・<strong>お知らせ</strong>・<strong>チートコード一覧</strong>・<strong>GM 権限</strong>。権限のないタブは出ません。</p>
+<figure class="shot"><img src="img/gm/ops_list.jpg" alt="運営の窓の一覧" loading="lazy"><figcaption>図 3　運営（ポスト・通報）タブ。左が一覧、右が中身</figcaption></figure>
+<ul>
+<li>［通報］［運営ポスト］で、どちらの一覧を見るか切り替えます</li>
+<li>「表示」の 3 つのチェックボックス（未対応・対応中・解決済）で、一覧に出す状態を選びます。はじめは未対応と対応中です</li>
+<li>時刻の上の ▼▲ で並びを変えます（▼＝古い順、▲＝新しい順）。選んだ並びは GM ごとに覚えます</li>
+<li>番号は、通報が <strong>R-数字</strong>、ポストが <strong>P-数字</strong> です</li>
+</ul>
+</section>
+
+<section id="detail">
+<h2>中身を読む</h2>
+<p>一覧の行を押すと、右に中身が出ます。番号・種類・時刻（現実の日時とゲームの日付）・送った人（UserId）・相手（人、または「場所・物」）・送った場所の座標・サーバー・本文・そのときサーバーにいた人の一覧が出ます。</p>
+<figure class="shot"><img src="img/gm/ops_detail.jpg" alt="通報の中身" loading="lazy"><figcaption>図 4　通報 R-1 の中身。状態は「未対応」で、［担当する］［行く］［再生］が出ている</figcaption></figure>
+<p>いちばん下に、状態と、その状態で使えるボタンが出ます。</p>
+<table>
+<thead><tr><th>状態</th><th>出るボタン</th></tr></thead>
+<tbody>
+<tr><td>未対応</td><td>［担当する］［行く］（記録があれば［再生］）</td></tr>
+<tr><td>あなたが対応中</td><td>［担当を外れる］［行く］［解決した］</td></tr>
+<tr><td>〇〇が対応中</td><td>［行く］（オーナーには［担当を外す］も）</td></tr>
+<tr><td>解決済（〇〇・日時）</td><td>［行く］［未対応に戻す］</td></tr>
+</tbody>
+</table>
+<p>［行く］は、押し間違えで別のサーバーへ移らないよう、一覧には置かず中身の下にだけあります。</p>
+</section>
+
+<section id="assign">
+<h2>担当する・解決する</h2>
+<ol class="flow">
+<li><strong>［担当する］</strong>を押す。状態が「あなたが対応中」になり、ほかの GM の一覧には「〇〇が対応中」と出る。2 人が同時に押したら、先に届いた方が担当になる（後の人には「〇〇が先に担当しています」）</li>
+<li>調べる（サーバーイベント・再生・現場へ行く）</li>
+<li><strong>［解決した］</strong>を押すと、解決方法を書くダイアログが出る。何をしたかを書いて［解決する］を押す（空ではだめ。1,000 字まで）。ほかの GM も読むので、Roblox の絞り込みにかけてから残る</li>
+<li>押し間違えたら、解決済の件は<strong>［未対応に戻す］</strong>で戻せる。自分の担当をやめるときは<strong>［担当を外れる］</strong></li>
+</ol>
+<div class="two">
+<figure class="shot"><img src="img/gm/ops_doing.jpg" alt="あなたが対応中" loading="lazy"><figcaption>図 5　担当した状態（あなたが対応中）</figcaption></figure>
+<figure class="shot"><img src="img/gm/resolve_dialog.jpg" alt="解決ダイアログ" loading="lazy"><figcaption>図 6　解決ダイアログ。解決方法を書く</figcaption></figure>
+</div>
+<figure class="shot"><img src="img/gm/ops_done.jpg" alt="解決済" loading="lazy"><figcaption>図 7　解決済。解決方法と、［行く］［未対応に戻す］［再生］</figcaption></figure>
+<ul>
+<li>解決にできるのは、担当している本人だけです（オーナーも、いちど外して自分で担当してから）</li>
+<li>担当・解決・戻すなど、したことはすべて「運営のしたこと」に残ります</li>
+<li>解決済の件は、解決から 1 年たつと自動で消えます。未対応・対応中の件は消えません</li>
+</ul>
+</section>
+
+<section id="go">
+<h2>現場へ行く（［行く］）</h2>
+<p>［行く］を押すと、すぐに通報のあったサーバーへ移ります（確かめのダイアログは出ません）。相手がまだいればその横に、いなければ相手のいた場所か通報の場所に立ちます。同じサーバーなら、その場で移ります。</p>
+<ul>
+<li>通報の［行く］とポストの［行く］は、別の権限です</li>
+<li>［行く］も「運営のしたこと」と GM の行動履歴に残ります</li>
+<li>ほかのサーバーへ移る動きは、公開したゲームで 2 台のサーバーがあるときに初めて確かめられます（Studio では同じサーバーの中の移動だけ確かめました）</li>
+</ul>
+</section>
+
+<section id="replay">
+<h2>動きを再生する（［再生］）</h2>
+<p>記録の付いた通報では、［再生］で、直前 1 時間の動きをゲームの中で 3D で見られます。運営の窓が隠れ、あなたの画面にだけ半透明の人形が出ます（ほかの人には見えません）。</p>
+<figure class="shot"><img src="img/gm/replay.jpg" alt="再生の帯" loading="lazy"><figcaption>図 8　再生中の画面。下の帯で、再生・速さ・時刻・視点を操作する</figcaption></figure>
+<ul>
+<li>人形の色：通報した人＝青、通報された人＝赤、ほかの人＝灰</li>
+<li>下の帯：［▶／II］、速さ（×1・×5・×20・×60）、時刻のつまみ、［視点］（だれを追うか）、「当事者のみ」、［閉じる］</li>
+<li>位置は 5 秒ごとの記録を直線でつないだ<strong>推定</strong>です。地形と建物は<strong>今の</strong>ものです（通報のあとに建て替えた所は当時と違います）</li>
+<li>遠い場所は地形が読み込まれていないことがあります。見えにくいときは、先に［行く］で現場へ行ってから再生します</li>
+</ul>
+</section>
+
+<section id="events">
+<h2>サーバーイベント（直前 1 時間の記録）</h2>
+<p>運営（ポスト・通報）のタブで選んでいる通報に添えた、直前 1 時間の出来事を時刻順に見るタブです。入った・出た、5 秒ごとの位置、持ち物の増減、お金の動き、操作（建てる・置く・拾う・クラフト・売り買い・土地・装備など）が並びます。会話は入っていません。</p>
+<figure class="shot"><img src="img/gm/events.jpg" alt="サーバーイベント" loading="lazy"><figcaption>図 9　サーバーイベントのタブ。通報 R-1 の当事者の記録 257 件</figcaption></figure>
+<ul>
+<li>「今選択されているメッセージの当事者のみに絞る」：通報した人と相手だけにする（はじめは ON）</li>
+<li>UserId か名前を入れて［絞り込む］（Enter でも）。チェックボックスと名前の絞りは両方に合う物だけが出ます</li>
+<li>150 行ずつのページです。上の ＜ ＞ でページを移ります</li>
+<li>赤い字の行は、権限が足りずにサーバーが断った操作です（GM でも一般のプレイヤーでも残ります）</li>
+</ul>
+</section>
+
+<section id="notices">
+<h2>お知らせを出す</h2>
+<p>ゲームの中のお知らせ（ガイドの窓の「運営からのお知らせ」）を書くタブです。［新しく書く］を押し、種類を選んで、題と本文を書きます。</p>
+<figure class="shot"><img src="img/gm/notice_edit.jpg" alt="お知らせを書く" loading="lazy"><figcaption>図 10　お知らせのタブ。種類「イベント」で見本を書いたところ（出してはいません）</figcaption></figure>
+<ul>
+<li>種類は 4 つ：更新・イベント・メンテナンス・大事なお知らせ</li>
+<li>題は 40 字、本文は 2,000 字まで。<strong>URL は書けません</strong>（Roblox の決まり）。いまは<strong>日本語だけ</strong>です</li>
+<li>飾り：行のはじめの「#」で見出し、**太字**、[赤]…[/赤] などの色、[大]…[/大]・[小]…[/小]</li>
+<li>画像は、Roblox にアップロードした画像の番号で 3 枚まで。1 行に [画像1]〜[画像3] と書くと、そこに出ます</li>
+<li>始まりと終わりの日時は日本時間。空なら「すぐ」「ずっと」です</li>
+<li>全部で 50 件まで（いっぱいなら、終わった物の古い方から消えます）</li>
+</ul>
+<p>出す前に、必ず<strong>［見え方を確かめる］</strong>で、プレイヤーにどう見えるかを確かめてから<strong>［出す］</strong>を押します。</p>
+<figure class="shot"><img src="img/gm/notice_preview.jpg" alt="お知らせの見え方" loading="lazy"><figcaption>図 11　［見え方を確かめる］で出した、プレイヤー側の見え方</figcaption></figure>
+</section>
+
+<section id="cheats">
+<h2>チートコード一覧</h2>
+<p>チャットに打つコマンドの一覧です。使い方・説明・だれが使えるかが出ます。</p>
+<figure class="shot"><img src="img/gm/cheats.jpg" alt="チートコード一覧" loading="lazy"><figcaption>図 12　チートコード一覧のタブ</figcaption></figure>
+<ul>
+<li><strong>/height</strong>：立っている土地の、建てられる高さの上限を決める（「チートコードを使う」権限。本番でも使える）</li>
+<li><strong>/delete_record</strong>：消去の依頼に応えて、その人の通報・ポスト・記録を消す。<strong>オーナーだけ</strong>。2 段階（1 回目で消す物を見せ、60 秒以内に confirm）。元に戻せません</li>
+<li>ほかのコマンド（/mountain・/weather・/speed など）は、Studio で試すとき専用で、本番では使えません</li>
+</ul>
+</section>
+
+<section id="audit">
+<h2>GM の行動履歴</h2>
+<p>GM がしたこと・見たことは、すべて記録に残ります（一覧や中身を見た、担当した、解決した、行った、イベントを見た、お知らせを出した、コマンドを使った、権限が足りず断られた、など）。オーナーは「GM 権限」タブの下の［GM の行動履歴］で、日ごとに読めます。</p>
+<figure class="shot"><img src="img/gm/audit.jpg" alt="GM の行動履歴" loading="lazy"><figcaption>図 13　GM の行動履歴（日本時間の日ごと）</figcaption></figure>
+<p>GM の操作は、プレイヤーの行動の記録（サーバーイベント）にも「gm 行動」として入ります。GM から外れても、行動履歴は消えません。</p>
+</section>
+
+<section id="player">
+<h2>プレイヤー側の画面</h2>
+<p>プレイヤーは、右上の歯車（設定）の「運営」の区切りから、［運営に送る］か［通報する］を押します。</p>
+<div class="two">
+<figure class="shot"><img src="img/gm/player_post.jpg" alt="運営に送る" loading="lazy"><figcaption>図 14　運営に送る（ご意見・ご要望／不具合／質問／その他）</figcaption></figure>
+<figure class="shot"><img src="img/gm/player_report.jpg" alt="通報する" loading="lazy"><figcaption>図 15　通報する（詐欺・荒らし・ずる・バグの悪用・その他）</figcaption></figure>
+</div>
+<table>
+<thead><tr><th></th><th>運営に送る</th><th>通報する</th></tr></thead>
+<tbody>
+<tr><td>種類</td><td>ご意見・ご要望／不具合／質問／その他</td><td>詐欺・荒らし・ずる・バグの悪用・その他</td></tr>
+<tr><td>相手</td><td>なし</td><td>同じサーバーの人、または「場所・物」（いま立っている所）</td></tr>
+<tr><td>字数</td><td>本文 500 字まで</td><td>ひとこと 200 字まで（なくてもよい）</td></tr>
+<tr><td>回数</td><td>1 日 5 件、続けて送るのは 60 秒あける</td><td>1 日 10 件、続けて送るのは 60 秒あける</td></tr>
+<tr><td>添える物</td><td>時刻・場所・版・ゲームの日付</td><td>直前 1 時間の出来事と、そのときサーバーにいた全員</td></tr>
+</tbody>
+</table>
+<ul>
+<li>通報された人には知らせません</li>
+<li>暴言・いやがらせ・会話のことは、Roblox の通報も使ってもらいます（ゲームは会話を記録しないため）</li>
+</ul>
+</section>
+
+<section id="rules">
+<h2>守ること</h2>
+<ul>
+<li><strong>通報の中身（UserId・名前・本文・記録）を、Discord や SNS などゲームの外に写さない。</strong>運営の窓の中だけに置きます。GM どうしの相談に Discord を使うときも、中身は写さず「R-12 を見てください」のように番号で伝えます</li>
+<li>だれが通報したかを、通報された人や他のプレイヤーに言わない</li>
+<li>ゲームは会話を記録しません。会話の確かめは、Roblox の仕組み（18 歳以上の運営メンバーの読むだけのチャット。ゲームをグループに移してから）を使います</li>
+<li>13 歳未満のプレイヤーも遊びます。ゲームの中で話しかけるときは、やさしい言葉で、急がせたり責めたりしない</li>
+<li>罰（キック・BAN）は人が決めます。記録（サーバーが付けた物）を根拠にし、通報の文や会話だけでは罰しません</li>
+<li>解決方法には、何を確かめ、何をしたかを、ほかの GM が読んでわかるように書きます</li>
+<li>データの消去の依頼が来たら、オーナー（村上）に回します</li>
+</ul>
+</section>
+
+<section id="notyet">
+<h2>まだない道具（これから作る物）</h2>
+<ul>
+<li>AI の GM の出動（警報のたびに AI を起こす。急ぐときのキック・BAN を含む）— Issue #66</li>
+<li>キック・BAN のボタン（いまは運営の窓にありません）</li>
+<li>GM のコマンド /give（物を渡す）と /teleport toplayer（人のところへ飛ぶ）— Issue #35</li>
+<li>行動の記録をゲームの外（Google Cloud）に残す仕組み — Issue #1〜#6</li>
+<li>ゲームをグループの持ち物にし、運営メンバーが会話を読めるようにする — Issue #27</li>
+<li>消去の依頼で、その人の全部のデータ（持ち物・土地など）を消す — Issue #26</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

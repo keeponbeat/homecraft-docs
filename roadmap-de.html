@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT – Was als Nächstes kommt</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-roadmap">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT – Was als Nächstes kommt</h1><p class="tagline">Geplante Funktionen mit Konzeptbildern</p></div></div>
+    <nav class="doc-links"><a href="index.html">Alle Dokumente</a> · <a href="roadmap-ja.html">日本語版</a> · <a href="pdf/roadmap-de.pdf">PDF (zum Ausdrucken)</a></nav>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1>HOMECRAFT – Was als Nächstes kommt</h1>
+  <p class="cover-sub">Geplante Funktionen mit Konzeptbildern</p>
+  <p class="cover-for">Für Testspieler und GMs (Stand 2026-12-05)</p>
+  <dl class="cover-urls">
+    <dt>HTML-Version (im Browser lesen)</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/roadmap-de.html">https://keeponbeat.github.io/homecraft-docs/roadmap-de.html</a></dd>
+    <dt>Repository des Spiels</dt><dd><a href="https://github.com/keeponbeat/homecraft-roblox">https://github.com/keeponbeat/homecraft-roblox</a></dd>
+  </dl>
+  <p class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2>Inhalt</h2><ol><li><a href="#about">Über dieses Dokument</a></li><li><a href="#town">Gelände und Städte neu gestalten</a></li><li><a href="#look">Werkzeuge und Gegenstände in 3D, Bewegungen der Figur</a></li><li><a href="#land">Regeln für Land und Haus</a></li><li><a href="#furniture">Möbel mit Funktionen</a></li><li><a href="#post">Post und Briefe</a></li><li><a href="#townland">Stadtgrundstücke und Wohnungen</a></li><li><a href="#shops">Offizielle Läden und Bank</a></li><li><a href="#trade">Handel zwischen Spielern und NPC-Händler</a></li><li><a href="#book">Abschriften, Gegenstandslexikon, leere Flaschen</a></li><li><a href="#moving">Das ganze Haus einpacken (Umzug)</a></li><li><a href="#play">Mehr Spielinhalte</a></li><li><a href="#ride">Fahrzeuge und Gepäck</a></li><li><a href="#ops">Werkzeuge für das Team</a></li><li><a href="#launch">Pflicht vor der Veröffentlichung</a></li><li><a href="#dropped">Gestrichen und zurückgestellt</a></li></ol></nav>
+  <main id="content"><section id="about">
+<h2>Über dieses Dokument</h2>
+<p>Hier steht, was in HOMECRAFT als Nächstes gebaut werden soll – in der geplanten Reihenfolge. Reihenfolge und Inhalt folgen der Überprüfung der noch nicht gebauten Ideen durch den Autor (Murakami) (Entscheidung 0123 vom 2026-11-09) und späteren Ergänzungen. Zu jedem Punkt steht die Nummer des GitHub-Issues.</p>
+<div class="box warn">
+<p><strong>Zu den Bildern:</strong> Die Bilder sind <strong>Konzeptbilder</strong>, die eine KI (Qwen-Image-Edit in ComfyUI) aus Bildschirmfotos des Spiels gemalt hat. Sie sollen die Stimmung zeigen und sehen anders aus als das fertige Spiel. Schriften und Formen in den Bildern sind nicht festgelegt.</p>
+</div>
+<h3>Der große Ablauf</h3>
+<ol class="flow">
+<li>Gelände und Städte neu gestalten (Größe, Sehenswürdigkeiten, Städte und Dörfer)</li>
+<li>Werkzeuge und Gegenstände in 3D, Bewegungen der eigenen Figur</li>
+<li>Land und Haus: Verkauf samt Bebauung, Zutrittsregeln und Schlösser, Freunde einladen, Möbel</li>
+<li>Stadt: Post, Stadtgrundstücke und Wohnungen, Läden und Bank, Handel</li>
+<li>Umzug und mehr Spielinhalte (Angeln, Kochen, Bambus, Fahrzeuge …)</li>
+<li>Pflichtaufgaben vor der Veröffentlichung (Protokolle, Regeln, Bezahlung, Gruppe)</li>
+</ol>
+</section>
+
+<section id="town">
+<h2>Gelände und Städte neu gestalten</h2>
+<p><span class="tag">als Erstes</span><span class="tag">#40, #41, #45–#51, #57, #59</span></p>
+<figure class="shot"><img src="img/roadmap/town.jpg" alt="Konzeptbild Stadt" loading="lazy"><figcaption>Konzeptbild: Städte und Dörfer, durch Wege verbunden</figcaption></figure>
+<p>Das jetzige Gelände ist ein Versuchsaufbau. Wenn es langweilig ist, hören Spieler schnell auf – deshalb wird es vor der Veröffentlichung auf jeden Fall neu gestaltet.</p>
+<ul>
+<li>Größe und Sehenswürdigkeiten festlegen und eine 2D-Gesamtkarte zeichnen (maßstäblicher Plan und Stimmungsbild)</li>
+<li>2D-Karten der Städte und Dörfer; jedes Grundstück liegt an einem Weg</li>
+<li>Ortstypische Inhalte wie Ruinen; in großen Wäldern Legenden oder Labyrinthe und Landmarken wie ein einzelner Baum auf dem Hügel</li>
+<li>Planung und Grafik pro Region → 3D in Houdini → in Roblox einbauen und die Systeme an die neue Karte anpassen</li>
+<li>Den Ablauf selbst als System festhalten (recherchieren → Regelbuch → 2D → Freigabe durch den Autor → 3D)</li>
+</ul>
+</section>
+
+<section id="look">
+<h2>Werkzeuge und Gegenstände in 3D, Bewegungen der Figur</h2>
+<p><span class="tag">#39, #38, #42–#44</span></p>
+<figure class="shot"><img src="img/roadmap/mine.jpg" alt="Konzeptbild Stollen" loading="lazy"><figcaption>Konzeptbild: Stollen mit Holzrahmen entlang der Decke und leuchtenden Steinen</figcaption></figure>
+<ul>
+<li>Werkzeuge und Gegenstände einzeln als 3D-Modelle (in der Hand, fallen gelassen, Schwungbewegung, getragene Ausrüstung)</li>
+<li>Bewegungen der eigenen Figur (Bewegung aus Text erzeugen, in Blender an den Roblox-Körper anpassen)</li>
+<li>Stollen: Rahmen der Decke folgen lassen, leuchtende Steine und Felsstruktur realistischer machen</li>
+</ul>
+</section>
+
+<section id="land">
+<h2>Regeln für Land und Haus</h2>
+<p><span class="tag">①–③</span><span class="tag">#14, #15, #16, #56</span></p>
+<ul>
+<li><strong>Land wird samt Bebauung verkauft</strong>: Beim Inserieren wird alles darauf fixiert; beim Kauf gehen Gebäude, Maschinen und sogar Truheninhalte an den Käufer</li>
+<li><strong>Die Grundsteuer fällt weg</strong> (Entscheidung 0122). Stattdessen wird Land von lange abwesenden Spielern zum Verkauf gestellt. Beim Kauf/Verkauf fallen 5 % Gebühr an</li>
+<li><strong>Die Zahl der Grundstücke wächst mit Erfahrung</strong>: anfangs 1. Erfahrung gibt es fürs Herstellen, Sammeln, Anbauen und Besiegen von Gegnern; jede Stufe schaltet ein weiteres Grundstück frei (Entscheidung 0126)</li>
+<li><strong>Zutrittsregeln</strong>: pro Grundstück öffentlich, nur Freunde oder privat. Truhen, Haustüren und Fabrikeingänge lassen sich abschließen</li>
+<li><strong>Freunde einladen und herholen</strong>: Freunde ins eigene Haus einladen und gemeinsam Zeit verbringen (das wichtigste Ziel des Spiels)</li>
+</ul>
+<p class="note">Der Abschnitt „Grundsteuer“ in der Spielvorstellung beschreibt das heutige Spiel. Mit dieser Änderung fällt er weg.</p>
+</section>
+
+<section id="furniture">
+<h2>Möbel mit Funktionen</h2>
+<p><span class="tag">⑤</span><span class="tag">#18</span></p>
+<figure class="shot"><img src="img/roadmap/furniture.jpg" alt="Konzeptbild Möbel" loading="lazy"><figcaption>Konzeptbild: Zimmer mit Lampe, abschließbarer Truhe und Tür</figcaption></figure>
+<ul>
+<li>Vom Team vorbereitete „Funktionsteile“ (Licht, Tür zum Öffnen, Sitzplatz, abschließbarer Behälter, Schild, Ton …) einbauen und einfach verdrahten (z. B. Schalter schaltet Licht)</li>
+<li>Im Spiel aus Brettern, Pfosten, Formen, Farben und Materialien Möbel bauen, als Entwurf speichern und verkaufen</li>
+<li>Eigenen Code können Spieler nicht schreiben</li>
+</ul>
+</section>
+
+<section id="post">
+<h2>Post und Briefe</h2>
+<p><span class="tag">⑥</span><span class="tag">#19, #29</span></p>
+<figure class="shot"><img src="img/roadmap/post_office.jpg" alt="Konzeptbild Post" loading="lazy"><figcaption>Konzeptbild: die Post in der Stadt</figcaption></figure>
+<ul>
+<li>„Ans Team schreiben“ wird zu einem Gebäude in der Stadt (Post). Post, offizieller Laden und Bank gibt es in jeder Stadt</li>
+<li>Danach Briefe auch an andere Spieler (nachdem Roblox-Textfilter und Altersregeln für Kommunikation geprüft sind)</li>
+</ul>
+</section>
+
+<section id="townland">
+<h2>Stadtgrundstücke und Wohnungen</h2>
+<p><span class="tag">⑦</span><span class="tag">#20, #58</span></p>
+<figure class="shot"><img src="img/roadmap/danchi.jpg" alt="Konzeptbild Wohnblock" loading="lazy"><figcaption>Konzeptbild: Wohnblock in der Stadt</figcaption></figure>
+<ul>
+<li>Einen Stadtplan erstellen und Stadtgrundstücke verkaufen (Läden, Plätze, Wege und Tore werden nicht verkauft)</li>
+<li>Wohnungen im Wohnblock verkaufen: Man kann ohne eigenes Land eine Wohnung kaufen und darin wohnen. Möbel darf man aufstellen, Wände und Böden nicht bauen. Eine Wohnung zählt als ein Grundstück</li>
+</ul>
+</section>
+
+<section id="shops">
+<h2>Offizielle Läden und Bank</h2>
+<p><span class="tag">⑧</span><span class="tag">#21, #61</span></p>
+<figure class="shot"><img src="img/roadmap/town_shops.jpg" alt="Konzeptbild Läden" loading="lazy"><figcaption>Konzeptbild: Straße mit Fitnessstudio, Friseur, Kleiderladen und Bank</figcaption></figure>
+<ul>
+<li>Fitnessstudio (8-Kopf-Körper, per Gamepass), Friseur (Frisuren), Kleiderladen (Kleidung), Immobilienbüro (Grundstücksbörse)</li>
+<li>Bank: Rivets für Robux kaufen</li>
+<li>Offizielle Läden verkaufen nur noch, was Anfänger brauchen; alles andere kaufen sie zu einem niedrigen Restpreis an. Gehandelt wird zwischen Spielern</li>
+</ul>
+</section>
+
+<section id="trade">
+<h2>Handel zwischen Spielern und NPC-Händler</h2>
+<p><span class="tag">⑨</span><span class="tag">#22</span></p>
+<figure class="shot"><img src="img/roadmap/trade.jpg" alt="Konzeptbild Handel" loading="lazy"><figcaption>Konzeptbild: Handel am Marktstand und ein NPC-Händler</figcaption></figure>
+<ul>
+<li>Handel: Die Waren werden erst verwahrt und dann getauscht – niemand kann mit der Ware der anderen Seite verschwinden. Alles wird protokolliert</li>
+<li>NPC-Händler: angestellt und in der Stadt oder im Gelände aufgestellt, verkaufen sie auch, wenn man nicht da ist</li>
+<li>Je nach Land und Alter ist der Tausch bezahlter Gegenstände nicht erlaubt; das Spiel folgt den Roblox-Regeln (PolicyService)</li>
+</ul>
+</section>
+
+<section id="book">
+<h2>Abschriften, Gegenstandslexikon, leere Flaschen</h2>
+<p><span class="tag">⑩</span><span class="tag">#23</span></p>
+<ul>
+<li>Magische Schriftrollen am Schreibpult abschreiben</li>
+<li>„Zum ersten Mal hergestellt!“ und ein Gegenstandslexikon, das sich mit Funden füllt</li>
+<li>Leere Flaschen; Feinschliff im Berg und an Bäumen, Felsen und Gras draußen</li>
+</ul>
+</section>
+
+<section id="moving">
+<h2>Das ganze Haus einpacken (Umzug)</h2>
+<p><span class="tag">⑪</span><span class="tag">#24</span></p>
+<figure class="shot"><img src="img/roadmap/moving.jpg" alt="Konzeptbild Umzug" loading="lazy"><figcaption>Konzeptbild: ein ganzes Haus ins Inventar packen</figcaption></figure>
+<p>Das eigene Haus komplett ins Inventar packen und auf ein anderes Grundstück umziehen. Was mit gefüllten Behältern, Maschinen und Kabeln passiert, wird vorher entschieden.</p>
+</section>
+
+<section id="play">
+<h2>Mehr Spielinhalte</h2>
+<p><span class="tag">⑫</span><span class="tag">#25, #64, #65, #62, #67, #60, #37, #30</span></p>
+<h3>Angeln neu gestalten (#64)</h3>
+<figure class="shot"><img src="img/roadmap/fishing.jpg" alt="Konzeptbild Angeln" loading="lazy"><figcaption>Konzeptbild: Angeln mit der Bambusrute</figcaption></figure>
+<p>Mit einer Bambusrute ohne Rolle auswerfen, locken, anschlagen und drillen. Reichweite nur so weit wie Rute und Schnur. Spielbar mit PC, Smartphone und Gamepad.</p>
+<h3>Mehr Bambus (#65)</h3>
+<figure class="shot"><img src="img/roadmap/bamboo.jpg" alt="Konzeptbild Bambuswald" loading="lazy"><figcaption>Konzeptbild: Bambuswald im Frühling mit Bambussprossen</figcaption></figure>
+<p>Bambussprossen im Frühling und Baumaterial aus Bambus.</p>
+<h3>Kochen und Sättigung (#62, #67)</h3>
+<figure class="shot"><img src="img/roadmap/cooking.jpg" alt="Konzeptbild Kochen" loading="lazy"><figcaption>Konzeptbild: Kochen mit Kochgeschirr und Feuer</figcaption></figure>
+<ul>
+<li>Eine Sättigungsanzeige unter der HP. Bei 0 geht man langsamer und kann nicht rennen</li>
+<li>Zum Kochen braucht man Kochgeschirr (Topf, Kochgeschirr fürs Lager, Pfanne) und Feuer (Lagerfeuer, Induktionsplatte). Das Essen entsteht im Gefäß und wird zum Mitnehmen auf Teller oder in leere Flaschen gefüllt</li>
+<li>Neue Gerichte wie Ketchup, Mayonnaise und Oyakodon</li>
+</ul>
+<h3>Schmuck (#60)</h3>
+<figure class="shot"><img src="img/roadmap/accessories.jpg" alt="Konzeptbild Schmuck" loading="lazy"><figcaption>Konzeptbild: Ring und Halskette</figcaption></figure>
+<p>Ringe, Halsketten usw. – eine Spezialität der Bergbaustadt. Wirkung und Herstellung werden vorher entschieden.</p>
+<h3>Blockhütte auf dem Gipfel (#37)</h3>
+<figure class="shot"><img src="img/roadmap/log_house.jpg" alt="Konzeptbild Blockhütte" loading="lazy"><figcaption>Konzeptbild: Blockhütte mit Terrassen im Erd- und Obergeschoss</figcaption></figure>
+<p>Die Hütte auf dem Gipfel wird größer, mit Tür zum Öffnen, Stühlen zum Sitzen und Terrassen in beiden Stockwerken.</p>
+<h3>Weiteres</h3>
+<ul>
+<li>Mehr saisonale Funde (#30), mehr Monster- und Sammelarten, neue Werkzeuge und Reparatur (#25)</li>
+<li>Bewegung und Geräusche des Förderkorbs im Schacht (#31)</li>
+</ul>
+</section>
+
+<section id="ride">
+<h2>Fahrzeuge und Gepäck</h2>
+<p><span class="tag">#53, #54, #55</span></p>
+<figure class="shot"><img src="img/roadmap/wagon.jpg" alt="Konzeptbild Pferdewagen" loading="lazy"><figcaption>Konzeptbild: zweispänniger Planwagen</figcaption></figure>
+<ul>
+<li>Pferdewagen: von 2 Pferden gezogen, mit viel Laderaum. Zwei Plätze (hinten nur Freunde). Treibstoff: Karotten</li>
+<li>Großer Rucksack: im Taschenplatz getragen, mehr Inventarplätze</li>
+<li>Festlegen, wie man Pferd und Hoverbike bekommt (Herstellen oder Laden, Preis)</li>
+</ul>
+</section>
+
+<section id="ops">
+<h2>Werkzeuge für das Team</h2>
+<p><span class="tag">#66, #35</span></p>
+<ul>
+<li>Einsatz des KI-GMs: Bei jedem Alarm wird eine KI gestartet. Strafen gibt es normalerweise erst nach Freigabe durch einen Menschen (siehe „GM-Handbuch“)</li>
+<li>GM-Befehle /give (Gegenstände geben) und /teleport toplayer (zu einer Person springen)</li>
+</ul>
+</section>
+
+<section id="launch">
+<h2>Pflicht vor der Veröffentlichung</h2>
+<ul>
+<li>Aufzeichnungen außerhalb des Spiels speichern (Google Cloud; Ereignisse pseudonym 10 Jahre, Zuordnungstabelle 2 Jahre nach dem letzten Spiel; kein Chat) (#1–#6)</li>
+<li>Bei Löschanfragen alle Daten der Person löschen (#26)</li>
+<li>Nutzungsbedingungen und Datenschutzerklärung überarbeiten und rechtlich prüfen lassen (auch Kinder unter 13 spielen) (#5)</li>
+<li>Das Spiel einer Roblox-Gruppe übertragen (#27)</li>
+<li>Einnahmen über Robux: Freischalten des 8-Kopf-Avatars (Gamepass) und Verkauf von Rivets. Keine Verkaufsmethoden, die Kinder unter Druck setzen</li>
+<li>Karte, Städte und Dörfer, Aussehen der Stollen, Bewegungen der Figur, Werkzeuge und Gegenstände in 3D (siehe oben)</li>
+</ul>
+</section>
+
+<section id="dropped">
+<h2>Gestrichen und zurückgestellt</h2>
+<h3>Gestrichen</h3>
+<ul>
+<li>Grundsteuer, Ladenflächen zur Miete in der Stadt, Vermietung und Verkauf von Immobilien, Musterhaus-Gelände (Entscheidung 0122)</li>
+<li>Gebäudeentwürfe als Immobilie verkaufen (ersetzt durch Verkauf samt Grundstück)</li>
+<li>Verarbeitungsfähigkeiten, Bezirke, Hochhäuser, Aufzüge, Baufirmen und Verträge, Taverne und Platz (Entscheidung 0075)</li>
+</ul>
+<h3>Zurückgestellt (#28)</h3>
+<ul>
+<li>3D-Modelle für Gebäude und Möbel importieren (erst prüfen, ob fremde Modelle im Spiel geladen werden können)</li>
+<li>Frisuren und Kleidung als Roblox-UGC verkaufen und im Laden anprobieren (zuerst Läden mit Team-Angebot)</li>
+<li>Abzeichen für Erfolge, Golfplatz, Pfeile und Feuerzauber im Wind</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

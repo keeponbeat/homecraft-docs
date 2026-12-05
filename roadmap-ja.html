@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT これから作るもの</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-roadmap">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT これから作るもの</h1><p class="tagline">実装予定と、コンセプトイメージ</p></div></div>
+    <nav class="doc-links"><a href="index.html">資料の一覧</a> · <a href="roadmap-de.html">Deutsche Version</a> · <a href="pdf/roadmap-ja.pdf">PDF（印刷用）</a></nav>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1>HOMECRAFT これから作るもの</h1>
+  <p class="cover-sub">実装予定と、コンセプトイメージ</p>
+  <p class="cover-for">テストプレイヤー・GM のみなさんへ（2026-12-05 版）</p>
+  <dl class="cover-urls">
+    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/roadmap-ja.html">https://keeponbeat.github.io/homecraft-docs/roadmap-ja.html</a></dd>
+    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/keeponbeat/homecraft-roblox">https://github.com/keeponbeat/homecraft-roblox</a></dd>
+  </dl>
+  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#about">この資料について</a></li><li><a href="#town">フィールドと街を作り直す</a></li><li><a href="#look">道具・アイテムの 3D と、キャラの動き</a></li><li><a href="#land">土地と家の決まり</a></li><li><a href="#furniture">機能のある家具</a></li><li><a href="#post">郵便局と手紙</a></li><li><a href="#townland">町の土地と、団地の部屋</a></li><li><a href="#shops">運営の店と銀行</a></li><li><a href="#trade">人どうしのトレードと NPC のベンダー</a></li><li><a href="#book">写本・アイテム辞典・空き瓶</a></li><li><a href="#moving">家ごとしまう（引っ越し）</a></li><li><a href="#play">遊びの広がり</a></li><li><a href="#ride">乗り物と荷物</a></li><li><a href="#ops">運営の道具</a></li><li><a href="#launch">公開の前に必ずやること</a></li><li><a href="#dropped">やめた物・保留の物</a></li></ol></nav>
+  <main id="content"><section id="about">
+<h2>この資料について</h2>
+<p>HOMECRAFT でこれから作る予定のものを、作る順番に並べました。順番と中身は、作者（村上）が決めた「まだ作っていない案の見直し」（決定 0123、2026-11-09）と、その後の追加の決定によります。それぞれの項目に、GitHub の Issue の番号を添えています。</p>
+<div class="box warn">
+<p><strong>絵について：</strong>この資料の絵は、ゲーム内の写真を元に、AI（ComfyUI の Qwen-Image-Edit）で描いた<strong>コンセプトイメージ</strong>です。雰囲気を伝えるための物で、実際のゲームの見た目とは違います。絵の中の字や形は、決まった物ではありません。</p>
+</div>
+<h3>大きな流れ</h3>
+<ol class="flow">
+<li>フィールドと街を作り直す（広さ・見どころ・町と村）</li>
+<li>道具とアイテムを 3D に、自分のキャラの動き</li>
+<li>土地と家：上の物ごと売る・出入りの決まりと鍵・友達を呼ぶ・家具</li>
+<li>町：郵便局・町の土地と団地の部屋・店と銀行・トレード</li>
+<li>引っ越し・遊びの広がり（釣り・料理・竹・乗り物など）</li>
+<li>公開の前に必ずやること（記録・規約・課金・グループ）</li>
+</ol>
+</section>
+
+<section id="town">
+<h2>フィールドと街を作り直す</h2>
+<p><span class="tag">いちばん先</span><span class="tag">#40・#41・#45〜#51・#57・#59</span></p>
+<figure class="shot"><img src="img/roadmap/town.jpg" alt="町のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：道でつながる町と村</figcaption></figure>
+<p>いまのフィールドは試しに作った物です。退屈な所が続くとすぐやめられてしまうので、公開の前に必ず作り直します。</p>
+<ul>
+<li>広さと見どころを決め、全体の 2D 地図（縮尺つきの設計図とイメージの絵）を描く</li>
+<li>町と村の 2D 地図。すべての区画が道に面する</li>
+<li>遺跡など、その場所ならではの遊び。広い森には言い伝えや迷路、丘の一本木などの目印</li>
+<li>地域ごとの設計とアート → Houdini で 3D → Roblox へ入れ、仕組みを新しい地図に合わせる</li>
+<li>町・見どころ・地形を作る流れそのものを仕組みにする（調べる → 決まり帳 → 2D → 作者の承認 → 3D）</li>
+</ul>
+</section>
+
+<section id="look">
+<h2>道具・アイテムの 3D と、キャラの動き</h2>
+<p><span class="tag">#39・#38・#42〜#44</span></p>
+<figure class="shot"><img src="img/roadmap/mine.jpg" alt="坑道のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：天井に沿う坑道の枠と、光る石</figcaption></figure>
+<ul>
+<li>道具とアイテムを、ひとつずつ 3D のモデルにする（手に持つ物・落とし物・振る動き・身に着ける物の見た目）</li>
+<li>自分のキャラの動き（文章から動きを作り、Blender で Roblox の体に合わせる）</li>
+<li>坑道：枠を天井に沿わせる、天井の光る石と岩の質感を本物らしく</li>
+</ul>
+</section>
+
+<section id="land">
+<h2>土地と家の決まり</h2>
+<p><span class="tag">①〜③</span><span class="tag">#14・#15・#16・#56</span></p>
+<ul>
+<li><strong>土地は上の物ごと売る</strong>：売り出すと上の物が全部固定され、買われたら建物・機械・チェストの中身まで持ち主ごと買い手へ渡る</li>
+<li><strong>固定資産税はやめる</strong>（決定 0122）。代わりに、長く来ない人の土地は売りに出す。売り買いには手数料 5%</li>
+<li><strong>持てる土地の枚数は経験値で増える</strong>：はじめは 1 枚。作る・採る・育てる・敵を倒すと経験値が入り、レベルが上がるごとに 2 枚、3 枚と増える（決定 0126）</li>
+<li><strong>出入りの決まり</strong>：土地ごとに パブリック・フレンドのみ・プライベート を選べる。チェスト・家のドア・工場の入口に鍵をかけられる</li>
+<li><strong>友達を招く・呼び寄せる</strong>：家にフレンドを呼んで、いっしょに時間を過ごす（このゲームのいちばんの目的）</li>
+</ul>
+<p class="note">紹介資料の「固定資産税」の節は、いまのゲームの説明です。この変更が入ると、なくなります。</p>
+</section>
+
+<section id="furniture">
+<h2>機能のある家具</h2>
+<p><span class="tag">⑤</span><span class="tag">#18</span></p>
+<figure class="shot"><img src="img/roadmap/furniture.jpg" alt="家具のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：明かり・鍵つきの入れ物・開け閉めする扉のある部屋</figcaption></figure>
+<ul>
+<li>運営が用意した「機能の部品」（明かり・開け閉めする扉・座れる所・鍵つきの入れ物・看板・音など）を組み込み、簡単な配線（スイッチで明かりがつく、など）でつなぐ</li>
+<li>ゲームの中で板・柱・形・色・材質を組み合わせて家具の形を作り、設計として保存して売れる</li>
+<li>プレイヤーが自由にコードを書くことはできません</li>
+</ul>
+</section>
+
+<section id="post">
+<h2>郵便局と手紙</h2>
+<p><span class="tag">⑥</span><span class="tag">#19・#29</span></p>
+<figure class="shot"><img src="img/roadmap/post_office.jpg" alt="郵便局のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：町の郵便局</figcaption></figure>
+<ul>
+<li>いまの「運営に送る」を、町の建物（郵便局）にする。郵便局・運営の販売店・銀行は、どの町にも置く</li>
+<li>そのあと、ほかのプレイヤーにも手紙を書けるようにする（Roblox の文字の絞り込みと、年齢による会話の決まりを確かめてから）</li>
+</ul>
+</section>
+
+<section id="townland">
+<h2>町の土地と、団地の部屋</h2>
+<p><span class="tag">⑦</span><span class="tag">#20・#58</span></p>
+<figure class="shot"><img src="img/roadmap/danchi.jpg" alt="団地のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：町の団地</figcaption></figure>
+<ul>
+<li>街の設計書を作り、町の土地を売る（店・広場・道・門は売らない）</li>
+<li>団地の部屋を分譲する：土地を買わなくても、部屋を買って住める。部屋の中には家具を置ける（壁や床は作れない）。部屋も持てる土地の枚数に数える</li>
+</ul>
+</section>
+
+<section id="shops">
+<h2>運営の店と銀行</h2>
+<p><span class="tag">⑧</span><span class="tag">#21・#61</span></p>
+<figure class="shot"><img src="img/roadmap/town_shops.jpg" alt="店のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：ジム・美容院・服屋・銀行の並ぶ通り</figcaption></figure>
+<ul>
+<li>ジム（8 頭身の体。ゲームパスで買う）、美容院（髪型）、服屋（服）、不動産屋（土地売買掲示板）</li>
+<li>銀行：Robux でリベットを買える</li>
+<li>運営の店が売るのは、はじめたばかりの人に要る物だけにする。それ以外の物は、安い処分の値段で買い取る。物の交易はプレイヤーどうしのトレードで</li>
+</ul>
+</section>
+
+<section id="trade">
+<h2>人どうしのトレードと NPC のベンダー</h2>
+<p><span class="tag">⑨</span><span class="tag">#22</span></p>
+<figure class="shot"><img src="img/roadmap/trade.jpg" alt="トレードのコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：屋台でのトレードと NPC のベンダー</figcaption></figure>
+<ul>
+<li>トレード：品物を預かってから入れ替えるので、片方だけ渡って持ち逃げされることがない。記録も残る</li>
+<li>NPC のベンダー：雇って町かフィールドに立たせると、留守のあいだも物を売ってくれる</li>
+<li>国や年齢によって有料の物の交換が許されない人がいるので、Roblox の決まり（PolicyService）に合わせる</li>
+</ul>
+</section>
+
+<section id="book">
+<h2>写本・アイテム辞典・空き瓶</h2>
+<p><span class="tag">⑩</span><span class="tag">#23</span></p>
+<ul>
+<li>魔法のスクロールを写本机で書き写せる</li>
+<li>「はじめてつくった！」と、アイテム辞典（見つけた物が載っていく）</li>
+<li>空き瓶。山の中の仕上げと、外の木・岩・草の仕上げ</li>
+</ul>
+</section>
+
+<section id="moving">
+<h2>家ごとしまう（引っ越し）</h2>
+<p><span class="tag">⑪</span><span class="tag">#24</span></p>
+<figure class="shot"><img src="img/roadmap/moving.jpg" alt="引っ越しのコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：家を丸ごと持ち物にしまう</figcaption></figure>
+<p>自分の家を丸ごと持ち物にしまって、別の土地へ引っ越せるようにします。中身の入った入れ物・機械・ケーブルをどうするかは、作る前に決めます。</p>
+</section>
+
+<section id="play">
+<h2>遊びの広がり</h2>
+<p><span class="tag">⑫</span><span class="tag">#25・#64・#65・#62・#67・#60・#37・#30</span></p>
+<h3>釣りの作り直し（#64）</h3>
+<figure class="shot"><img src="img/roadmap/fishing.jpg" alt="釣りのコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：竹の延べ竿で釣る</figcaption></figure>
+<p>竹の延べ竿（リールなし）で、投げる・誘う・合わせる・やり取りする。届くのは竿と糸の長さまで。PC・スマホ・ゲームパッドで遊べるようにします。</p>
+<h3>竹を広げる（#65）</h3>
+<figure class="shot"><img src="img/roadmap/bamboo.jpg" alt="竹林のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：春の竹林とタケノコ</figcaption></figure>
+<p>春のタケノコと、竹の建材。</p>
+<h3>料理と満腹度（#62・#67）</h3>
+<figure class="shot"><img src="img/roadmap/cooking.jpg" alt="料理のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：調理器具と火で料理する</figcaption></figure>
+<ul>
+<li>HP の下に満腹度。0 になると歩くのが遅くなり、走れなくなる</li>
+<li>調理には、調理器具（鍋・はんごう・フライパン）と火（焚火・IH ヒーター）が要る。できた料理は器具の中にでき、皿や空き瓶に盛り付けて持ち運ぶ</li>
+<li>ケチャップ・マヨネーズ・親子丼などの料理を足す</li>
+</ul>
+<h3>アクセサリー（#60）</h3>
+<figure class="shot"><img src="img/roadmap/accessories.jpg" alt="アクセサリーのコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：指輪と首飾り</figcaption></figure>
+<p>指輪・首飾りなど。鉱山の町の名物にします。効き目や作り方は、作る前に決めます。</p>
+<h3>山頂のログハウス（#37）</h3>
+<figure class="shot"><img src="img/roadmap/log_house.jpg" alt="ログハウスのコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：1 階と 2 階にテラスのあるログハウス</figcaption></figure>
+<p>山頂の山小屋を広くし、開け閉めできるドア・座れる椅子・1 階と 2 階のテラスを付けます。</p>
+<h3>そのほか</h3>
+<ul>
+<li>季節に採れる物を増やす（#30）、モンスターと採集の種類、新しい道具・修理（#25）</li>
+<li>縦穴のかごの動きと音（#31）</li>
+</ul>
+</section>
+
+<section id="ride">
+<h2>乗り物と荷物</h2>
+<p><span class="tag">#53・#54・#55</span></p>
+<figure class="shot"><img src="img/roadmap/wagon.jpg" alt="荷馬車のコンセプトイメージ" loading="lazy"><figcaption>コンセプトイメージ：2 頭立ての荷馬車</figcaption></figure>
+<ul>
+<li>荷馬車：馬 2 頭で引き、たくさんの荷物が入る。2 人乗り（後ろはフレンドだけ）。燃料はニンジン</li>
+<li>大きなカバン：鞄の欄に着けると、持てる荷物の枠が増える</li>
+<li>馬とホバーバイクの手に入れ方（クラフトか店か・値段）を決める</li>
+</ul>
+</section>
+
+<section id="ops">
+<h2>運営の道具</h2>
+<p><span class="tag">#66・#35</span></p>
+<ul>
+<li>AI の GM の出動：警報のたびに AI を起動して対応する。罰はふつう人が承認してから（くわしくは「GM 業務マニュアル」）</li>
+<li>GM のコマンド /give（物を渡す）と /teleport toplayer（人のところへ飛ぶ）</li>
+</ul>
+</section>
+
+<section id="launch">
+<h2>公開の前に必ずやること</h2>
+<ul>
+<li>行動の記録をゲームの外（Google Cloud）に残す（出来事は仮名で 10 年、だれかの対応表は最後に遊んでから 2 年。会話は記録しない）（#1〜#6）</li>
+<li>消去の依頼で、その人の全部のデータを消す（#26）</li>
+<li>利用規約とプライバシーの方針を書き直し、法律の面を専門家に確かめる（13 歳未満も遊ぶため）（#5）</li>
+<li>ゲームをグループの持ち物に移す（#27）</li>
+<li>お金の入り方を Robux でつなぐ：8 頭身のアバターの解放（ゲームパス）と、リベットの販売。子どもをせかす売り方はしない</li>
+<li>マップ・街と村・坑道の見た目・キャラの動き・道具とアイテムの 3D（上の各項目）</li>
+</ul>
+</section>
+
+<section id="dropped">
+<h2>やめた物・保留の物</h2>
+<h3>やめた</h3>
+<ul>
+<li>固定資産税、町のテナントと賃料、物件の賃貸と分譲、モデルルームの場所（決定 0122）</li>
+<li>建物の設計を不動産として売る（土地ごと売る形に置き換え）</li>
+<li>加工スキル、区画（地区）・ビル・エレベーター、建設業者と契約、酒場と広場（決定 0075）</li>
+</ul>
+<h3>保留（#28）</h3>
+<ul>
+<li>建物・家具の 3D モデルの取り込み（ほかの人のモデルをゲームの中で読み込めるか、確かめてから）</li>
+<li>髪型・服を Roblox の UGC で売り、店で試着する（まず運営が用意した物で店を開く）</li>
+<li>実績のバッジ、ゴルフ場、弓矢と炎の魔法を風で流す</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>
