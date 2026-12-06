@@ -52,20 +52,44 @@
 </section>
 <section id="s3">
 <h2>3. Wo du arbeitest (Studio)</h2>
+<p>Es gibt drei Places.</p>
+<ul><li>
+<strong>Dein eigener Place</strong> „HOMECRAFT テスト-&lt;dein GitHub-Name&gt;“: gehört der Gruppe, nur du benutzt ihn. Hier bringst du den Code deines Branches mit Rojo hinein und testest. Murakami legt ihn an (nachdem du deinen GitHub-Namen genannt hast).
+</li><li>
+<strong>Der gemeinsame Test-Place</strong> „HOMECRAFT テスト“: mit Team Create bearbeiten mehrere Leute gleichzeitig. Gemergten Code bringt Murakami hinein. Zusammen mit GMs spielt ihr das Spiel, das Murakami [veröffentlicht] hat.
+</li><li>
+<strong>Das Live-Spiel</strong> „HOMECRAFT“: nicht anfassen.
+</li></ul>
+<h3>Was du ändern willst – und wo</h3>
+<div class="table-wrap"><table><thead><tr><th>Was du ändern oder prüfen willst</th><th>Wo</th><th>Ablauf</th></tr></thead><tbody><tr><td>Code (<code>src/</code>) und Tests (<code>tests/</code>)</td><td>Dein eigener Place, mit Rojo verbunden</td><td>Branch → alle Tests → Pull Request</td></tr><tr><td>Lage von Objekten (Städte, Gebäude, Bäume, Felsen, Erzadern, Insekten usw.)</td><td>Die Platzierung im Code (<code>TownLayout</code>, <code>NatureLayout</code>, <code>MineLayout</code>, <code>WorldMap</code>, <code>MineProps</code> usw.), in deinem eigenen Place</td><td>Wie Code (Pull Request). Die Objekte setzt der Code beim Spielstart; im Workspace des Place liegt fast nichts</td></tr><tr><td>Kleine Geländeänderungen</td><td>Direkt im gemeinsamen Test-Place in Studio</td><td>In #gm schreiben, was du geändert hast. [Veröffentlichen] macht Murakami</td></tr><tr><td>Dinge, die nur im Place liegen (im Explorer alles, was Rojo nicht verwaltet: Lighting, StarterGui, SoundService, Objekte im Workspace usw.) und ihre Eigenschaften</td><td>Direkt im gemeinsamen Test-Place</td><td>Prüfe vorher, ob Code den Wert setzt (Lighting wird z. B. von <code>Weather</code> gesteuert und springt bei Play zurück – dann den Code ändern, Pull Request). Danach in #gm schreiben</td></tr><tr><td>Große Geländeänderungen (Form von Bergen, Flüssen, Küsten)</td><td>Die Houdini-Quelle (<code>houdini/</code>)</td><td>Erst in #gm mit Murakami absprechen (siehe „Wo das Gelände gespeichert ist“)</td></tr><tr><td>3D, Animationen, Bilder, Sound</td><td>Nach <code>assets/</code> legen und im eigenen Place testen</td><td>Im Pull Request eintragen, was hochgeladen werden soll. Hochladen tut Murakami (siehe 4.)</td></tr><tr><td>Webseite, Spielanleitung-Fenster</td><td><code>web/</code> (<code>ja.js</code> ist die Quelle)</td><td>Pull Request. <code>node tools/export_guide.mjs</code></td></tr><tr><td>Allein spielen und prüfen</td><td>Play im eigenen Place</td><td></td></tr><tr><td>Mit mehreren prüfen (Geben, PvP usw. – Spieler auf demselben Server)</td><td>Im eigenen Place [Test] → „Clients and Servers“ (2 oder mehr Spieler)</td><td></td></tr><tr><td>Speicher (DataStore), ob Daten nach dem Neuverbinden bleiben</td><td>Play im eigenen Place (echter Speicher, die Daten gehören nur zu deinem Spiel)</td><td></td></tr><tr><td>Nachrichten über Server hinweg (MessagingService)</td><td>Den eigenen Place [In Roblox veröffentlichen] und zwei Server betreten (mit maximal 1 Spieler pro Server landet der zweite auf einem anderen Server)</td><td></td></tr><tr><td>Echte Geräte (Handy), zusammen mit GMs</td><td>Das veröffentlichte gemeinsame Testspiel (in Roblox spielen)</td><td>Nach dem Merge, sobald Murakami es [veröffentlicht] hat</td></tr><tr><td>Das Live-Spiel</td><td>Nicht anfassen</td><td>Veröffentlichen tut nur Murakami (<code>docs/contributing/release.md</code>)</td></tr></tbody></table></div>
+<p><strong>Wo das Gelände gespeichert ist</strong>: Das Roblox-Gelände (<code>Workspace.Terrain</code>) steckt im Place und wird bei Roblox gespeichert (nicht im git; ältere Stände bleiben im Versionsverlauf des Place). Die Quelle des HOMECRAFT-Geländes ist Houdini (<code>houdini/world.hiplc</code>). Die exportierten Höhen- und Höhlendaten (<code>houdini/export/</code>) kommen mit <code>tools/terrain_import.luau</code> in den Test-Place. Dabei wird das ganze Gelände überschrieben – Gelände, das du im Test-Place von Hand geändert hast, verschwindet beim nächsten Import aus Houdini. Wenn du es in #gm notierst, kann es vor dem Import auch in Houdini übernommen werden.</p>
+<h3>So benutzt du deinen eigenen Place</h3>
+<ul><li>
+<strong>Anfangen</strong>: Öffne deinen Place in Studio, starte im Ordner des Repositorys <code>rojo serve default.project.json</code> und klicke im Rojo-Plugin auf [Connect].
+</li><li>
+<strong>Code aktualisieren</strong>: Erstelle den Branch vom neuesten main (siehe 6.) und verbinde Rojo neu.
+</li><li>
+<strong>Gelände und 3D-Vorlagen aktualisieren</strong> (wenn sich der gemeinsame Test-Place geändert hat): Öffne den gemeinsamen Test-Place, speichere ihn mit [Datei] → [Kopie herunterladen] (engl. „Download a Copy“), öffne die Kopie und überschreibe mit [Datei] → [In Roblox speichern unter] deinen eigenen Place. Öffne danach deinen Place und bring den Code deines Branches wieder mit Rojo hinein.
+</li><li>
+<strong>Mit echten Servern testen</strong>: Deinen eigenen Place darfst du [in Roblox veröffentlichen] (das gemeinsame Testspiel und das Live-Spiel veröffentlicht nur Murakami).
+</li><li>
+<strong>Solange du noch keinen eigenen Place hast</strong>: Lade eine Kopie des gemeinsamen Test-Place herunter, öffne sie mit [Datei] → [Aus Datei öffnen] und verbinde Rojo damit. In der Kopie laufen der Speicher und die Nachrichten zwischen Servern im Arbeitsspeicher; bei jedem Play fängt alles leer an.
+</li></ul>
+<h3>Regeln</h3>
 <ul><li>
 Das Live-Spiel (HOMECRAFT) <strong>öffnest und veröffentlichst du nicht</strong>. Veröffentlichen tut nur Murakami.
 </li><li>
-Öffne das Testspiel „HOMECRAFT テスト“ in Studio und speichere es mit [Datei] → [Kopie herunterladen] (engl. „Download a Copy“) <strong>als lokale Datei</strong>. Öffne diese Kopie mit [Datei] → [Aus Datei öffnen], starte im Ordner des Repositorys <code>rojo serve default.project.json</code> und klicke im Rojo-Plugin auf [Connect].
+Verbinde Rojo nicht mit dem gemeinsamen Test-Place (wegen Team Create kommen die Skripte deines Branches sofort bei allen an). Was in den von Rojo verwalteten Ordnern liegt (<code>ReplicatedStorage.Homecraft</code>, <code>ServerScriptService.Homecraft</code>, <code>StarterPlayerScripts</code>, <code>ServerStorage.HomecraftTests</code>), änderst du nicht von Hand in Studio (beim nächsten Rojo-Abgleich ist es weg).
 </li><li>
-Verbinde Rojo nicht mit dem gemeinsamen Testspiel selbst (wenn mehrere verbinden, überschreibt jeder die Skripte der anderen mit seinem Branch).
+Tests und Claudes <code>execute_luau</code> laufen in deinem eigenen Place, nicht im gemeinsamen Test-Place (Tests verändern den Place kurzzeitig und stören die anderen, die gerade mitarbeiten).
 </li><li>
-Wenn du im Testspiel Gelände oder platzierte Objekte änderst (das läuft nicht über Pull Requests, weil es kein Code ist), schreib in Discord in #gm, was du geändert hast.
+Die „HOMECRAFT テスト-&lt;Name&gt;“ der anderen kannst du öffnen, fass sie aber nicht an.
 </li><li>
-Wenn du Testobjekte ins Testspiel legst, beginne ihren Namen mit <code>_</code> (sie werden beim Release automatisch entfernt; <code>docs/contributing/release.md</code>).
+Wenn du im gemeinsamen Test-Place etwas änderst (das läuft nicht über Pull Requests), schreib in Discord in #gm, was du geändert hast.
 </li><li>
-Der Speicher (DataStore) des Testspiels ist vom Live-Spiel getrennt. Wenn du zum Testen Geld oder Gegenstände vermehrst, hat das keine Folgen für das Live-Spiel.
+Wenn du Testobjekte in den gemeinsamen Test-Place legst, beginne ihren Namen mit <code>_</code> (sie werden beim Release automatisch entfernt; <code>docs/contributing/release.md</code>).
 </li><li>
-In deiner lokalen Kopie laufen der Speicher und die Nachrichten zwischen Servern im Arbeitsspeicher. Bei jedem Play fängt alles leer an (Geld und Gegenstände fügst du mit den Debug-Werkzeugen von Studio hinzu).
+Der Speicher (DataStore) ist pro Spiel getrennt. Wenn du in deinem Place Geld oder Gegenstände vermehrst, hat das keine Folgen für andere oder das Live-Spiel.
 </li></ul>
 </section>
 <section id="s4">
@@ -112,7 +136,7 @@ Im Code stehen keine IDs direkt, sondern die Namen aus der Liste (<code>Replicat
 </li><li>
 <strong>Zu Roblox hochladen tut nur Murakami</strong> (als Eigentum der Gruppe; Animationen und Sounds laufen nur, wenn sie dem Besitzer des Spiels, also der Gruppe, gehören. Eine Animation in Privatbesitz lief im Testspiel nicht einmal mit Play in Studio). Schreib im Pull Request, was hochgeladen werden soll, und schalte [Allow edits by maintainers] ein. Murakami lädt es hoch und ergänzt die ID-Liste in deinem Branch.
 </li><li>
-Lokal testen: Bilder und Sounds mit <code>asphalt sync studio</code> (vor dem Commit zurücksetzen). 3D importierst du mit [3D importieren] in deine lokale Kopie, Animationen testest du mit einer vorläufigen ID, die du selbst hochgeladen hast (nicht in den Code schreiben, sondern in den Pull Request).
+Lokal testen: Bilder und Sounds mit <code>asphalt sync studio</code> (vor dem Commit zurücksetzen). 3D importierst du mit [3D importieren] in deinen eigenen Place, Animationen testest du mit einer vorläufigen ID, die du selbst hochgeladen hast (nicht in den Code schreiben, sondern in den Pull Request).
 </li><li>
 Bilder und 3D lassen sich nicht mergen. Bearbeitet nicht zu zweit dieselbe Datei. Schreib vorher in Discord in #gm „Ich bearbeite …“ (<code>git lfs lock</code> braucht Schreibrechte und geht aus einem Fork nicht).
 </li></ul>

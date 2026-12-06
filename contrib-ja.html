@@ -52,20 +52,44 @@
 </section>
 <section id="s3">
 <h2>3. 作業する場所（Studio）</h2>
+<p>プレイスは 3 つあります。</p>
+<ul><li>
+<strong>自分のプレイス</strong>「HOMECRAFT テスト-&lt;あなたの GitHub の名前&gt;」：グループの持ち物で、あなただけが使う。ブランチのコードを Rojo で入れて試す。村上が作る（GitHub の名前を伝えたあと）
+</li><li>
+<strong>共有のテスト用のプレイス</strong>「HOMECRAFT テスト」：Team Create（チーム作成）で、何人かで同時に直す。マージしたコードは村上が入れる。GM と一緒に遊ぶのは、村上が［公開］したこのゲーム
+</li><li>
+<strong>本番</strong>「HOMECRAFT」：触らない
+</li></ul>
+<h3>何を直したいとき、どこを触るか</h3>
+<div class="table-wrap"><table><thead><tr><th>直したい・確かめたいもの</th><th>触る場所</th><th>流れ</th></tr></thead><tbody><tr><td>コード（<code>src/</code>）・テスト（<code>tests/</code>）</td><td>自分のプレイスに Rojo をつなぐ</td><td>ブランチ → 全部のテスト → プルリク</td></tr><tr><td>置き物の場所（町・建物・木・岩・鉱床・虫など）</td><td>コードの中の配置（<code>TownLayout</code>・<code>NatureLayout</code>・<code>MineLayout</code>・<code>WorldMap</code>・<code>MineProps</code> など）を、自分のプレイスで直す</td><td>コードと同じ（プルリク）。置き物はゲームが始まるときにコードが置くので、プレイスの Workspace にはほとんど何もない</td></tr><tr><td>地形の小さな直し</td><td>共有のテスト用のプレイスを Studio で開いて直接直す</td><td>#gm に何を直したかを書く。［公開］は村上</td></tr><tr><td>プレイスの中にしかない物（エクスプローラーで Rojo が受け持たない所：Lighting・StarterGui・SoundService・Workspace の物など）とそのプロパティ</td><td>共有のテスト用のプレイスで直接直す</td><td>先に、コードがその値を決めていないかを確かめる（Lighting は <code>Weather</code> などのコードが動かすので、Play で戻る。そのときはコードを直してプルリク）。直したら #gm に書く</td></tr><tr><td>地形の大きな直し（山・川・海岸の形）</td><td>Houdini の元（<code>houdini/</code>）</td><td>#gm で村上に相談してから（下の「地形の保存場所」）</td></tr><tr><td>3D・動き・画像・音</td><td><code>assets/</code> に置き、自分のプレイスで試す</td><td>プルリクに「上げる物」を書く。Roblox に上げるのは村上（下の 4.）</td></tr><tr><td>サイト・遊び方の窓</td><td><code>web/</code>（<code>ja.js</code> が正本）</td><td>プルリク。<code>node tools/export_guide.mjs</code></td></tr><tr><td>1 人で遊んで確かめる</td><td>自分のプレイスで Play</td><td></td></tr><tr><td>何人かで確かめる（渡す・PvP など、同じサーバーの中の人どうし）</td><td>自分のプレイスで［テスト］→「クライアントとサーバー」（2 人以上）</td><td></td></tr><tr><td>置き場所（DataStore）・抜けて入り直してもデータが残るか</td><td>自分のプレイスで Play（本物の置き場所。データは自分のゲームだけの物）</td><td></td></tr><tr><td>サーバーをまたぐお知らせ（MessagingService）</td><td>自分のプレイスを［Roblox に公開］し、2 つのサーバーに入る（ゲームの最大人数を 1 にすると、2 人目は別のサーバーに入る）</td><td></td></tr><tr><td>スマホなど本物の端末・GM と一緒に</td><td>公開してある共有のテスト用のゲーム（Roblox で遊ぶ）</td><td>マージのあと、村上が［公開］してから</td></tr><tr><td>本番のゲーム</td><td>触らない</td><td>公開は村上だけ（<code>docs/contributing/release.md</code>）</td></tr></tbody></table></div>
+<p><strong>地形の保存場所</strong>：Roblox の地形（<code>Workspace.Terrain</code>）は、プレイスの中に入って Roblox に保存される（git には入らない。前の版はプレイスの版の履歴に残る）。HOMECRAFT の地形の元は Houdini（<code>houdini/world.hiplc</code>）で、書き出した高さと穴のデータ（<code>houdini/export/</code>）を <code>tools/terrain_import.luau</code> でテスト用のプレイスに入れる。入れ直すと地形は全部上書きされるので、テスト用のプレイスで手で直した地形は、次に Houdini から入れ直したときに消える。手で直したら #gm に書いておけば、入れ直す前に Houdini 側にも反映できる</p>
+<h3>自分のプレイスの使い方</h3>
+<ul><li>
+<strong>始める</strong>：Studio で自分のプレイスを開き、リポジトリのフォルダで <code>rojo serve default.project.json</code> → Studio の Rojo プラグインで［Connect］
+</li><li>
+<strong>コードを新しくする</strong>：いちばん新しい main からブランチを作り（下の 6.）、Rojo でつなぎ直す
+</li><li>
+<strong>地形や 3D の型を新しくする</strong>（共有のテスト用のプレイスが変わったとき）：共有のテスト用のプレイスを開き、［ファイル］→［コピーをダウンロード］で写す。写しを開き、［ファイル］→［名前を付けて Roblox に保存］で自分のプレイスに上書きする。そのあと自分のプレイスを開き、Rojo でブランチのコードを入れ直す
+</li><li>
+<strong>本物のサーバーで試す</strong>：自分のプレイスは［Roblox に公開］してよい（共有のテスト用のゲームと本番の公開は村上だけ）
+</li><li>
+<strong>自分のプレイスがまだないあいだ</strong>：共有のテスト用のプレイスを［コピーをダウンロード］で写し、［ファイルから開く］でその写しに Rojo をつないでよい。写しの中では置き場所とサーバーをまたぐお知らせがメモリになり、Play のたびに空から始まる
+</li></ul>
+<h3>決まり</h3>
 <ul><li>
 本番のゲーム（HOMECRAFT）は<strong>開かない・公開しない</strong>。公開は村上だけがする
 </li><li>
-テスト用のゲーム「HOMECRAFT テスト」を Studio で開き、［ファイル］→［コピーをダウンロード］で<strong>手元にファイルとして写す</strong>。［ファイルから開く］でその写しを開いて、リポジトリのフォルダで <code>rojo serve default.project.json</code> → Studio の Rojo プラグインで［Connect］
+共有のテスト用のプレイスに Rojo をつながない（Team Create なので、つないだ人のブランチのスクリプトがすぐ全員に届く）。Rojo が受け持つフォルダ（<code>ReplicatedStorage.Homecraft</code>・<code>ServerScriptService.Homecraft</code>・<code>StarterPlayerScripts</code>・<code>ServerStorage.HomecraftTests</code>）の物は Studio で手で直さない（次に Rojo で入れると消える）
 </li><li>
-共有のテスト用のゲームに Rojo をつながない（何人もつなぐと、自分のブランチのスクリプトで互いに上書きする）
+テストと Claude の <code>execute_luau</code> は、自分のプレイスで流す。共有のテスト用のプレイスでは流さない（テストはプレイスの中身を一時的に動かすので、一緒にいる人に響く）
 </li><li>
-テスト用のゲームで地形や置き物を直したときは（コード以外はプルリクを通らないので）、Discord の #gm に何を直したかを書く
+ほかの人の「HOMECRAFT テスト-&lt;名前&gt;」は開けるが、触らない
 </li><li>
-テスト用のゲームに試しの物を置くときは、名前の頭を <code>_</code> にする（リリースのとき自動で外れる。<code>docs/contributing/release.md</code>）
+共有のテスト用のプレイスで直したときは（プルリクを通らないので）、Discord の #gm に何を直したかを書く
 </li><li>
-テスト用のゲームの置き場所（DataStore）は本番と別。試しにお金や持ち物を増やしても本番には響かない
+共有のテスト用のプレイスに試しの物を置くときは、名前の頭を <code>_</code> にする（リリースのとき自動で外れる。<code>docs/contributing/release.md</code>）
 </li><li>
-手元の写しの中では、置き場所とサーバーをまたぐお知らせがメモリになる。Play のたびに空から始まる（お金や持ち物は、Studio のデバッグの道具で足す）
+置き場所（DataStore）はゲームごとに別。自分のプレイスでお金や持ち物を増やしても、ほかの人と本番には響かない
 </li></ul>
 </section>
 <section id="s4">
@@ -112,7 +136,7 @@ Roblox に上げる形のファイル（.glb・KeyframeSequence の .rbxmx・.pn
 </li><li>
 <strong>Roblox に上げるのは村上だけ</strong>（グループの持ち物として。アニメーションと音は、ゲームの持ち主＝グループの物でないと動かない。個人の持ち物の動きは、テスト用のゲームでは Studio の Play でも動かなかった）。プルリクに「上げる物」を書き、［Allow edits by maintainers］をオンにする。村上が上げて、ID の一覧をあなたのブランチに足す
 </li><li>
-手元で試す：画像と音は <code>asphalt sync studio</code>（コミットの前に戻す）。3D は手元の写しに［3D をインポート］、動きは自分の持ち物として上げた仮の ID で（コードには書かない。プルリクに書く）
+手元で試す：画像と音は <code>asphalt sync studio</code>（コミットの前に戻す）。3D は自分のプレイスに［3D をインポート］、動きは自分の持ち物として上げた仮の ID で（コードには書かない。プルリクに書く）
 </li><li>
 絵や 3D はマージできない。同じファイルを 2 人で触らない。触る前に、Discord の #gm に「〇〇を直す」と書く（<code>git lfs lock</code> は書き込みの権限が要るので、フォークからは使えない）
 </li></ul>
