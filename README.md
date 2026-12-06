@@ -1,7 +1,7 @@
 # HOMECRAFT docs
 
-HOMECRAFT（Roblox）のテストプレイヤーと GM のための資料です（日本語・ドイツ語）。
-Dokumente für Testspieler und GMs von HOMECRAFT (Japanisch/Deutsch).
+HOMECRAFT（Roblox）のテストプレイヤー・GM・コントリビューターのための資料です（日本語・ドイツ語）。
+Dokumente für Testspieler, GMs und Contributors von HOMECRAFT (Japanisch/Deutsch).
 
 https://keeponbeat.github.io/homecraft-docs/
 

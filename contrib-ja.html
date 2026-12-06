@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT に参加する人へ</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-contrib">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT に参加する人へ</h1><p class="tagline">コントリビューター兼 GM の入り方と、Claude と一緒に作る進め方</p></div></div>
+    <nav class="doc-links"><a href="index.html">資料の一覧</a> · <a href="contrib-de.html">Deutsche Version</a> · <a href="pdf/contrib-ja.pdf">PDF（印刷用）</a></nav>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1>HOMECRAFT に参加する人へ</h1>
+  <p class="cover-sub">コントリビューター兼 GM の入り方と、Claude と一緒に作る進め方</p>
+  <p class="cover-for">コントリビューター兼 GM のみなさんへ（2026-12-07 版）</p>
+  <dl class="cover-urls">
+    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-ja.html">https://keeponbeat.github.io/homecraft-docs/contrib-ja.html</a></dd>
+    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+  </dl>
+  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#s1">チームへの入り方</a></li><li><a href="#s2">用意するもの</a></li><li><a href="#s3">作業する場所（Studio）</a></li><li><a href="#s4">Claude との進め方</a></li><li><a href="#s5">Claude が使う書類</a></li><li><a href="#s6">プルリクの出し方</a></li><li><a href="#s7">GM の仕事</a></li><li><a href="#s8">画像・3D を作る（グラフィックボードがある人）</a></li></ol></nav>
+  <main id="content"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>（こちらが正本）</p><p>HOMECRAFT（Roblox）を、村上と一緒に作る人のための案内です。ドイツ語は <code>CONTRIBUTING.de.md</code>。読みやすい版（HTML・PDF）は <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a> にあります。</p>
+<p>ゲームの中身は「ゲーム紹介」、これから作るものは「ロードマップ」、GM の仕事は「GM 業務マニュアル」（どれも上のサイト）を読んでください。ここでは、<strong>チームへの入り方</strong>と、<strong>Claude と一緒に作る進め方</strong>を書きます。</p>
+<section id="s1">
+<h2>1. チームへの入り方</h2>
+<ol><li>
+<strong>Discord</strong>：村上から届く招待で、サーバー「HOMECRAFT-dev-team」に入る。#ようこそ-willkommen だけが見える
+</li><li>
+<strong>Roblox のアカウントを結ぶ</strong>：Discord で <code>/verify</code> と打ち、Bloxlink の案内で自分の Roblox アカウントを結ぶ
+</li><li>
+<strong>Roblox のグループ</strong>：グループ「HOMECRAFT-dev-team」（<a href="https://www.roblox.com/communities/615676812">https://www.roblox.com/communities/615676812</a> ）に参加を申し込む。村上が承認し、役割「コントリビューター兼GM」を付ける。すると Discord にも同じ名前のロールが付き、チャンネルが見えるようになる
+</li><li>
+<strong>GitHub</strong>：村上に GitHub のユーザー名を伝える。リポジトリ <code>homecraft-dev-team/homecraft-roblox</code>（非公開）に「Read」で招待されるので、受ける。Read はコードと Issue を見て、Issue とコメントを書き、フォークからプルリクを出せる権限（main に直接 push はできない）
+</li><li>
+<strong>フォークと取得</strong>：Claude に任せる（下の 2.）。自分でするなら、GitHub でリポジトリを自分のアカウントにフォークし、手元に <code>git clone</code> する
+</li></ol>
+</section>
+<section id="s2">
+<h2>2. 用意するもの</h2>
+<p><strong>組み方は Claude に任せられる</strong>：Claude Code（<a href="https://claude.com/claude-code">https://claude.com/claude-code</a> ）を入れて開き、「GitHub の <code>homecraft-dev-team/homecraft-roblox</code> の <code>docs/contributing/claude-setup.md</code> に従って PC を組んで」と頼む（フォークと取得も Claude がする）。インストールやログインの画面はあなたが操作し、Claude がコマンドを示して確かめる。</p>
+<div class="table-wrap"><table><thead><tr><th>もの</th><th>使いみち</th></tr></thead><tbody><tr><td>Roblox Studio</td><td>ゲームを開いて試す</td></tr><tr><td>Rojo 7.7.1 と Studio の Rojo プラグイン</td><td><code>src/</code>（コードの正本）を Studio に写す。<code>rojo plugin install</code> でプラグインが入る</td></tr><tr><td>git と GitHub CLI（<code>gh</code>）と Git LFS</td><td>フォーク・ブランチ・プルリク。3D・音などの大きなファイルは Git LFS に入る</td></tr><tr><td>Claude Code</td><td>一緒に作る AI。リポジトリのフォルダで開く</td></tr><tr><td>Studio の MCP サーバー</td><td>Claude が Studio を動かす（テストを流す・Play で確かめる）</td></tr><tr><td>（3D をする人）Blender 5.2 と MCP for Blender</td><td>Claude が Blender を動かす</td></tr><tr><td>Node.js</td><td><code>node tools/export_guide.mjs</code>（サイトから遊び方の窓の中身を作る）</td></tr><tr><td>（画像・音を足す人。任意）Asphalt 2.0.2</td><td>画像と音を手元の Studio に入れて試す（<code>asphalt sync studio</code>。鍵は要らない）。<code>docs/contributing/assets.md</code></td></tr><tr><td>（グラフィックボードがある人）ComfyUI</td><td>画像・3D を作る。<code>docs/contributing/comfyui-setup.md</code></td></tr></tbody></table></div>
+</section>
+<section id="s3">
+<h2>3. 作業する場所（Studio）</h2>
+<ul><li>
+本番のゲーム（HOMECRAFT）は<strong>開かない・公開しない</strong>。公開は村上だけがする
+</li><li>
+テスト用のゲーム「HOMECRAFT テスト」を Studio で開き、［ファイル］→［コピーをダウンロード］で<strong>手元にファイルとして写す</strong>。［ファイルから開く］でその写しを開いて、リポジトリのフォルダで <code>rojo serve default.project.json</code> → Studio の Rojo プラグインで［Connect］
+</li><li>
+共有のテスト用のゲームに Rojo をつながない（何人もつなぐと、自分のブランチのスクリプトで互いに上書きする）
+</li><li>
+テスト用のゲームで地形や置き物を直したときは（コード以外はプルリクを通らないので）、Discord の #gm に何を直したかを書く
+</li><li>
+テスト用のゲームに試しの物を置くときは、名前の頭を <code>_</code> にする（リリースのとき自動で外れる。<code>docs/contributing/release.md</code>）
+</li><li>
+テスト用のゲームの置き場所（DataStore）は本番と別。試しにお金や持ち物を増やしても本番には響かない
+</li><li>
+手元の写しの中では、置き場所とサーバーをまたぐお知らせがメモリになる。Play のたびに空から始まる（お金や持ち物は、Studio のデバッグの道具で足す）
+</li></ul>
+</section>
+<section id="s4">
+<h2>4. Claude との進め方</h2>
+<p>Claude は、リポジトリの <code>CLAUDE.md</code>（このプロジェクトの決まりの正本）と <code>docs/HANDOFF.md</code>（いまの状況）を読んでから作業します。<code>CLAUDE.md</code> には、相手が村上でないとき（あなた）の読みかえも書いてあります。あなたは、話しやすい言葉（日本語・ドイツ語など）で話してかまいません。コードのコメントと書類は Claude が日本語で書きます。</p>
+<h3>流れ</h3>
+<ol><li>
+<strong>ディベートモードで中身を詰める</strong>：作りたいものを Claude に話し、「ディベートモード」と言う。Claude は賛成・反対をはっきり言い、論理・根拠・抜け・お客さん・技術・お金・手間・危なさの点から穴を指摘する。中身が固まったら「ディベート終わり」
+</li><li>
+<strong>完了条件を決める</strong>：Claude は作業の前に「完了条件を決めてください」と聞く。自分で決めるのが基本。「たたき台を示して」と言えば、Claude が案を出す。決まった完了条件は、Claude が最初に一行で言い直し、終わったらそれに照らして報告する
+</li><li>
+<strong>開発モードを選ぶ</strong>：
+<ul><li>
+<strong>① ループモード</strong>：機能ごとにテストを書き、Claude が Studio で Play して確かめる（画面写真も撮る）。新しい仕組みはこちら
+</li><li>
+<strong>② ヒューマンチェックモード</strong>：細かい直し（文字・色・数字など）は、Claude はコンパイルだけ確かめ、あなたが見て確かめる
+</li></ul>
+</li><li>
+<strong>TDD（テストを先に書く）で作る</strong>：決まり（値段・枠・作り方・当たり判定など）は ModuleScript に分け、<code>tests/</code> に<strong>テストを先に書いてから</strong>中身を作る。テストは本物の置き場所に触れず、メモリの偽物で確かめる
+</li><li>
+<strong>全部のテストを流す</strong>：<code>tests/</code> のテストは Rojo で Studio の <code>ServerStorage.HomecraftTests</code> に入る。Claude に「全部のテストを流して」と頼む（GitHub が自動でテストを流す仕組みはないので、あなたの Studio で流す）
+</li><li>
+<strong>プルリクを出す</strong>（下の 6.）
+</li></ol>
+<h3>決まりのうち、よく効くもの</h3>
+<ul><li>
+ゲームの中で何かが起きる物（アイテム・機械・売り買いなど）は、<code>CLAUDE.md</code> の「5. 出来事の決まり」に従い、<code>eventrules.test</code> を流す
+</li><li>
+新しい遊びの「はじめて」は実績に足す（<code>Firsts.luau</code>）
+</li><li>
+何かを作ったら、サイト（<code>web/</code>。13 言語。<code>ja.js</code> が正本）と遊び方の窓も直す（<code>node tools/export_guide.mjs</code>）
+</li><li>
+新しい決定は <code>docs/decisions/</code> に「案」として書く。村上がマージしたら決まる
+</li><li>
+秘密（API キーなど）はリポジトリに入れない
+</li></ul>
+<h3>3D・動き・画像・音</h3>
+<ul><li>
+詳しい手順は <code>docs/contributing/assets.md</code>（Claude に「assets.md に従って〇〇を足して」と頼める）。決まりは決定 0152
+</li><li>
+Roblox に上げる形のファイル（.glb・KeyframeSequence の .rbxmx・.png・.wav など）を <code>assets/</code> に置く。<strong>Git LFS</strong> に入る（決まりは <code>.gitattributes</code>。使う前に一度 <code>git lfs install</code>）。作業の元（.blend など）は <code>art/</code> に
+</li><li>
+コードは ID を直接書かず、一覧（<code>ReplicatedStorage.Homecraft.Assets</code>）の名前で読む。一覧（<code>Assets/*.luau</code>）と <code>asphalt.lock.toml</code> は直さない
+</li><li>
+<strong>Roblox に上げるのは村上だけ</strong>（グループの持ち物として。アニメーションと音は、ゲームの持ち主＝グループの物でないと動かない。個人の持ち物の動きは、テスト用のゲームでは Studio の Play でも動かなかった）。プルリクに「上げる物」を書き、［Allow edits by maintainers］をオンにする。村上が上げて、ID の一覧をあなたのブランチに足す
+</li><li>
+手元で試す：画像と音は <code>asphalt sync studio</code>（コミットの前に戻す）。3D は手元の写しに［3D をインポート］、動きは自分の持ち物として上げた仮の ID で（コードには書かない。プルリクに書く）
+</li><li>
+絵や 3D はマージできない。同じファイルを 2 人で触らない。触る前に、Discord の #gm に「〇〇を直す」と書く（<code>git lfs lock</code> は書き込みの権限が要るので、フォークからは使えない）
+</li></ul>
+</section>
+<section id="s5">
+<h2>5. Claude が使う書類</h2>
+<div class="table-wrap"><table><thead><tr><th>書類</th><th>中身</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>決まりの正本。作り方・作業の決まり・出来事の決まり・作業の種類ごとの決まり</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>いまの状況と残り（全体の要約）。直すのは村上の Claude だけ</td></tr><tr><td><code>docs/notes/&lt;種類&gt;.md</code></td><td>作業の種類（direction・modeling・motion・debug・ui・map）ごとの状況と残り</td></tr><tr><td><code>docs/decisions/</code></td><td>決めたこと（番号つき。0050 から）</td></tr><tr><td><code>src/</code></td><td>コードの正本（Rojo と同じ並び）</td></tr><tr><td><code>tests/</code></td><td>テスト（<code>&lt;名前&gt;.test.luau</code>）</td></tr><tr><td><code>web/</code></td><td>プレイヤー向けのサイト。遊び方の窓の中身もここから作る</td></tr><tr><td><code>docs/member/</code></td><td>テストプレイヤー・GM・コントリビューター向けの資料（HTML・PDF の元）</td></tr><tr><td>Issue（GitHub）</td><td>作ること・不具合の一覧。順番は決定 0123</td></tr></tbody></table></div>
+</section>
+<section id="s6">
+<h2>6. プルリクの出し方</h2>
+<ol><li>
+いちばん新しい main からブランチを作る：<code>git fetch upstream</code> → <code>git switch -c feature/&lt;やること&gt; upstream/main</code>
+</li><li>
+作って、全部のテストを流す
+</li><li>
+コミットの見出しの末尾に <code>[claude] &lt;自分の GitHub の名前&gt;</code> を書く（例：<code>釣りのエサを足す [claude] lena-dev</code>）
+</li><li>
+<code>homecraft-dev-team/homecraft-roblox</code> の main へプルリクを出す。ひな形（完了条件・テストの結果・サイト・出来事の決まり・3D と音）を埋める。3D・動き・画像・音があれば「上げる物」を書き、［Allow edits by maintainers］をオンにする（<code>docs/contributing/assets.md</code>）
+</li><li>
+<code>docs/HANDOFF.md</code> と <code>docs/notes/</code> は直さない（ぶつかるので）。やったこと・残りはプルリクの説明に書く
+</li><li>
+村上がレビューしてマージ → テスト用のゲームに入る → 村上と GM が確かめる → 次のリリースで本番に出る（不定期。締め切りは #gm で知らせる。<code>docs/contributing/release.md</code>。出たかは <code>release-YYYYMMDD</code> のタグで見る）
+</li></ol>
+</section>
+<section id="s7">
+<h2>7. GM の仕事</h2>
+<p>GM の仕事（通報の対応など）は「GM 業務マニュアル」に従います。まず安い AI の GM が対応し、AI で片づかないもの（1 週間以内の同じ人からの連絡など）を人の GM が受けます。本番のゲームでは、役割の権限「バーチャル空間を内容審査」で、読むだけのチャットと BAN が使えます（18 歳以上）。通報の中身や個人の情報は Discord に写しません。</p>
+</section>
+<section id="s8">
+<h2>8. 画像・3D を作る（グラフィックボードがある人）</h2>
+<p><code>docs/contributing/comfyui-setup.md</code> を Claude に渡すと、Claude が ComfyUI を組みます。組めば、Claude が <code>tools/comfyui/</code> の台本で、画像を言葉で直したり（Qwen-Image-Edit）、画像 1 枚から 3D を作ったり（TRELLIS.2）できます。Hassaku XL と MiniMax H3 は使いません。</p>
+</section></main>
+</div>
+</body>
+</html>
