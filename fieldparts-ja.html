@@ -1,0 +1,2202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT フィールドパーツデータベース</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+<style>.fieldpart table:has(img){table-layout:fixed;width:100%} .fieldpart td img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)} .fieldpart h3{margin-top:18px} p.note{font-size:13px;color:var(--muted)}</style>
+</head>
+<body class="doc-fieldparts">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT フィールドパーツデータベース</h1><p class="tagline">世界に置く見どころ・地形・山道・森などを、言葉と雰囲気の絵で集めたもの</p></div></div>
+    <nav class="doc-links"><a href="index.html">資料の一覧</a></nav>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1>HOMECRAFT フィールドパーツデータベース</h1>
+  <p class="cover-sub">世界に置く見どころ・地形・山道・森などを、言葉と雰囲気の絵で集めたもの</p>
+  <p class="cover-for">コントリビューター・GM のみなさんへ（2026-12-08 版。時間のあるときに少しずつ育てる）</p>
+  <dl class="cover-urls">
+    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/fieldparts-ja.html">https://keeponbeat.github.io/homecraft-docs/fieldparts-ja.html</a></dd>
+    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+  </dl>
+  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#db1">状態と印</a></li><li><a href="#db2">台帳</a></li><li><a href="#db3">テーマ</a></li><li><a href="#db4">見送った物</a></li><li><a href="#db5">今の世界にある物（参考）</a></li><li><a href="#db6">出典のまとめ</a></li><li><a href="#F001">F001 夏至の環状列石</a></li><li><a href="#F002">F002 根に抱かれた石の廃墟（アスレ）</a></li><li><a href="#F003">F003 丘の上の一本木</a></li><li><a href="#F004">F004 丸い入り江</a></li><li><a href="#F005">F005 どこまでも続く浜</a></li><li><a href="#F006">F006 建て増しの洋館（夜の肝試し）</a></li><li><a href="#F007">F007 魔法の学び舎の旧校舎（夜の肝試し）</a></li><li><a href="#F008">F008 つづら折りの峠道</a></li><li><a href="#F009">F009 やせ尾根の道</a></li><li><a href="#F010">F010 岩壁の桟道</a></li><li><a href="#F011">F011 杉並木の石段の参道</a></li><li><a href="#F012">F012 鎖場</a></li><li><a href="#F013">F013 森の窪んだ古道</a></li><li><a href="#F014">F014 霧の朽ち木林</a></li><li><a href="#F015">F015 森の青い泉</a></li><li><a href="#F016">F016 森の中の小さな湖</a></li><li><a href="#F017">F017 森の主の大木</a></li><li><a href="#F018">F018 竹林の小道</a></li></ol></nav>
+  <main id="content"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/tree/main/docs/worldgen/field-parts-database">docs/worldgen/field-parts-database</a>（こちらが正本）</p><p>HOMECRAFT の世界に置く「フィールドパーツ」（見どころ・自然の地形・橋・山道・町の中の名所など）を、1 つずつ番号を付けて集めたもの。決定 0128 の台帳（前の <code>docs/worldgen/field-parts.md</code>）は、ここにまとめた（2026-12-08 村上「すべてフィールドパーツデータベースに統合します」）。</p>
+<ul><li>
+<strong>なぜ作るか</strong>：4 つの印（作り方・自然か人工か・重さ・見どころとして数えるか）だけで決めると、味気ない物になる。地球の観光名所やパワースポットをテーマごとに調べ、ひとつひとつ言葉にし、コンセプトアートを描いておけば、フィールドパーツを置くときに役に立つ（2026-12-08 村上）
+</li><li>
+<strong>集め方</strong>：テーマ（滝・崖・山道・館 など）を 1 つ選び、同じテーマの中の違い（幅の広い滝と細く高い滝、海岸の切り立った崖と丘の脇の背丈の数倍の崖 など）を、番号を 1 つずつ増やしながら足していく。時間のあるときに少しずつ育てる
+</li><li>
+<strong>1 つのパーツに集める物</strong>：場所の特徴（言葉）・歴史的背景と言い伝え・着想にした地球の名所と出典・成り立ち・立地・大きさと見え方・形と作法・何をする場所か・戦略的な強み・遊びの案・4 つの印・雰囲気の絵（近く／遠くから見つけたところ／夜）。型は <code>../templates/field-part.md</code>
+</li><li>
+<strong>絵</strong>：ComfyUI の Qwen-Image-Edit（デスクトップが動いているとき）か Nano Banana（<code>art/tools/make-art.mjs</code>）。Hassaku は使わない。頼みのファイル（英語の指示）は <code>art/concept/field-parts/</code>（描いた元の絵は git に入れない）。使う絵は 1280 幅・JPEG 82 に縮めて <code>img/&lt;番号&gt;-near｜far｜night.jpg</code> に置く
+</li><li>
+<strong>守ること</strong>：実在の名所の写真や文章を写さない（仕組みだけ借りる）。今あるゲーム・映画の形や名前を写さない。世界観はゲンノウ国の原始時代〜剣と魔法〜自動化までのごった煮。13 歳未満も遊ぶ
+</li><li>
+<strong>公開</strong>：<a href="https://keeponbeat.github.io/homecraft-docs/fieldparts-ja.html">https://keeponbeat.github.io/homecraft-docs/fieldparts-ja.html</a> （<code>docs/member/_build/build.py</code> がこのフォルダから作る。直したら <code>python docs/member/_build/build.py</code> → <code>bash docs/member/_build/publish.sh &quot;&lt;文&gt;&quot;</code>）
+</li></ul>
+<section id="db1">
+<h2>状態と印</h2>
+<ul><li>
+状態：調べ中 → <strong>文章</strong>（1〜11 を書いた）→ <strong>2D</strong>（雰囲気の絵を描いた）→ 承認 → 3D → 歩いた → 承認
+</li><li>
+作り方：地形 ／ 置く物 ／ 両方。自然 ／ 人工 ／ 両方。重い ／ 軽い。見どころ：○（数える）／ ―（数えない）
+</li><li>
+置き場所：町の外 ／ 町の中 ／ どちらでも
+</li><li>
+要る立地・用意できる立地は、世界の決まり帳の「立地の集計」で数える
+</li><li>
+<strong>見どころとして数える物</strong>（○）の数：17（目安：町と町の間に 4〜6、世界全体で 100 ほど。決定 0125）
+</li></ul>
+</section>
+<section id="db2">
+<h2>台帳</h2>
+<div class="table-wrap"><table><thead><tr><th>番号</th><th>名前</th><th>テーマ</th><th>作り方</th><th>自然・人工</th><th>重さ</th><th>見どころ</th><th>置き場所</th><th>要る立地</th><th>状態</th></tr></thead><tbody><tr><td><a href="#F001">F001</a></td><td>夏至の環状列石</td><td>遺跡</td><td>置く物</td><td>人工</td><td>軽い</td><td>○</td><td>町の外</td><td>開けた草原・丘の上</td><td>2D</td></tr><tr><td><a href="#F002">F002</a></td><td>根に抱かれた石の廃墟（アスレ）</td><td>遺跡</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>町の外</td><td>丘・崖・森のふち</td><td>2D</td></tr><tr><td><a href="#F003">F003</a></td><td>丘の上の一本木</td><td>木</td><td>置く物</td><td>自然</td><td>軽い</td><td>○</td><td>町の外</td><td>見晴らしのよい丘の上</td><td>2D</td></tr><tr><td><a href="#F004">F004</a></td><td>丸い入り江</td><td>入り江</td><td>地形</td><td>自然</td><td>重い</td><td>○</td><td>町の外</td><td>海辺（硬い岩の岬）</td><td>2D</td></tr><tr><td><a href="#F005">F005</a></td><td>どこまでも続く浜</td><td>海岸</td><td>地形</td><td>自然</td><td>軽い</td><td>―</td><td>町の外</td><td>遠浅の海辺</td><td>2D</td></tr><tr><td><a href="#F006">F006</a></td><td>建て増しの洋館（夜の肝試し）</td><td>館</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>どちらでも</td><td>町はずれの小高い所・森のふち</td><td>2D</td></tr><tr><td><a href="#F007">F007</a></td><td>魔法の学び舎の旧校舎（夜の肝試し）</td><td>館</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>どちらでも</td><td>町の近くの丘・林の中</td><td>2D</td></tr><tr><td><a href="#F008">F008</a></td><td>つづら折りの峠道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>町の外</td><td>山と山の間の鞍部</td><td>2D</td></tr><tr><td><a href="#F009">F009</a></td><td>やせ尾根の道</td><td>山道</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>町の外</td><td>山の稜線</td><td>2D</td></tr><tr><td><a href="#F010">F010</a></td><td>岩壁の桟道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>町の外</td><td>峡谷・切り立った岩壁</td><td>2D</td></tr><tr><td><a href="#F011">F011</a></td><td>杉並木の石段の参道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>町の外</td><td>山腹（ふもとから頂の祠へ）</td><td>2D</td></tr><tr><td><a href="#F012">F012</a></td><td>鎖場</td><td>山道</td><td>両方</td><td>両方</td><td>軽い</td><td>○</td><td>町の外</td><td>山頂の手前の岩場</td><td>2D</td></tr><tr><td><a href="#F013">F013</a></td><td>森の窪んだ古道</td><td>森</td><td>地形</td><td>両方</td><td>軽い</td><td>○</td><td>町の外</td><td>森の中のゆるい坂</td><td>2D</td></tr><tr><td><a href="#F014">F014</a></td><td>霧の朽ち木林</td><td>森</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>町の外</td><td>湿った谷・岩の多い斜面</td><td>2D</td></tr><tr><td><a href="#F015">F015</a></td><td>森の青い泉</td><td>森</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>町の外</td><td>石灰岩の崖のふもとの森</td><td>2D</td></tr><tr><td><a href="#F016">F016</a></td><td>森の中の小さな湖</td><td>森</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>町の外</td><td>深い森の真ん中（今の世界にある）</td><td>2D</td></tr><tr><td><a href="#F017">F017</a></td><td>森の主の大木</td><td>森</td><td>置く物</td><td>自然</td><td>重い</td><td>○</td><td>町の外</td><td>湿った深い森の奥</td><td>2D</td></tr><tr><td><a href="#F018">F018</a></td><td>竹林の小道</td><td>森</td><td>置く物</td><td>両方</td><td>軽い</td><td>○</td><td>どちらでも</td><td>町に近い山の斜面</td><td>2D</td></tr></tbody></table></div>
+</section>
+<section id="db3">
+<h2>テーマ</h2>
+<p>同じテーマの中で、まだ集めていない違い（次に足す候補）も書いておく。</p>
+<div class="table-wrap"><table><thead><tr><th>テーマ</th><th>集めた物</th><th>次に足す候補</th></tr></thead><tbody><tr><td>遺跡</td><td>F001・F002</td><td>立石の並木道・地下の墓・崩れた砦</td></tr><tr><td>木</td><td>F003・F017</td><td>枯れ木・花の木の並木</td></tr><tr><td>入り江・海岸</td><td>F004・F005</td><td>海の門（波が抜けた岩のアーチ）・切り立った海の崖・砂州でつながる島</td></tr><tr><td>館</td><td>F006・F007</td><td>灯台・風車・からくりの工房</td></tr><tr><td>山道</td><td>F008〜F012</td><td>切り通し・峠の茶屋・吊り橋・洞門（岩をくり抜いた道）・雪渓</td></tr><tr><td>森</td><td>F013〜F018</td><td>光るキノコの谷・炭焼きの森（手入れされた明るい雑木林）・花の森（春だけ花で埋まる）・ツリーハウスの森・木の根の洞窟</td></tr><tr><td>（まだない）</td><td></td><td>滝（幅の広い滝・細く高い滝・段々の滝）・崖・谷・島・湖・湿地・洞窟の入口・町の中の名所（広場の噴水・時計塔・市場の門）</td></tr></tbody></table></div>
+</section>
+<section id="db4">
+<h2>見送った物</h2>
+<ul><li>
+<strong>迷いの森</strong>（2026-11-28 の案。霧で入口に戻される・森の中の巨大迷路と謎解き）：既にあるゲームに同じ物があり、真似になるので一旦却下（2026-12-08 村上）。そのあと村上が「やっぱり森のフィールドパーツも作る」と言い、少し恐ろしい森は F014 霧の朽ち木林（炭焼きの村の跡。迷わせるしかけは使わない）として作った。共通の決まり帳「9. すべての地点に意味を持たせる」の「広い森には理由を」は残る
+</li></ul>
+</section>
+<section id="db5">
+<h2>今の世界にある物（参考）</h2>
+<p>今のマップ（<code>WorldMap.luau</code>・<code>CoastPoints.luau</code>・決定 0084・0090）にある物。作り直すか、そのまま番号を付けるかは、世界を組むときに決める（地形と町は村上がゼロから考え直すかもしれない。山と町の大体の位置は残す）。F004（入り江）・F005（浜）・F008〜F012（山道）・F013〜F018（森）は、今の西と東の入り江・ロングビーチ・山道を作り直すときの手本にもなる。</p>
+<ul><li>
+北の山（火山）・カルデラ・カルデラ湖・カルデラの草原と山小屋・山道（休憩の広場・見晴らし台）
+</li><li>
+坑道（アリの巣・マグマの池）
+</li><li>
+東の川（S 字）と南東の湖、池 6 つ
+</li><li>
+南西の大きな森（F014〜F018 の手本で作り直す）・山のまわりの森・林・草原・丘・森の中の小さな湖（F016）
+</li><li>
+南の海：崖の階段・港の浜・西の入り江・ロングビーチ・東の崖の上・東の入り江
+</li></ul>
+</section>
+<section id="db6">
+<h2>出典のまとめ</h2>
+<p>Notion「調べもの：フィールドパーツの手本の名所（環状列石・廃墟・一本木・入り江・長い浜・館・山道。2026-12-08）」。パーツごとの出典は各ページの 3.</p>
+</section><section id="F001" class="fieldpart">
+<h2>F001 夏至の環状列石</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F001・名前「夏至の環状列石」（仮）・英名 stone-circle・テーマ：遺跡
+</li><li>
+開けた丘の上に、人の背の 2〜3 倍の立石が輪になって並ぶ。夏至の夕方、入口の 2 本の石の間に日が沈む
+</li><li>
+<strong>印</strong>：作り方 <strong>置く物</strong>・<strong>人工</strong>・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：遺跡
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：草の丘のてっぺんに、灰色の立石が 12 本、直径 30 m ほどの輪になって立つ。石は角が丸く、北側は苔で緑がかり、根もとに白い小さな花が咲く。輪の内側の草は短く、真ん中に平たい石が 1 枚寝かせてある（「日の台」）。輪の外の 1 か所に、ほかより背の高い 2 本の石が門のように立つ。風が石の間を抜けて低くうなる
+</li><li>
+<strong>遠くから見つけたところ</strong>：なだらかな丘の線の上に、歯のような石の列が空を背にして小さく並んで見える。まわりに木がないので、どこから見ても形がわかる
+</li><li>
+<strong>夜</strong>：月明かりで石の影が長く伸びる。夏至の前後の夜だけ、日の台の上にかすかな青い光の輪が浮かぶ。虫の声と風の音だけ
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+ゲンノウ国に文字も鉄もなかったころ、丘のまわりで暮らした「石の民」が、何世代もかけて谷から石を運んで立てた。季節を知り、種をまく日と祭りの日を決めるためだったと言われる
+</li><li>
+石の民がどこへ行ったかはわからない。のちの魔法使いたちは、ここの石が日の光をため込むことに気づき、夏至の日に集まって力を分け合ったという
+</li><li>
+土地の言い伝え：「夏至の夕日を門の間に見た者は、その年いちばんの願いが 1 つかなう」「石を数えると、日によって 12 本だったり 13 本だったりする」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+英国とブルターニュの環状列石：何のためかはっきりしないが、祭りや儀式に大事だった。カラニッシュは日や月の動きに合わせて並べたことが統計で確かめられている（約 5000 年前）。エーヴベリーは土手と堀の中に輪が 3 つ
+</li><li>
+大湯環状列石（秋田、縄文時代後期）：輪の中心と「日時計のような」石組みを結ぶ線が、夏至の日没の方角にほぼ合う
+</li><li>
+借りる仕組み：<strong>季節を知るために、日の出・日の入りの方角に合わせて石を並べた</strong>。輪・中心の石・門の石の 3 つで形を作る。名前・石の数・形は写さない
+</li><li>
+出典：<a href="https://www.english-heritage.org.uk/administration/in-build/stone-circles">https://www.english-heritage.org.uk/administration/in-build/stone-circles</a> ・ <a href="https://www.space.com/33793-ancient-stone-circles-aligned-with-sun-moon.html">https://www.space.com/33793-ancient-stone-circles-aligned-with-sun-moon.html</a> ・ <a href="https://www.mlit.go.jp/tagengo-db/R2-00493.html">https://www.mlit.go.jp/tagengo-db/R2-00493.html</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+人工：石の民が、季節の暦と祭りの場として、谷の石を丘の上まで運んで立てた。何千年もたち、1 本は倒れて寝ている。今は使う人がいないが、旅人がお参りしていく
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>まわりに木のない、開けた丘の上</strong>（西の空が開けていること。夏至の夕日が門の間に見えるように）。草原。近くに谷か川（石を運んだ元）があるとなおよい
+</li><li>
+用意できる立地：なし（置く物）。丘の斜面に「見晴らしの場」1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+輪の直径 約 27 マス（30 m）。立石は高さ 3〜5 マス（3.5〜5.5 m）・幅 1〜2 マス。門の石は 6 マス（6.7 m）
+</li><li>
+どこから見つけられるか：丘の上で空を背にするので、130 m 先からも石の列が見える。門の 2 本がいちばんの目印
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+灰色の砂岩。角は風で丸い。北側に苔。表面に、渦巻きと太陽の線刻が少し（文字ではない）
+</li><li>
+まわりは背の低い草と白い小花。輪の内側は踏まれて草が短い
+</li><li>
+夜：ふだんは光らない。夏至の前後（ゲームの暦）だけ、日の台に青い光の輪
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+眺める・休む・集まる（フレンドと夕日を見る）・季節の祭り
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+丘の上なので、まわりが見渡せる。近づく敵や人がすぐわかる
+</li><li>
+石が身を隠す壁になる（弓や魔法の撃ち合いで、石の陰に入れる）
+</li><li>
+弱み：輪の外は開けていて、逃げると丸見え。水も木もない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>夏至の夕日</td><td>ゲームの暦の夏至の夕方、門の間に日が沈む。その場にいると実績</td><td>新しい仕組みが要る（暦の日付で起きる出来事・太陽の向き）</td></tr><tr><td>2</td><td>石を数える</td><td>日によって石の数が 12 本か 13 本。数えて当てると小さなごほうび</td><td>新しい仕組みが要る（日ごとに変わる置き物）</td></tr><tr><td>3</td><td>日の台で休む</td><td>日の台に座ると、HP がゆっくり戻る</td><td>新しい仕組みが要る（場所の効き目）</td></tr><tr><td>4</td><td>石の陰の撃ち合い</td><td>石を盾に、弓や投げ物で戦う</td><td>できる（戦い）</td></tr><tr><td>5</td><td>線刻の拓本</td><td>石の線刻をこすって写し、集めると図鑑が埋まる</td><td>新しい仕組みが要る（図鑑）</td></tr><tr><td>6</td><td>夕日の写真の場</td><td>フレンドと並んで写真を撮る</td><td>できる（Roblox の写真）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地（遺跡）。石は壊せない・採れない。まわりの草原は採集場
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F001-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F001-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F001-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F001-near.json</code>・<code>F001-far.json</code>・<code>F001-night.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Blender で立石を 4〜5 種作り、回して並べる（使い回す）。丘の地形は世界の骨組みの丘を使う
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+立石 5 種 × 1,000 三角形ほど。質感は石 1 種（苔の色は頂点の色か 2 枚目）
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F001&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;ruins&quot;,
+  &quot;build&quot;: &quot;prop&quot;,
+  &quot;origin&quot;: &quot;artificial&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;ruins&quot;,
+  &quot;needs&quot;: [&quot;hilltop&quot;, &quot;open-west-sky&quot;],
+  &quot;provides&quot;: [],
+  &quot;sizeCells&quot;: [27, 27],
+  &quot;heightCells&quot;: 6,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-11</td><td>台帳に入れた</td><td>「みどころスポットはストーンヘンジとか…含めたい」</td></tr></tbody></table></div>
+</section><section id="F002" class="fieldpart">
+<h2>F002 根に抱かれた石の廃墟（アスレ）</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F002・名前「根に抱かれた石の廃墟」（仮）・英名 stone-ruins・テーマ：遺跡
+</li><li>
+森のふちの崖に、崩れた石の塔と回廊が段になって残る。大木の根が石を抱き、崩れた壁・柱・根が足場になって、てっぺんの宝箱まで跳んで登れる
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（崖の地形＋廃墟の物）・<strong>人工</strong>・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：遺跡
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：苔むした灰緑色の石の壁が、崖に沿って 3 段に重なる。屋根は落ち、アーチだけが残る。太い木の根が壁を上から包み、石のすき間に入り込んでいる。足もとには崩れた石と落ち葉。崩れた柱の頭、壁の上、張り出した根、斜めに倒れた石の梁が、少しずつ高くなりながら続いて、いちばん上の塔の窓へつながる。そこに古い木の宝箱。どこかで水が石を伝って落ちる音
+</li><li>
+<strong>遠くから見つけたところ</strong>：森の木の上から、崩れた塔の先だけが突き出して見える。塔には大木が巻きつき、塔の窓に宝箱の金具が小さく光る
+</li><li>
+<strong>夜</strong>：石のすき間に光る苔が青緑に点々と光り、登る道すじがぼんやりわかる。塔の窓から、宝箱の金具が月を返す
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+剣と魔法の時代のはじめ、崖の上に「見張りの修道院」があった。魔法使いと石工が、森の向こうから来る者を見張るために建てた。やがて争いが終わり、だれも来なくなった
+</li><li>
+何百年のうちに、修道院の中庭に植えた 1 本の木が大きくなり、根で壁を抱き、屋根を落とした。今は、木が修道院を食べているように見える
+</li><li>
+言い伝え：「最後の修道院長は、いちばん上の部屋に宝を残した。登ってこられる者にだけ渡せ、と」。宝箱は、だれかが開けても、しばらくするとまた中身が戻っている
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+タ・プローム（カンボジア）：1100 年代の終わりに建てられた寺院。15 世紀ごろに人が去り、森に覆われた。木の根が石を抱く姿を、今はわざと残している
+</li><li>
+ティカル（グアテマラ）：マヤの大都市。900 年ごろに捨てられた。森の上に神殿の先が突き出す
+</li><li>
+借りる仕組み：<strong>捨てられた石の建物が、木の根に何百年も抱かれて崩れる</strong>。崩れ方（屋根が落ちて壁とアーチが残る・根が足場になる）。形・名前・彫刻は写さない
+</li><li>
+出典：<a href="https://www.atlasobscura.com/places/ta-prohm">https://www.atlasobscura.com/places/ta-prohm</a> ・ <a href="https://www.smithsonianmag.com/travel/the-mystery-of-tikal-10974446/">https://www.smithsonianmag.com/travel/the-mystery-of-tikal-10974446/</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+人工：見張りのための修道院。崖の段に沿って建てた。今は崩れ、木に抱かれている。使う人はいない
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>森のふちの崖か急な丘</strong>（高低差 15〜25 m）。崖の上から森の外が見渡せること（見張りの理由）。湿った森
+</li><li>
+用意できる立地：崖の上の見晴らし 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+広さ 約 36 × 27 マス（40 × 30 m）。いちばん上の塔の窓まで 18 マス（20 m）。登りは 20〜30 回の跳び
+</li><li>
+どこから見つけられるか：塔の先と、巻きついた大木が森の上に出る。130 m 先から見える
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+灰緑の石灰岩の切り石。角は崩れ、苔と根。木は太い根の大木（灰色の樹皮）
+</li><li>
+足場は、柱の頭（丸）・壁の上（細長い）・根（斜め）・梁（傾いた板）。跳ぶ間は 2〜4 マス
+</li><li>
+夜：光る苔が足場の近くに点々と光る（登る道すじのしるし）
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+登る（アスレ）・宝を取る・眺める・謎を解く
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+塔の上は森の外まで見渡せる。上にいる人は、下から来る人より有利
+</li><li>
+入口が崩れたアーチ 1 つと崖の割れ目 1 つで、守りやすい
+</li><li>
+弱み：登っている途中は落ちやすく、狙われやすい。上から下りる道は、跳び下りるしかない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>宝箱まで登る</td><td>足場を跳んで塔の窓へ。宝箱の中身はそこそこいい物（2026-11-11 村上）</td><td>新しい仕組みが要る（宝箱の中身の決まり：だれが・いつ・何度）</td></tr><tr><td>2</td><td>タイムアタック</td><td>入口から宝箱までの時間を計る。速い人の名前が石碑に出る</td><td>新しい仕組みが要る（計る・順位）</td></tr><tr><td>3</td><td>光る苔の夜道</td><td>夜は苔の光だけで登る</td><td>新しい仕組みが要る（光る苔の置き物）</td></tr><tr><td>4</td><td>落とし物拾い</td><td>登る途中に、昔の修道士の持ち物が落ちている</td><td>できる（採集・落とし物）</td></tr><tr><td>5</td><td>根を切る</td><td>斧で根を切ると近道ができるが、しばらくで戻る</td><td>新しい仕組みが要る（戻る置き物）</td></tr><tr><td>6</td><td>見張り台の撃ち合い</td><td>塔の上から下の敵を弓で狙う</td><td>できる（戦い）</td></tr><tr><td>7</td><td>修道院の地下</td><td>崩れた床の下に小さな部屋。鍵を探す謎</td><td>新しい仕組みが要る（扉と鍵）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地（遺跡）。石と大木は壊せない。まわりの森は採集場
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F002-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F002-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F002-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F002-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+崖：Houdini の地形。廃墟：Blender で、壁・柱・アーチ・梁の部品を作って組む（使い回す）。大木と根は別の物
+</li><li>
+足場の間（跳べる距離・高さ）は試しのプレイスで決める
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+部品 8〜10 種 × 500〜2,000 三角形。大木 1 本 6,000 三角形ほど。質感は石・木・苔の 3 種
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F002&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;ruins&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;artificial&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;ruins&quot;,
+  &quot;needs&quot;: [&quot;cliff&quot;, &quot;forest-edge&quot;],
+  &quot;provides&quot;: [&quot;lookout&quot;],
+  &quot;sizeCells&quot;: [36, 27],
+  &quot;heightCells&quot;: 18,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-11</td><td>台帳に入れた</td><td>崩れた石の建物がアスレ（足場を跳んで登る）になっていて、ゴールに宝箱。中身はそこそこいい物</td></tr></tbody></table></div>
+</section><section id="F003" class="fieldpart">
+<h2>F003 丘の上の一本木</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F003・名前「丘の上の一本木」（仮）・英名 lone-tree-hill・テーマ：木
+</li><li>
+なだらかな丘のてっぺんに、大きな広葉樹が 1 本だけ立つ。遠くから見える目印で、木の下は休む場所
+</li><li>
+<strong>印</strong>：作り方 <strong>置く物</strong>（丘は世界の骨組みの丘）・<strong>自然</strong>・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：木
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：太い幹が少し傾き、枝が傘のように横に大きく広がる。木陰は丸く、草がやわらかい。根もとに、旅人が置いた平たい石の腰かけが 1 つ。枝に古いブランコの縄の跡。風で葉がいっせいに裏返り、銀色に波立つ。丘の上からは、まわりの畑や森、遠くの町まで見渡せる
+</li><li>
+<strong>遠くから見つけたところ</strong>：ゆるい丘の線の上に、空を背にした丸い木の影が 1 つだけ。地平線の上の「点」のように、どこからでもわかる
+</li><li>
+<strong>夜</strong>：満月を背に、木の影が黒く浮かぶ。蛍が木陰に集まる。木の下から星空がよく見える
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+昔、丘のまわりは一面の森だった。からくりの時代のはじめに、町の人が畑を開くため森を切ったとき、この 1 本だけは「道しるべの木」として残された。迷った旅人は、この木を目当てに町へ帰った
+</li><li>
+言い伝え：「この木の下で約束したことは忘れない」。町の若い人たちは、ここで待ち合わせる。毎年、春のはじめに町の子どもが根もとに花を 1 輪置いていく
+</li><li>
+1 度、嵐で枝が折れたことがある。町の人が総出で添え木をして、木は生き返った
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+オレゴン・トレイルの一本木：何百年も、旅人の目印だった（1843 年に伐られた）
+</li><li>
+ウェールズ・スランヴィリンの一本松：町のどこからでも見え、言い伝えがあった。2014 年の嵐で倒れた
+</li><li>
+シカモア・ギャップ（英国）：長城のくぼみに立つ 1 本の木。2023 年に伐られて国じゅうが悲しみ、のちに切り株から芽が出た
+</li><li>
+借りる仕組み：<strong>まわりに何もないから、1 本の木が目印になり、人の思い出と言い伝えが集まる</strong>。形・木の種類・場所は写さない
+</li><li>
+出典：<a href="https://oregontic.com/oregon-historical-markers/lone-tree-of-the-oregon-trail/">https://oregontic.com/oregon-historical-markers/lone-tree-of-the-oregon-trail/</a> ・ <a href="https://en.wikipedia.org/wiki/Lonely_Tree">https://en.wikipedia.org/wiki/Lonely_Tree</a> ・ <a href="https://www.countryfile.com/go-outdoors/days-out/wildlife/trees-plants/sycamore-gap">https://www.countryfile.com/go-outdoors/days-out/wildlife/trees-plants/sycamore-gap</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然の木。まわりの森を人が切り、この 1 本だけ残した。丘は自然の丘
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>まわりに木の少ない、なだらかな丘の上</strong>（草原・畑）。町と町の間の道から見えること
+</li><li>
+用意できる立地：なし
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+木の高さ 14〜18 マス（16〜20 m）、枝の広がり 直径 18 マス（20 m）
+</li><li>
+どこから見つけられるか：丘の上で空を背にするので、130 m よりずっと先から見える。世界の「目印」の 1 つ
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+灰色がかった樹皮の広葉樹。幹は太く少し傾く。枝ははっきりした傘の形（ローポリでも見分けやすい影）
+</li><li>
+葉の色は季節で変わると良い（春の若葉・夏の深緑・秋の黄色）
+</li><li>
+夜：蛍（小さな光の粒）が木陰に
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+休む・眺める・待ち合わせ・道しるべ
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+丘の上で、まわりが見渡せる。木に登ればさらに遠くまで
+</li><li>
+迷ったときの目印。どこからでも見えるので、集まる場所に決めやすい
+</li><li>
+弱み：隠れる所がなく、遠くからも見られる
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>木陰で休む</td><td>石の腰かけに座ると、まわりが見渡せる</td><td>できる（座る置き物）</td></tr><tr><td>2</td><td>待ち合わせ</td><td>地図に「一本木」の印。フレンドと集まる場所に</td><td>できる（地図に印）</td></tr><tr><td>3</td><td>木登り</td><td>枝を伝って木のてっぺんへ。遠くの見どころが見える</td><td>新しい仕組みが要る（登れる枝の足場）</td></tr><tr><td>4</td><td>ブランコ</td><td>枝にブランコを付けて乗る</td><td>新しい仕組みが要る（ブランコ）</td></tr><tr><td>5</td><td>季節の葉</td><td>季節で葉の色が変わる。落ち葉・木の実を拾える</td><td>新しい仕組みが要る（季節）</td></tr><tr><td>6</td><td>約束の花</td><td>花を根もとに置くと、しばらく残る（フレンドに見える）</td><td>新しい仕組みが要る（置いて残る物）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+木は切れない（目印）。丘のまわりは買える土地にしてもよい（木の下の 1 枚は買えない）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F003-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F003-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F003-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F003-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Blender で 1 本の木（幹と枝の形がはっきりした物）。今の木の作り方（落ち葉・木の 3D）に合わせる
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+木 1 本 5,000〜8,000 三角形。質感は樹皮と葉の 2 種
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F003&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;tree&quot;,
+  &quot;build&quot;: &quot;prop&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;tree&quot;,
+  &quot;needs&quot;: [&quot;hilltop&quot;, &quot;grassland&quot;],
+  &quot;provides&quot;: [],
+  &quot;sizeCells&quot;: [18, 18],
+  &quot;heightCells&quot;: 16,
+  &quot;visibleFromM&quot;: 300
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-28</td><td>案</td><td>丘の上に 1 本だけ生えた木のランドマーク</td></tr></tbody></table></div>
+</section><section id="F004" class="fieldpart">
+<h2>F004 丸い入り江</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F004・名前「丸い入り江」（仮）・英名 round-cove・テーマ：入り江
+</li><li>
+硬い岩の岬に開いた狭い口から入ると、中はほぼ丸い静かな湾。白い崖に囲まれた小石の浜がある
+</li><li>
+<strong>印</strong>：作り方 <strong>地形</strong>・<strong>自然</strong>・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：入り江
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：入り江の中は波が静かで、水はエメラルド色に透け、底の小石が見える。浜は丸い白と灰色の小石で、波が引くたびにからからと鳴る。奥は白っぽい崖、その上に草地。左右の崖は、斜めに傾いた岩の縞模様。口の両側は灰色の硬い岩で、外の海の波がそこで白く砕ける
+</li><li>
+<strong>遠くから見つけたところ</strong>：海沿いの丘の上から見下ろすと、海岸線に、ほぼ丸く切り抜いたような湾が見える。外の海は濃い青、湾の中は明るい緑で、色の違いでわかる
+</li><li>
+<strong>夜</strong>：湾の中の水が、波打ちぎわで青く光る（夜光虫）。崖に囲まれて風がなく、月が水面にくっきり映る
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+原始の時代から、嵐の日に小舟が逃げ込む「風よけの湾」だった。石の民は浜の小石で釣りの重りを作った
+</li><li>
+剣と魔法の時代には、海賊が口の岩の陰に船を隠したと言われる。崖の割れ目に、海賊が残した印（波と錨の線）が刻まれている
+</li><li>
+言い伝え：「満月の夜、湾の真ん中の水が丸く光ったら、海の底の宝の扉が開く」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+ラルワース・コーブ（英国ドーセット）：海岸と平行に、硬い石灰岩とやわらかい粘土の帯が並ぶ。波が硬い帯の弱い所を破ると、裏のやわらかい層を丸くえぐる。入口は狭く、中は丸く広い。奥は白い崖
+</li><li>
+借りる仕組み：<strong>硬い岩の帯が破れ、裏のやわらかい岩が丸くえぐれてできる湾</strong>。口が狭く中が広い形・左右の傾いた縞の崖・奥の白い崖。名前・細かい形は写さない
+</li><li>
+出典：<a href="https://www.geolsoc.org.uk/GeositesLulworth">https://www.geolsoc.org.uk/GeositesLulworth</a> ・ <a href="https://www.rgs.org/schools/teaching-resources/jurassic-coast-of-dorset-and-east-devon/lulworth-cove-and-durdle-door">https://www.rgs.org/schools/teaching-resources/jurassic-coast-of-dorset-and-east-devon/lulworth-cove-and-durdle-door</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然：海岸と平行に、硬い岩（灰色）・やわらかい岩（茶色の粘土と砂）・中くらいの岩（白）の帯が並んでいた。波が硬い帯の割れ目を破り、裏のやわらかい層を丸くえぐった。奥の白い岩は削れにくいので、湾はそこで止まった
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>海辺の、硬い岩の岬が続く海岸</strong>。海岸から内陸へ 30 m ほどの高さの丘
+</li><li>
+用意できる立地：小さな浜 1（小舟・釣り）・崖の上の見晴らし 1・湾を見下ろす丘の斜面 1（家や店を建てられる）
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+湾の差し渡し 約 90 マス（100 m）、口の幅 約 18 マス（20 m）。崖の高さ 10〜25 マス（11〜28 m）
+</li><li>
+浜の端から端まで、人の走りで 25 秒ほど
+</li><li>
+どこから見つけられるか：崖の上の道から見下ろしたとき、丸い湾と水の色の違いで
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+口：灰色の硬い岩、角ばる。左右：傾いた縞の崖（茶・灰・白）。奥：白い崖
+</li><li>
+浜：丸い小石（白・灰）。浅い所は水が明るい緑
+</li><li>
+植物：崖の上は短い草と低い木。崖には草がところどころ
+</li><li>
+夜：波打ちぎわが青く光る
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+泳ぐ・釣る・小舟を出す・眺める・浜で休む
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+口が狭いので、海からの入口は 1 つ。守りやすく、船を隠せる
+</li><li>
+湾の中は波が静かで、嵐でも舟が泊まれる
+</li><li>
+崖の上から湾の中が全部見える
+</li><li>
+弱み：陸からの下り道が少なく、浜から逃げにくい
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>静かな湾の釣り</td><td>外の海と違う魚が釣れる</td><td>できる（釣り）</td></tr><tr><td>2</td><td>泳ぐ・潜る</td><td>透きとおった水で、底の小石や貝が見える</td><td>できる（泳ぐ）。潜って拾うのは新しい仕組み</td></tr><tr><td>3</td><td>海賊の印</td><td>崖の印をたどって、隠し場所を探す</td><td>新しい仕組みが要る（謎と隠し場所）</td></tr><tr><td>4</td><td>満月の光</td><td>満月の夜、湾の真ん中が光る。そこで何かが見つかる</td><td>新しい仕組みが要る（月の満ち欠け）</td></tr><tr><td>5</td><td>小石の浜の採集</td><td>丸い小石・貝殻を拾い、飾りを作る</td><td>できる（採集・クラフト）</td></tr><tr><td>6</td><td>崖から飛び込み</td><td>崖の段から湾へ飛び込む</td><td>できる（地形と水）</td></tr><tr><td>7</td><td>浜辺のたき火</td><td>夜、フレンドとたき火を囲む</td><td>新しい仕組みが要る（たき火の置き物）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+湾と浜は買えない。崖の上の丘の斜面は買える土地にしてよい（湾を見下ろす家）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F004-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F004-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F004-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F004-*.json</code>（Nano Banana。2026-12-08）
+</li><li>
+真上からの図（高さの色分け）は承認の前に描く
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Houdini の地形（縞の岩の層・波の浸食・浜）。まわりに「ふち」を付ける。今の西の入り江・東の入り江を作り直すときの手本
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形だけ。岩の置き物 10 種ほど（口の岩）
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F004&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;cove&quot;,
+  &quot;build&quot;: &quot;terrain&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;cove&quot;,
+  &quot;needs&quot;: [&quot;seashore&quot;, &quot;rocky-headland&quot;],
+  &quot;provides&quot;: [&quot;small-beach&quot;, &quot;cliff-lookout&quot;, &quot;slope-building&quot;],
+  &quot;sizeCells&quot;: [110, 100],
+  &quot;heightCells&quot;: 25,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>新規に作成するフィールドパーツ（入江）</td></tr></tbody></table></div>
+</section><section id="F005" class="fieldpart">
+<h2>F005 どこまでも続く浜</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F005・名前「どこまでも続く浜」（仮）・英名 long-beach・テーマ：海岸
+</li><li>
+ゆるく弓なりに曲がった砂浜が、かすんで見えなくなるまで続く。遠浅で波が何重にも寄せる。浜の後ろに砂丘と松林
+</li><li>
+<strong>印</strong>：作り方 <strong>地形</strong>・<strong>自然</strong>・<strong>軽い</strong>・見どころとして <strong>数えない</strong>（長い「道」なので、浜の中の物〔流木のアーチ・難破船など〕を見どころとして別に数える）
+</li><li>
+置き場所：町の外
+</li><li>
+種類：海岸
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：細かいクリーム色の砂。波打ちぎわは濡れて鏡のように空を映す。遠浅で、白い波が 3 重、4 重に寄せてくる。浜には流木・貝殻・海藻が点々と。後ろは草の生えた低い砂丘、その奥に風で傾いた松林。潮のにおいと、絶えない波の音
+</li><li>
+<strong>遠くから見つけたところ</strong>：丘の上から見ると、海と陸の間に白い帯が、左右どちらの端も見えないほど長く伸びる。帯はゆるい弓の形
+</li><li>
+<strong>夜</strong>：波打ちぎわに月の光の道が伸びる。濡れた砂が星を映す。砂丘の向こうに町の明かりがかすか
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+大昔、北の山の火山が噴いたとき、川が山の砂を海へ運び、波がそれを岸に沿って長く並べた
+</li><li>
+からくりの時代には、浜を走る「砂の早馬」の競走があった。今も、毎年夏に町の人が浜で競走をする
+</li><li>
+言い伝え：「浜の端までたどり着いた者はいない。歩いても歩いても、浜は少し先まで続いている」（本当は岬で終わる）。浜には、遠い国から流れ着いた不思議な物が時々打ち上がる
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+世界の長い浜（ブラジルのカッシーノ、オーストラリアのエイティ・マイル・ビーチ、バングラデシュのコックスバザール〔約 120 km〕など）。「世界一」は数え方で変わる
+</li><li>
+借りる仕組み：<strong>川が運んだ砂を、波が岸に沿って長く並べた遠浅の浜</strong>。浜・砂丘・松林の並び。名前・形は写さない
+</li><li>
+出典：<a href="https://en.wikipedia.org/wiki/List_of_longest_beaches">https://en.wikipedia.org/wiki/List_of_longest_beaches</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然：川が山の砂を海へ運び、沿岸の流れと波が、それを岸に沿って長く並べた。風が砂を吹き上げ、浜の後ろに砂丘を作った。人が砂を止めるために松を植えた（松林だけは人工）
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>遠浅の海辺</strong>、近くに川の河口。平らな低地
+</li><li>
+用意できる立地：浜沿いの道 1（町と町を結ぶ）・海の家や店を建てられる砂丘の後ろ 2〜3・河口 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+長さ 450〜900 マス（500 m〜1 km）、幅 18〜27 マス（20〜30 m）。砂丘の高さ 3〜6 マス
+</li><li>
+端から端まで、人の走りで 2〜4 分（町と町の間 1 つ分）
+</li><li>
+どこから見つけられるか：丘や崖の上から白い帯として
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+クリーム色の細かい砂。濡れた所は濃く、空を映す。波は浅く何重にも
+</li><li>
+植物：砂丘に海辺の草、奥に傾いた松林
+</li><li>
+夜：月の光の道
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+走る・馬やホバーバイクで飛ばす・泳ぐ・拾う（漂着物）・眺める（夕日）
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+町と町を結ぶ、平らで速い道（乗り物で飛ばせる）
+</li><li>
+見通しがよく、待ち伏せされにくい
+</li><li>
+弱み：隠れる所がない。砂丘の後ろからは見えない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>浜の早がけ</td><td>馬・ホバーバイクで、浜の端から端までの競走</td><td>できる（乗り物）。計るのは新しい仕組み</td></tr><tr><td>2</td><td>漂着物拾い</td><td>波打ちぎわに、時々めずらしい物が打ち上がる</td><td>新しい仕組みが要る（時々わく採集物）</td></tr><tr><td>3</td><td>砂の城</td><td>砂で城を作る（置ける砂のブロック）</td><td>新しい仕組みが要る（砂の置き物）</td></tr><tr><td>4</td><td>遠浅の釣り</td><td>波の向こうへ投げて釣る</td><td>できる（釣り）</td></tr><tr><td>5</td><td>夕日の浜</td><td>フレンドと並んで夕日を見る</td><td>できる</td></tr><tr><td>6</td><td>浜の祭り</td><td>ゲームの暦の夏に、浜で競走の祭り</td><td>新しい仕組みが要る（暦の出来事）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+浜は買えない（みんなの道）。砂丘の後ろは買える土地にしてよい（海の家）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F005-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F005-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F005-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F005-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Houdini の地形（浜の傾き・砂丘・波打ちぎわ）。今のロングビーチを作り直すときの手本
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形だけ。流木・貝殻の小物 5 種ほど、松の木は今の木を使い回す
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F005&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;coast&quot;,
+  &quot;build&quot;: &quot;terrain&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: false,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;coast&quot;,
+  &quot;needs&quot;: [&quot;shallow-sea&quot;, &quot;lowland&quot;, &quot;river-mouth&quot;],
+  &quot;provides&quot;: [&quot;beach-road&quot;, &quot;dune-building&quot;, &quot;river-mouth&quot;],
+  &quot;sizeCells&quot;: [700, 25],
+  &quot;heightCells&quot;: 6,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>新規に作成するフィールドパーツ（ロングビーチ）</td></tr></tbody></table></div>
+</section><section id="F006" class="fieldpart">
+<h2>F006 建て増しの洋館（夜の肝試し）</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F006・名前「建て増しの洋館」（仮）・英名 old-mansion・テーマ：館
+</li><li>
+町はずれの小高い所に立つ、からくり師の古い屋敷。何十年も建て増しを続けたので、塔・出窓・どこにも行かない階段と扉がある。夜、自分の明かりだけを頼りにフレンドと回る肝試しの場所
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（小高い土地の地形＋館の物）・<strong>人工</strong>・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：どちらでも（町はずれ・森のふち）
+</li><li>
+種類：建物
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：鉄の門は片方が外れて傾き、庭は背の高い草とバラの茂み。館は 3 階建てで、屋根の高さがばらばら。尖った塔、丸い塔、あとから足した木の部屋が、石の本体にくっついている。壁の途中に扉があり、その先は何もない。窓は割れていないが、中は暗い。玄関の上に止まった大きな歯車の時計。風が吹くと、どこかで金属がきいきい鳴る
+</li><li>
+<strong>遠くから見つけたところ</strong>：丘の上の木立から、ふぞろいな屋根と塔の影が突き出す。高い塔の上の風見の鳥が目印
+</li><li>
+<strong>夜</strong>：館は真っ暗。塔の最上階の窓だけ、ときどき緑の明かりがともって消える。庭に霧。月が塔の後ろにかかる
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+からくりの時代、腕のよいからくり師が住んでいた。「館が完成した日に、自分の一番のからくりが目を覚ます」と言って、毎日少しずつ建て増しを続けた。からくり師がいなくなってからも、館のどこかで歯車の音がする
+</li><li>
+中のからくり（勝手に開く扉・回る本棚・歩く人形）は、まだ動いているものがある
+</li><li>
+言い伝え：「塔の緑の明かりは、からくり師の作業灯。真夜中に最上階まで行くと、止まった時計が 1 回だけ鳴る」（怖すぎない肝試し。13 歳未満も遊ぶ）
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+ウィンチェスター・ミステリー・ハウス（米国サンノゼ）：未亡人が 38 年ほど建て増しを続けた館。部屋は約 160。どこにも続かない階段や扉がある。「霊を迷わせるため」という言い伝えがあるが、本人は何も語っていない
+</li><li>
+借りる仕組み：<strong>建て増しを続けた館は、迷路のように入り組み、言い伝えが生まれる</strong>。どこにも行かない階段と扉。名前・形・持ち主の話は写さず、ゲンノウ国のからくり師の話にする
+</li><li>
+出典：<a href="https://www.smithsonianmag.com/history/heiress-gun-empire-built-mansion-forever-haunted-by-blood-money-built-it-180959712/">https://www.smithsonianmag.com/history/heiress-gun-empire-built-mansion-forever-haunted-by-blood-money-built-it-180959712/</a> ・ <a href="https://www.nationalgeographic.com/travel/article/california-mansion-spawned-haunted-house-craze">https://www.nationalgeographic.com/travel/article/california-mansion-spawned-haunted-house-craze</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+人工：からくりの時代、からくり師が自分の工房と住まいとして建て、何十年も建て増した。今は空き家。中のからくりは止まったり動いたり
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>町はずれの小高い所・森のふち</strong>（町から見えるが、少し離れている）。門へ続く細い道
+</li><li>
+用意できる立地：なし（館の庭は館の一部）
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+敷地 約 45 × 36 マス（50 × 40 m）、館の本体 27 × 18 マス。塔の高さ 22 マス（25 m）
+</li><li>
+中を回る時間：肝試しの道順で 5〜8 分
+</li><li>
+どこから見つけられるか：塔と風見の鳥が木立の上に出る。夜は緑の明かり
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+本体は灰色の石、建て増しは色のちがう木の板（茶・緑・赤茶）。屋根は黒っぽいスレート。真鍮の歯車・パイプの飾り
+</li><li>
+庭：背の高い草、バラ、傾いた鉄の門、止まった噴水
+</li><li>
+中：天井 3 マス以上（共通の決まり帳 4）。廊下・階段・小さな部屋がつながる
+</li><li>
+夜：真っ暗。塔の窓の緑の明かり。中は自分の明かり（懐中電灯・ヘッドライト・スマートウォッチのライト。決定 0143）が頼り
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+肝試し（夜、フレンドと回る）・謎を解く・探検
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+丘の上で、町と道が見下ろせる
+</li><li>
+中は入り組んでいて隠れる場所が多い（かくれんぼ・鬼ごっこに向く）
+</li><li>
+弱み：中は暗く、道に迷いやすい。出口が少ない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>夜の肝試し</td><td>自分の明かりだけで、玄関から塔の最上階まで行って帰る</td><td>新しい仕組みが要る（懐中電灯などの明かり。決定 0143）</td></tr><tr><td>2</td><td>止まった時計</td><td>最上階で時計を鳴らすと実績</td><td>新しい仕組みが要る（しかけ）</td></tr><tr><td>3</td><td>勝手に開く扉</td><td>近づくと扉が開く・閉まる。音でびっくり</td><td>新しい仕組みが要る（しかけと音）</td></tr><tr><td>4</td><td>回る本棚</td><td>本を 1 冊引くと本棚が回り、隠し通路</td><td>新しい仕組みが要る（しかけ）</td></tr><tr><td>5</td><td>からくり人形の部品集め</td><td>館の中に散らばった部品を集めて、人形を動かす</td><td>新しい仕組みが要る（集める・組む）</td></tr><tr><td>6</td><td>かくれんぼ</td><td>入り組んだ館でフレンドとかくれんぼ</td><td>できる（館があれば）</td></tr><tr><td>7</td><td>館を買う</td><td>遊びを終えたあと、館を「お化け屋敷の家」として買える（案）</td><td>新しい仕組みが要る（建物つきの土地）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地（ただし 7 の案を決めるときに見直す）。館の壁・家具は壊せない
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F006-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F006-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F006-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F006-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Blender で、本体・塔・建て増しの部屋を部品で組む（窓・扉・屋根の部品を使い回す）。中の間取りは肝試しの道順から決める
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+外 15,000〜25,000 三角形（いくつかのメッシュに分ける）、中の家具 10 種ほど。質感は石・木 3 色・屋根・真鍮
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F006&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mansion&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;artificial&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;either&quot;,
+  &quot;type&quot;: &quot;building&quot;,
+  &quot;needs&quot;: [&quot;town-outskirts&quot;, &quot;small-hill&quot;],
+  &quot;provides&quot;: [],
+  &quot;sizeCells&quot;: [45, 36],
+  &quot;heightCells&quot;: 22,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-21</td><td>案</td><td>懐中電灯などができれば、夜の洋館や夜の学校で肝試しをする遊びが考えられる</td></tr><tr><td>2026-12-08</td><td>足した</td><td>夜の肝試し（夜の洋館 or 夜の学校。世界観に合うものができるなら可）</td></tr></tbody></table></div>
+</section><section id="F007" class="fieldpart">
+<h2>F007 魔法の学び舎の旧校舎（夜の肝試し）</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F007・名前「魔法の学び舎の旧校舎」（仮）・英名 old-academy・テーマ：館
+</li><li>
+剣と魔法の時代に、魔法を学ぶ子どもたちが通った木と石の学び舎。新しい学び舎ができて使われなくなった。夜になると「七つのふしぎ」が起きると言われ、肝試しの場所になっている
+</li><li>
+<strong>印</strong>：作り方 <strong>置く物</strong>・<strong>人工</strong>・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：どちらでも（町の近くの丘・林の中）
+</li><li>
+種類：建物
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：2 階建ての細長い学び舎。下は石、上は木の板張り。屋根の真ん中に小さな鐘楼があり、鐘が下がる。並んだ縦長の窓、玄関の上に星と月の形の窓。前は土の運動場で、古い木の遊具と、魔法の練習に使った的が残る。窓の中に、小さな机と黒板の影。草が窓の下まで伸びている
+</li><li>
+<strong>遠くから見つけたところ</strong>：林の中の開けた所に、鐘楼のついた横長の屋根が見える。鐘楼の上の風見（ほうきの形）が目印
+</li><li>
+<strong>夜</strong>：真っ暗な窓の列の中で、2 階の音楽の部屋の窓だけ、ときどき紫の光がゆれる。鐘楼の鐘が、風もないのに 1 回だけ鳴ることがある
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+剣と魔法の時代、町の魔法使いたちが、子どもに火・水・風の小さな魔法を教えるために建てた。子どもが増えて町の中に新しい学び舎ができ、ここは使われなくなった
+</li><li>
+子どもたちの練習した魔法が、少しだけ建物に残っている。それが夜の「七つのふしぎ」になったと言われる
+</li><li>
+七つのふしぎ（例）：①音楽の部屋で勝手に鳴る笛 ②数が変わる階段 ③しゃべる黒板 ④夜だけ現れる 8 つめの教室 ⑤鐘楼の鐘 ⑥運動場を走るほうき ⑦ ⑦つめを知った人はいない
+</li><li>
+怖すぎず、少し不思議で楽しい話にする（13 歳未満も遊ぶ）
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+学校の怪談：夜の学校という特別な場所から生まれ、1980〜90 年代に全国に広がった。七つ集めて「七不思議」と呼ぶ（実際は七つより多い）。舞台はトイレ・特別教室・音楽室が多い
+</li><li>
+借りる仕組み：<strong>人がいなくなった夜の学校は、昼とのちがいで不思議な話が生まれる</strong>。「七つのふしぎ」の数え方と、特別な部屋（音楽の部屋・鐘楼）を舞台にすること。実在の話（人物・事件）は写さず、ゲンノウ国の魔法の学び舎の話にする
+</li><li>
+出典：<a href="https://realsound.jp/book/2024/05/post-1670048.html/amp">https://realsound.jp/book/2024/05/post-1670048.html/amp</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+人工：町の魔法使いたちが子どものために建てた。使われなくなって長い。建物はしっかりしていて、中に入れる
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>町の近くの丘・林の中の開けた所</strong>（子どもが歩いて通えた距離）。運動場の平らな所
+</li><li>
+用意できる立地：なし
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+敷地 約 54 × 36 マス（60 × 40 m。運動場を含む）、校舎 36 × 10 マス。鐘楼の高さ 15 マス（17 m）
+</li><li>
+中を回る時間：七つのふしぎを回って 6〜10 分
+</li><li>
+どこから見つけられるか：鐘楼とほうきの風見が林の上に。夜は紫の光
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+1 階は灰色の石、2 階は白っぽい木の板と濃い茶の柱。屋根は青緑の板。星と月の窓
+</li><li>
+中：小さな机と椅子・黒板・棚の薬の瓶・魔法の練習の的。天井 3 マス以上
+</li><li>
+夜：真っ暗。音楽の部屋の紫の光。中は自分の明かりが頼り
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+肝試し・謎を解く（七つのふしぎ集め）・探検・フレンドと遊ぶ（教室で集まる）
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+林に囲まれ、外から中が見えにくい（集まって何かをするのに向く）
+</li><li>
+運動場は平らで広く、乗り物で入れる
+</li><li>
+弱み：林の中で、遠くからの見通しはきかない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>七つのふしぎ集め</td><td>夜、ふしぎを 1 つずつ見つけて記録。全部で実績</td><td>新しい仕組みが要る（しかけ・記録・明かり）</td></tr><tr><td>2</td><td>夜の肝試し</td><td>自分の明かりで、玄関から鐘楼まで行って鐘を鳴らす</td><td>新しい仕組みが要る（明かり。決定 0143）</td></tr><tr><td>3</td><td>8 つめの教室</td><td>夜だけ現れる教室。中に小さなごほうび</td><td>新しい仕組みが要る（時刻で変わる部屋）</td></tr><tr><td>4</td><td>魔法の的あて</td><td>運動場の的に魔法や弓を当てる</td><td>できる（戦いの道具）。点数は新しい仕組み</td></tr><tr><td>5</td><td>教室で集まる</td><td>フレンドと机に座って話す・黒板に絵を描く</td><td>新しい仕組みが要る（黒板に描く）</td></tr><tr><td>6</td><td>笛を鳴らす</td><td>音楽の部屋の楽器を鳴らす</td><td>新しい仕組みが要る（楽器）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地。建物と家具は壊せない
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F007-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F007-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F007-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F007-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Blender で、教室 1 つ分の部品（壁・窓・床・天井）を作って並べる（使い回す）。鐘楼と玄関は別の部品
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+外 10,000〜15,000 三角形、机と椅子は 1 種を使い回す。質感は石・木 2 色・屋根
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F007&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mansion&quot;,
+  &quot;build&quot;: &quot;prop&quot;,
+  &quot;origin&quot;: &quot;artificial&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;either&quot;,
+  &quot;type&quot;: &quot;building&quot;,
+  &quot;needs&quot;: [&quot;near-town&quot;, &quot;forest-clearing&quot;],
+  &quot;provides&quot;: [],
+  &quot;sizeCells&quot;: [54, 36],
+  &quot;heightCells&quot;: 15,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-21</td><td>案</td><td>懐中電灯などができれば、夜の洋館や夜の学校で肝試しをする遊びが考えられる</td></tr><tr><td>2026-12-08</td><td>足した</td><td>夜の肝試し（夜の洋館 or 夜の学校。世界観に合うものができるなら可）</td></tr></tbody></table></div>
+</section><section id="F008" class="fieldpart">
+<h2>F008 つづら折りの峠道</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F008・名前「つづら折りの峠道」（仮）・英名 switchback-pass・テーマ：山道
+</li><li>
+急な山の斜面を、荷馬車が登れる傾きでジグザグに折り返して登る道。てっぺんの峠に石の休み小屋と、両側の国を見渡せる場所
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（斜面の地形＋道の石垣・小屋の物）・<strong>両方</strong>（自然の山＋人の道）・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：山道
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：幅 4 マスほどの土と砂利の道。谷側は低い石垣と木の杭。折り返しの角は丸く広く、荷馬車が回れる。山側は岩肌と高山の草花。登るほど木が低くなり、最後は草と岩だけ。足もとに小石、遠くで山の鳥の声、冷たい風
+</li><li>
+<strong>遠くから見つけたところ</strong>：ふもとから見上げると、緑と灰色の斜面に、細い白い線が何十回も折り返して上へ続く。てっぺんの鞍部に小屋の屋根
+</li><li>
+<strong>夜</strong>：折り返しの角ごとに石の灯籠（からくりのランプ）が立ち、光の点がジグザグに山を登って見える
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+昔は、山を越えるには岩をよじ登るしかなかった。からくりの時代、2 つの町を荷馬車で結ぶために、石工とからくり師が 5 年かけて斜面を切り開いた。折り返しの数は、山側から数えて 48
+</li><li>
+峠の小屋は、雪の日に旅人を泊めるために建てられた。小屋の番人は代々、ふもとに灯籠の明かりで天気を知らせる
+</li><li>
+言い伝え：「折り返しの数を、登りながら声に出して数えると、峠で必ず晴れる」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+つづら折り：急な坂をゆるい傾きで登るためのジグザグ。近道をすると土と草が傷む
+</li><li>
+ステルヴィオ峠（イタリア）：1820〜1825 年に、2 つの国を荷車で結ぶために作られた道。北側は 48 のヘアピンカーブ。作ったころから道すじはほとんど変わらない
+</li><li>
+借りる仕組み：<strong>荷車が登れる傾きにするため、急な斜面を何十回も折り返す。峠に休み場</strong>。名前・正確な形は写さない
+</li><li>
+出典：<a href="https://issuu.com/atfalacademy/docs/hiking_merit_badge_pamphlet_35907/24">https://issuu.com/atfalacademy/docs/hiking_merit_badge_pamphlet_35907/24</a> ・ <a href="https://pirelli.com/global/en-ww/road/bicycles/when-roads-become-monuments-136536">https://pirelli.com/global/en-ww/road/bicycles/when-roads-become-monuments-136536</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+斜面は自然（氷河と川が削った急な谷の壁）。道は人工：からくりの時代に、2 つの町を荷馬車で結ぶために切り開いた。今も使われている
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>山と山の間の鞍部（峠）</strong>と、そこへ上がる急な斜面（高低差 60〜120 m）。両側に町か平地
+</li><li>
+用意できる立地：峠の見晴らし 1・峠の休み小屋 1・ふもとの登り口 2（両側）
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+斜面の幅 約 90 マス（100 m）、高低差 54〜108 マス（60〜120 m）。道の幅 4 マス（荷馬車が通る。共通の決まり帳 3）
+</li><li>
+登るのにかかる時間：人の走りで 2〜3 分、馬で 1 分ほど
+</li><li>
+どこから見つけられるか：ふもとから折り返しの白い線が。夜は灯籠の光の列
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+道：土と砂利。谷側に低い石垣（高さ 1 マス）と木の杭。角は広く丸い
+</li><li>
+峠の小屋：灰色の石、黒い板屋根、煙突
+</li><li>
+植物：下は針葉樹の林、上は高山の草花と岩
+</li><li>
+夜：角ごとの灯籠
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+通り抜ける（町と町を結ぶ）・登る・休む・眺める
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+峠を押さえると、2 つの町の間の行き来を見張れる
+</li><li>
+上から下の折り返しが全部見えるので、登ってくる人がすぐわかる
+</li><li>
+近道（斜面を直に下る）は速いが、落ちる・傷つく
+</li><li>
+弱み：道の上は隠れる所がない。上から狙われやすい
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>峠越え</td><td>荷馬車・馬で峠を越えて隣の町へ</td><td>できる（乗り物）</td></tr><tr><td>2</td><td>下り坂の競走</td><td>峠からふもとまで、ホバーバイクで下る速さを競う</td><td>できる（乗り物）。計るのは新しい仕組み</td></tr><tr><td>3</td><td>峠の小屋で休む</td><td>小屋のたき火で温まる・泊まる</td><td>新しい仕組みが要る（休む場所）</td></tr><tr><td>4</td><td>灯籠をともす</td><td>夕方、角の灯籠を下から順にともしていく</td><td>新しい仕組みが要る（ともせる明かり）</td></tr><tr><td>5</td><td>高山の草花</td><td>上の方だけで採れる草花・薬草</td><td>できる（採集）</td></tr><tr><td>6</td><td>折り返しを数える</td><td>48 の角を数えながら登ると峠で実績</td><td>新しい仕組みが要る（通ったしるし）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+道は買えない（みんなの道）。峠の小屋は運営の休み場。斜面は採集場
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F008-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F008-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F008-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F008-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Houdini の地形（斜面と、道の切り込み・折り返し）。石垣・杭・灯籠・小屋は Blender の部品を並べる。傾きは馬・荷馬車が登れる値を試しのプレイスで決める（共通の決まり帳 3）
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形＋石垣の部品 3 種・灯籠 1 種（48 個）・小屋 1。灯籠は同じメッシュを使い回す
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F008&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;mountain-path&quot;,
+  &quot;needs&quot;: [&quot;mountain-saddle&quot;, &quot;steep-slope&quot;],
+  &quot;provides&quot;: [&quot;pass-lookout&quot;, &quot;pass-hut&quot;, &quot;trailhead&quot;, &quot;trailhead&quot;],
+  &quot;sizeCells&quot;: [90, 120],
+  &quot;heightCells&quot;: 90,
+  &quot;visibleFromM&quot;: 300
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
+</section><section id="F009" class="fieldpart">
+<h2>F009 やせ尾根の道</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F009・名前「やせ尾根の道」（仮）・英名 ridge-path・テーマ：山道
+</li><li>
+2 つの頂を結ぶ、両側が切れ落ちた細い岩の尾根。道というより、尾根の背そのものを歩く。足を踏み外さずに渡れるか
+</li><li>
+<strong>印</strong>：作り方 <strong>地形</strong>・<strong>自然</strong>・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：山道（尾根）
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：幅 1〜2 マスの、ぎざぎざの赤茶色の岩の背。左右はどちらも急な斜面で、ずっと下に谷と湖が見える。岩は手をかけられる段があり、ところどころで両手を使って越える。風が強く、雲が足もとを流れていく。岩の割れ目に小さな高山の花
+</li><li>
+<strong>遠くから見つけたところ</strong>：谷から見上げると、空を背にした、のこぎりの刃のような細い稜線が 2 つの頂をつないでいる
+</li><li>
+<strong>夜</strong>：満天の星。尾根の線が、星空を切り取る黒い影になる。両側の谷に、町の明かりと湖に映る月
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+火山の時代に、2 つの火口の間の壁が削られ残ったもの。石の民は、この尾根を渡りきることを大人になる試しにしたという
+</li><li>
+剣と魔法の時代には、2 つの頂の見張り同士が、尾根を走って知らせを運んだ
+</li><li>
+言い伝え：「尾根の真ん中で風が止まったら、山の精が見ている。そこで休んではいけない」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+クリブ・ゴッホ（英国スノードン）：技術の難しさはやさしいが、両側が切れ落ちていて、足を踏み外すと命にかかわる。風や雨や雪で難しくなる。道を外れやすい
+</li><li>
+借りる仕組み：<strong>難しくはないが、両側が切れ落ちていて怖い細い尾根</strong>。天気で難しさが変わる。名前・形は写さない
+</li><li>
+出典：<a href="https://thebmc.co.uk/how-to-scramble-crib-goch">https://thebmc.co.uk/how-to-scramble-crib-goch</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然：火山の 2 つの火口（または氷河の 2 つの谷）の間の壁が、両側から削られて細く残った
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>山の稜線</strong>。2 つの頂の間、両側に深い谷（片側に湖があるとなおよい）
+</li><li>
+用意できる立地：両端の頂の見晴らし 2
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+長さ 約 180〜270 マス（200〜300 m）、幅 1〜3 マス。両側の落差 45〜90 マス（50〜100 m）
+</li><li>
+渡る時間：人の走りでなく、ゆっくり歩いて 2〜3 分
+</li><li>
+どこから見つけられるか：谷から空を背にした稜線として。山の上の目印
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+赤茶と灰色の火山の岩、ぎざぎざ。手をかける段がある
+</li><li>
+植物：割れ目の小さな高山の花と苔だけ
+</li><li>
+夜：光らない。星空の影
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+渡る（スリル）・眺める・2 つの頂を結ぶ近道
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+2 つの頂の間の、いちばんの近道（谷を回るより速い）
+</li><li>
+両側がよく見え、どちらの谷も見張れる
+</li><li>
+弱み：逃げ場がない。押されたり、風で落ちたりする。戦いには向かない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>尾根渡り</td><td>足を踏み外さずに端から端まで渡る（2026-11-10 村上の例「崖なら足を踏み外さずに渡れるか」）</td><td>できる（地形）</td></tr><tr><td>2</td><td>強い風</td><td>時々、横から風が吹いて体が押される</td><td>新しい仕組みが要る（風の力）</td></tr><tr><td>3</td><td>天気で難しく</td><td>雨・雪の日は足が滑る</td><td>新しい仕組みが要る（天気）</td></tr><tr><td>4</td><td>知らせを運ぶ</td><td>頂の見張りから、もう片方の頂へ手紙を運ぶ</td><td>新しい仕組みが要る（運ぶ頼みごと）</td></tr><tr><td>5</td><td>高山の花</td><td>割れ目に咲くめずらしい花を採る</td><td>できる（採集）</td></tr><tr><td>6</td><td>大人の試し</td><td>渡りきると実績「尾根を渡った」</td><td>新しい仕組みが要る（通ったしるし）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地。落ちても、下の谷に落ちるだけ（死なない高さか、水に落ちる形にするかは試しで決める）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F009-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F009-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F009-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F009-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で足す
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形だけ。岩の置き物 5 種ほど
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F009&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;build&quot;: &quot;terrain&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;mountain-path&quot;,
+  &quot;needs&quot;: [&quot;ridgeline&quot;, &quot;two-peaks&quot;],
+  &quot;provides&quot;: [&quot;summit-lookout&quot;, &quot;summit-lookout&quot;],
+  &quot;sizeCells&quot;: [230, 60],
+  &quot;heightCells&quot;: 80,
+  &quot;visibleFromM&quot;: 300
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
+</section><section id="F010" class="fieldpart">
+<h2>F010 岩壁の桟道</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F010・名前「岩壁の桟道」（仮）・英名 cliff-plank-path・テーマ：山道
+</li><li>
+切り立った峡谷の岩壁に、木の板と鉄の腕木で取り付けた細い通り道。足もとのすき間から、ずっと下の川が見える
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（峡谷の地形＋桟道の物）・<strong>両方</strong>（自然の岩壁＋人の道）・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：山道（崖の道）
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：灰色と黄土色の縦にそびえる岩壁に、腰ほどの高さに鉄の棒が打ち込まれ、その上に幅 1〜2 マスの木の板が並ぶ。板は古いものと新しいものがまざり、古い板は黒ずんで少したわむ。岩に鎖の手すり。板のすき間から、下の青緑の川と白い泡が見える。風が峡谷を吹き上げ、川の音が反響する
+</li><li>
+<strong>遠くから見つけたところ</strong>：峡谷の向かいから見ると、垂直な岩壁の中ほどに、細い茶色の線が横に走っている。線の上に、ときどき動く人影
+</li><li>
+<strong>夜</strong>：桟道に間をあけて吊った小さなランタンが、岩壁に点線を描く。下の川は月の光で白く光る
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+からくりの時代、峡谷の奥に水車の発電の小屋（からくりの力の小屋）を作ったとき、職人が通うために岩壁に板を渡した。のちに町の長が歩いて渡り、「長の小道」と呼ばれるようになった
+</li><li>
+それより昔、剣と魔法の時代には、山の上の祠へ通う修行者が、岩に木の杭を打ち込んで最初の道を作ったと伝わる
+</li><li>
+言い伝え：「古い板を踏んでも落ちなかった者は、山に認められた者」。古い板の何枚かは、今も修行者の時代の物だという
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+華山の長空桟道（中国）：道士が 700 年以上前に、岩壁に木の梁と石の釘で作ったと伝わる。長さ約 100〜130 m
+</li><li>
+カミニート・デル・レイ（スペイン）：1901〜1905 年に、水力発電所の作業員が通うために作られた。1921 年に国王が歩いて「王の小道」と呼ばれた。危険になって閉じられ、2015 年に作り直されて再開
+</li><li>
+借りる仕組み：<strong>岩壁に腕木を打ち込み、板を渡して作った道</strong>。修行の道 → 職人の道 → 名前が付く、という歴史の重なり。古い道と新しい道が並ぶ。名前・形は写さない
+</li><li>
+出典：<a href="https://www.travelchinaguide.com/attraction/shaanxi/xian/mount-huashan-plank-walk.htm">https://www.travelchinaguide.com/attraction/shaanxi/xian/mount-huashan-plank-walk.htm</a> ・ <a href="https://en.wikipedia.org/wiki/Caminito_del_Rey">https://en.wikipedia.org/wiki/Caminito_del_Rey</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+峡谷は自然（川が深く削った）。桟道は人工：修行者の杭の道を、からくりの時代に職人が板と鉄で作り直した。今も使われている（古い板が少し残る）
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>深い峡谷・切り立った岩壁</strong>（高さ 50〜100 m）。下に川。峡谷の奥に何か（小屋・滝・祠）がある
+</li><li>
+用意できる立地：峡谷の奥の小さな平地 1（小屋・祠）・岩壁の途中の見晴らし台 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+長さ 約 180〜270 マス（200〜300 m）、板の幅 1〜2 マス。川からの高さ 45〜90 マス（50〜100 m）
+</li><li>
+渡る時間：歩いて 2〜3 分
+</li><li>
+どこから見つけられるか：峡谷の入口か向かいの岩壁から、岩壁の茶色の線
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+岩壁：灰色と黄土色の縦の層。板：濃い茶の木、古い板は黒ずむ。腕木と手すりの鎖は鉄（さび色）
+</li><li>
+植物：岩の割れ目に低い木がところどころ
+</li><li>
+夜：吊りランタン
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+通り抜ける（峡谷の奥へ）・スリルを味わう・眺める
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+峡谷の奥へ行く、ほかにない道（ここを押さえると奥へ行けない）
+</li><li>
+1 人ずつしか通れないので、守る側が強い
+</li><li>
+弱み：すれ違えない。逃げ場がない。板が壊れると落ちる
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>桟道を渡る</td><td>下を見ずに渡る。古い板を踏むとたわむ</td><td>新しい仕組みが要る（たわむ・きしむ板）</td></tr><tr><td>2</td><td>古い板の試し</td><td>古い板だけを踏んで渡ると実績</td><td>新しい仕組みが要る（踏んだしるし）</td></tr><tr><td>3</td><td>峡谷の奥の小屋</td><td>からくりの力の小屋で、めずらしい部品が手に入る</td><td>新しい仕組みが要る（小屋と頼みごと）</td></tr><tr><td>4</td><td>川への飛び込み</td><td>見晴らし台から下の深い川へ飛び込む</td><td>できる（地形と水）</td></tr><tr><td>5</td><td>板の修理</td><td>壊れた板を、クラフトした板で直すと通れる</td><td>新しい仕組みが要る（直せる道）</td></tr><tr><td>6</td><td>釣り</td><td>峡谷の川の流れで釣る</td><td>できる（釣り）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地。桟道は壊せない（5 の案を決めるときに見直す）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F010-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F010-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F010-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F010-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+峡谷：Houdini の地形。桟道：Blender で、板・腕木・鎖の 1 区切りを作って岩壁に沿って並べる（使い回す）
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+1 区切り 300 三角形ほど × 100〜150。ランタン 1 種。質感は木 2 種・鉄
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F010&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;mountain-path&quot;,
+  &quot;needs&quot;: [&quot;gorge&quot;, &quot;sheer-cliff&quot;, &quot;river&quot;],
+  &quot;provides&quot;: [&quot;gorge-end-flat&quot;, &quot;cliff-lookout&quot;],
+  &quot;sizeCells&quot;: [230, 40],
+  &quot;heightCells&quot;: 80,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
+</section><section id="F011" class="fieldpart">
+<h2>F011 杉並木の石段の参道</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F011・名前「杉並木の石段の参道」（仮）・英名 stone-stairway・テーマ：山道
+</li><li>
+ふもとから山の上の祠まで、大きな杉の並木の間を、苔むした石段が何千段も続く。薄暗く、静かで、空気がひんやりする
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（山腹の地形＋石段・杉・祠の物）・<strong>両方</strong>・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：山道（参道）
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：幅 3 マスほどの石段。石は不ぞろいで、角が丸く、緑の苔に覆われる。両側に、大人が何人も手をつないで囲むほどの太い杉が、まっすぐ空へ並ぶ。木の間から光の筋が差し込む。途中に、小さな石の灯籠、湧き水の手水鉢、木の鳥居のような門（ゲンノウ国の「山門」）。苔と土と木の香り、遠くで鈴の音
+</li><li>
+<strong>遠くから見つけたところ</strong>：山のふもとから見ると、山腹にまっすぐ、濃い緑の杉の帯が上へ伸びる。帯のてっぺんに、祠の屋根が小さく見える
+</li><li>
+<strong>夜</strong>：石段の両側の灯籠に火がともり、光の道が山の上へ続く。杉の間は真っ暗で、蛍が飛ぶ
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+剣と魔法の時代、山の上に「山の精」をまつる祠が作られた。修行者の長が、何十年もかけて石段を積み、両側に杉の苗を植えた。今の杉は、そのとき植えた木が何百年も育ったもの
+</li><li>
+石段の数は 2,000 段を超える。途中の石のどこかに、ひょうたん・杯・葉っぱなどの彫り物が隠れていて、全部見つけると願いがかなうと言われる
+</li><li>
+言い伝え：「石段を数えながら登ると、登るたびに数がちがう」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+羽黒山の表参道（山形）：2,446 段・約 1.7 km の石段。樹齢 350〜500 年の杉並木。石段は 1648 年に工事が始まったとされ、杉は当時の僧が植えたと伝わる。石段の途中の彫り物を探す楽しみがある
+</li><li>
+借りる仕組み：<strong>山の上の祠へ、石段を積み、並木を植えて、何百年かけて今の姿になった参道</strong>。途中の休み場・湧き水・隠れた彫り物。名前・段の数・建物の形は写さない
+</li><li>
+出典：<a href="https://tabi-mag.jp/yg0103/">https://tabi-mag.jp/yg0103/</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+山腹は自然。石段・杉並木・祠は人工：剣と魔法の時代に修行者が作り、何百年も手入れされてきた。今もお参りの人が通う
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>山腹</strong>（ふもとから頂近くまで、高低差 100〜200 m）。湿った斜面（杉が育つ）。ふもとに町か村
+</li><li>
+用意できる立地：ふもとの門前（店・茶屋）1・途中の休み場 2・山の上の祠の広場 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+長さ 約 900〜1,500 マス（1〜1.7 km）、幅 3 マス＋並木。高低差 90〜180 マス（100〜200 m）
+</li><li>
+登る時間：人の走りで 4〜6 分（ゲームでは長いので、途中に休み場とリコールの場所）
+</li><li>
+どこから見つけられるか：ふもとから杉の帯と、てっぺんの祠の屋根
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+石段：灰色の不ぞろいな石、苔。灯籠は石。山門は朱色の木
+</li><li>
+杉：太くまっすぐ、樹皮は赤茶色の縦の筋
+</li><li>
+夜：灯籠の火の道。蛍
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+お参り・登る・休む・探す（彫り物）・静かに過ごす
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+山の上の祠の広場へ行く、いちばん楽な道（傾きは急だが段がある）
+</li><li>
+並木で見通しがきかず、隠れやすい
+</li><li>
+弱み：石段は一本道で、上と下から挟まれると逃げられない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>彫り物探し</td><td>石段のどこかの彫り物を 7 つ見つける。全部で実績</td><td>新しい仕組みが要る（見つけたしるし）</td></tr><tr><td>2</td><td>祠にお参り</td><td>祠で鈴を鳴らすと、1 日 1 回小さなごほうび</td><td>新しい仕組みが要る（1 日 1 回の出来事）</td></tr><tr><td>3</td><td>湧き水</td><td>手水鉢の水を飲むと HP が戻る。水筒にくめる</td><td>新しい仕組みが要る（水をくむ）</td></tr><tr><td>4</td><td>門前の茶屋</td><td>ふもとの茶屋でお団子を買う</td><td>新しい仕組みが要る（茶屋の店）</td></tr><tr><td>5</td><td>夜の灯籠参り</td><td>夜、灯籠の道を祠まで登る</td><td>新しい仕組みが要る（ともる明かり）</td></tr><tr><td>6</td><td>杉の葉と実</td><td>落ちた杉の葉・実を拾う（クラフトの材料）</td><td>できる（採集）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+参道と祠は買えない。杉並木は切れない。ふもとの門前は買える土地にしてよい（店）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F011-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F011-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F011-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F011-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+山腹：Houdini の地形（参道の切り込み）。石段の 1 区切り・杉・灯籠・山門・祠は Blender の部品を並べる（使い回す）
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+杉は 1〜2 種を数百本並べる（遠くは粗く）。石段の区切り 2 種・灯籠 1 種。いちばん重いのは杉の数。試しのプレイスで数を決める
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F011&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;mountain-path&quot;,
+  &quot;needs&quot;: [&quot;mountainside&quot;, &quot;humid-slope&quot;, &quot;town-at-foot&quot;],
+  &quot;provides&quot;: [&quot;gate-front&quot;, &quot;rest-spot&quot;, &quot;rest-spot&quot;, &quot;shrine-plaza&quot;],
+  &quot;sizeCells&quot;: [30, 1200],
+  &quot;heightCells&quot;: 150,
+  &quot;visibleFromM&quot;: 300
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
+</section><section id="F012" class="fieldpart">
+<h2>F012 鎖場</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F012・名前「鎖場」（仮）・英名 chain-rocks・テーマ：山道
+</li><li>
+山頂の手前の岩壁に、太い鉄の鎖が上から垂れている。鎖をつかんで岩をよじ登れば頂上まで近道。どの鎖にも、遠回りの巻き道がある
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（岩壁の地形＋鎖の物）・<strong>両方</strong>・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：山道（岩場）
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：灰色の大きな岩の壁が、段になって 3 つ重なる。それぞれの壁に、こぶしほどの太さの鉄の鎖が上から垂れ、岩に打った輪に留めてある。鎖の輪は、たくさんの手でつかまれて、そこだけ銀色に光る。1 つめの壁はゆるい坂、2 つめは急、3 つめはほとんど垂直。岩の脇に、ぐるりと回る土の巻き道。上から冷たい風と、頂上の旗のはためく音
+</li><li>
+<strong>遠くから見つけたところ</strong>：山の上の方、頂上のすぐ下に、灰色の岩の段が 3 つ。その上に、色とりどりの小さな旗が並ぶ頂上
+</li><li>
+<strong>夜</strong>：鎖の銀色が月の光を返し、岩壁に細い光の線が縦に 3 本。頂上の旗の柱に小さな明かり
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+剣と魔法の時代、山の頂上は「天にいちばん近い場所」と言われ、修行者が岩をよじ登ってお参りした。落ちる人が出たので、町の鍛冶屋が鎖を打ち、修行者たちが岩に留めた
+</li><li>
+鎖は 3 本あり、下から「ためしの鎖」「なかの鎖」「天の鎖」と呼ばれる。天の鎖を登りきると、一人前の修行者と認められた
+</li><li>
+言い伝え：「鎖の輪の 1 つに、鍛冶屋の印が打ってある。その輪をつかんだ者は、山で迷わない」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+石鎚山（愛媛）の鎖場：試しの鎖・一の鎖（33 m）・二の鎖（65 m）・三の鎖（68 m）。三の鎖はほぼ垂直。どの鎖にも巻き道がある
+</li><li>
+ヴィア・フェラータ（アルプス）：鉄のワイヤー・はしご・足場を岩に付けた道
+</li><li>
+借りる仕組み：<strong>登り方を選べる道</strong>（鎖で近道・巻き道で遠回り）。だんだん難しくなる 3 段。名前・長さ・形は写さない
+</li><li>
+出典：<a href="https://yamahack.com/1949">https://yamahack.com/1949</a> ・ <a href="https://www.muchbetteradventures.com/magazine/what-is-via-ferrata/">https://www.muchbetteradventures.com/magazine/what-is-via-ferrata/</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+岩壁は自然（溶岩が固まった岩の段）。鎖は人工：剣と魔法の時代に、鍛冶屋と修行者が付けた。何度も付け直され、今も使われている
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>山頂の手前の岩場</strong>（高低差 50〜80 m の段）。頂上に人が集まれる広さ
+</li><li>
+用意できる立地：頂上の広場 1（見晴らし）
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+3 つの壁の高さ 約 15・30・30 マス（17・34・34 m）、幅 20〜30 マス
+</li><li>
+鎖で登る時間：1〜2 分。巻き道は 3〜4 分
+</li><li>
+どこから見つけられるか：山の上の岩の段と頂上の旗
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+灰色の溶岩の岩、角ばった段。鎖は黒い鉄で、つかむ所は銀色にすれる
+</li><li>
+植物：岩の割れ目に低い高山の草
+</li><li>
+頂上：色とりどりの小さな旗（文字なし）
+</li><li>
+夜：鎖の光の線
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+登る（近道と遠回りを選ぶ）・頂上で眺める・修行（試し）
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+頂上への近道。鎖を使えば巻き道の半分の時間
+</li><li>
+頂上は山のまわりがすべて見渡せる
+</li><li>
+弱み：鎖の途中は両手がふさがり、何もできない。落ちると下の段まで
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>鎖を登る</td><td>鎖をつかんで岩をよじ登る</td><td>新しい仕組みが要る（つかんで登る動き）</td></tr><tr><td>2</td><td>近道か遠回りか</td><td>鎖（速いが落ちる）か巻き道（遅いが安全）かを選ぶ</td><td>地形はできる。鎖は 1 の仕組み</td></tr><tr><td>3</td><td>天の鎖の試し</td><td>3 本とも鎖で登りきると実績</td><td>新しい仕組みが要る（通ったしるし）</td></tr><tr><td>4</td><td>鍛冶屋の印の輪</td><td>印の輪を見つけてつかむとごほうび</td><td>新しい仕組みが要る（見つけるしかけ）</td></tr><tr><td>5</td><td>頂上の旗</td><td>頂上に自分の色の小旗を立てる（しばらく残る）</td><td>新しい仕組みが要る（置いて残る物）</td></tr><tr><td>6</td><td>頂上で夕日・朝日</td><td>フレンドと頂上で日の出を待つ</td><td>できる</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+買えない土地。鎖は壊せない。落ちたときの傷み（高さ）は試しのプレイスで決める
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F012-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F012-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F012-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F012-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+岩壁：Houdini の地形（3 つの段と巻き道）。鎖：Blender で輪のつながりを 1 本作り、長さを変えて使う
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+鎖 3 本（輪は同じ形の繰り返し）、旗の柱 1。軽い
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F012&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;mountain-path&quot;,
+  &quot;needs&quot;: [&quot;below-summit&quot;, &quot;rock-steps&quot;],
+  &quot;provides&quot;: [&quot;summit-plaza&quot;],
+  &quot;sizeCells&quot;: [30, 60],
+  &quot;heightCells&quot;: 75,
+  &quot;visibleFromM&quot;: 300
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
+</section><section id="F013" class="fieldpart">
+<h2>F013 森の窪んだ古道</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F013・名前「森の窪んだ古道」（仮）・英名 sunken-lane・テーマ：森
+</li><li>
+森の中を抜ける古い道。何百年も人と牛と荷車が通ったので、道が両側の地面より背丈の 2〜3 倍も深く掘れ、上で枝が重なって緑のトンネルになっている
+</li><li>
+<strong>印</strong>：作り方 <strong>地形</strong>（掘れた道と土手）・<strong>両方</strong>（自然の森＋人が作った道）・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：森・道ばた
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：足もとは踏み固められた赤茶色の土と、轍の跡。両側は高さ 3〜6 m の土の壁で、木の根がむき出しになり、シダと苔が垂れる。上では両側の木の枝が重なり、天井のように道を覆う。光は葉を通って緑色にやわらぐ。音がこもり、自分の足音が響く。ところどころ、土の壁に古い石の道しるべが半分埋まっている
+</li><li>
+<strong>遠くから見つけたところ</strong>：森のふちに、黒い口を開けたような緑のトンネルの入口。入口の両脇に、古い石の道しるべ
+</li><li>
+<strong>夜</strong>：トンネルの中は真っ暗。根のすき間で光る虫が、土の壁に小さな星のように点々と。出口の先に月明かり
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+原始の時代、獣が通った細い道を、石の民が使い始めた。剣と魔法の時代には、山の村から町の市へ、牛と荷車が毎週通う「市の道」になった。雨は道を流れ、人の足と車輪と雨が、何百年もかけて道を掘り下げた
+</li><li>
+からくりの時代に新しい広い道ができ、ここを通る人は少なくなった
+</li><li>
+言い伝え：「土の壁から出ている根に、旅人が小さな布を結ぶと、無事に市に着く」。今も根に色あせた布がいくつも結ばれている
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+英国ドーセットのホロウェイ（窪んだ道）：家畜を追う道や巡礼の道が、何百年の人の足・馬や牛のひづめ・市へ行く荷車の車輪と雨で、まわりの地面より深く掘れた。やわらかい岩の土地に多い。深い所はまわりより 6 m ほど低い
+</li><li>
+借りる仕組み：<strong>人と車と雨が、何百年かけて道を掘り下げた</strong>。両側の土の壁・むき出しの根・上で重なる枝のトンネル。名前・場所は写さない
+</li><li>
+出典：<a href="https://www.atlasobscura.com/places/holloways-of-dorset">https://www.atlasobscura.com/places/holloways-of-dorset</a> ・ <a href="https://www.nationaltrust.org.uk/discover/history/gardens-landscapes/what-are-sunken-lanes">https://www.nationaltrust.org.uk/discover/history/gardens-landscapes/what-are-sunken-lanes</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+道は人が作り、深さは人と車と雨が作った。土はやわらかい砂岩。両側の木は自然の森
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>森の中の、ゆるい坂</strong>（雨が道を流れる）。やわらかい土。両端が、村と町（または道と道）をつなぐこと
+</li><li>
+用意できる立地：トンネルの両端の森の道 2
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+長さ 約 90〜180 マス（100〜200 m）、道の幅 2〜4 マス、深さ 3〜5 マス（3〜6 m）
+</li><li>
+抜ける時間：人の走りで 25〜45 秒
+</li><li>
+どこから見つけられるか：森のふちの入口のトンネルと道しるべ
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+赤茶色の土の壁、むき出しの根、シダと苔。石の道しるべ（灰色・苔。印は矢と牛の絵。文字はない）
+</li><li>
+上の木：太い広葉樹（ブナ・カシのような）
+</li><li>
+夜：根のすき間の光る虫
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+通り抜ける・歩く（森の散歩道）・拾う（根もとの物）
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+両側が壁なので、外から見つかりにくい（こっそり移動できる）
+</li><li>
+弱み：上から狙われると逃げ場がない。前と後ろを挟まれると出られない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>緑のトンネルを抜ける</td><td>馬で抜ける・歩いて抜ける</td><td>できる（地形・乗り物）</td></tr><tr><td>2</td><td>根に布を結ぶ</td><td>布を根に結ぶと、しばらく残り、フレンドにも見える</td><td>新しい仕組みが要る（置いて残る物）</td></tr><tr><td>3</td><td>道しるべ集め</td><td>埋まった道しるべを見つけて、昔の市の道を地図にたどる</td><td>新しい仕組みが要る（見つけたしるし・地図の線）</td></tr><tr><td>4</td><td>土の壁の採集</td><td>壁から粘土・根・キノコを採る</td><td>できる（採集）</td></tr><tr><td>5</td><td>待ち伏せ</td><td>土手の上から、下を通る敵を狙う</td><td>できる（戦い）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+道は買えない。両側の森は採集場
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F013-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F013-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F013-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F013-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・道しるべは置く物
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形＋根の部品 3 種・シダ 2 種・道しるべ 1。上の木は今の木を使い回す
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F013&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;build&quot;: &quot;terrain&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;forest&quot;,
+  &quot;needs&quot;: [&quot;forest&quot;, &quot;gentle-slope&quot;, &quot;soft-soil&quot;],
+  &quot;provides&quot;: [&quot;forest-road&quot;, &quot;forest-road&quot;],
+  &quot;sizeCells&quot;: [140, 12],
+  &quot;heightCells&quot;: 5,
+  &quot;visibleFromM&quot;: 60
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>やっぱり森のフィールドパーツも作る。森の中の道（…）など、森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
+</section><section id="F014" class="fieldpart">
+<h2>F014 霧の朽ち木林</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F014・名前「霧の朽ち木林」（仮）・英名 misty-deadwood・テーマ：森
+</li><li>
+昔、炭焼きの村が手入れしていた雑木林が、村がなくなって何十年も放っておかれた。ねじれた低い木と苔むした岩、倒れた木が重なり、朝と夜に霧が地面を這う、少し恐ろしい森
+</li><li>
+<strong>印</strong>：作り方 <strong>両方</strong>（岩と倒木の地形＋ねじれた木・炭焼き小屋の跡の物）・<strong>両方</strong>（自然の木＋人が手入れした跡）・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：森
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：背の低い、ぐねぐねにねじれた木が密に生え、1 つの根もとから何本もの細い幹が伸びている（昔、切っては生やした跡）。幹も地面の岩も、厚い緑の苔と白っぽい地衣に覆われる。倒れて朽ちた木が道をふさぎ、キノコが生える。地面すれすれに白い霧が流れ、遠くの木は灰色にかすむ。鳥の声がしない。ときどき、どこかで枝がぱきりと鳴る。苔の中に、崩れた炭焼き窯の石の輪
+</li><li>
+<strong>遠くから見つけたところ</strong>：明るい草原の先に、ここだけ低く黒っぽい木の塊があり、その上に霧が白くかかっている
+</li><li>
+<strong>夜</strong>：霧が濃くなり、月の光が霧の中で白くにじむ。苔の中のキノコが、ぼんやり黄緑色に光る。木のこぶが、顔のように見える
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+からくりの時代、炭焼きの村の人たちが、この林の木を十何年かごとに根もとから切り、炭を焼いていた。切った根もとからはまた新しい幹が生え、林はいつも明るかった
+</li><li>
+からくりの燃料が炭から別の物に変わり、村の人は町へ移った。だれも切らなくなった木は、ねじれたまま伸び、林は暗くなった
+</li><li>
+言い伝え：「霧の日に林の奥で炭を焼くにおいがしたら、昔の炭焼きが窯の番をしている。邪魔をしなければ、帰り道を霧の中に教えてくれる」。13 歳未満も遊ぶので、怖さは「ぞくっとする」まで。だれかがいなくなった話は使わない
+</li><li>
+<strong>ここが広い理由</strong>（共通の決まり帳 9）：昔の炭焼きの村のまわりの林だから。林の中に、窯の跡・村の跡・炭を運んだ道が残る
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+ウィストマンズ・ウッド（英国ダートムーア）：苔むした花崗岩の岩の上に、風で背の低い、ねじれたカシの木が生える。英国に残る古い温帯雨林の 1 つ。「いちばん出る場所」と言われ、昔の賢者が植えたという話もある
+</li><li>
+萌芽更新の雑木林（コピス）：根もとから切ると、また何本も幹が生える。それを繰り返して薪や炭を取る、とても古い森の使い方。手入れをやめると幹が伸び、暗く、下に草の生えない林になる
+</li><li>
+借りる仕組み：<strong>人が手入れをやめた林が、暗くねじれた森になる</strong>。苔むした岩とねじれた低い木、霧。名前・形は写さない
+</li><li>
+<strong>前に見送った「迷いの森」と違えるところ</strong>：霧で入口に戻される・迷路と謎解きのしかけ、は作らない（既にあるゲームに同じ物があるため。2026-12-08 村上）。ここは「炭焼きの村の跡」の森で、遊びは跡を探す・霧の日の生き物・材料を取ること
+</li><li>
+出典：<a href="https://www.countrylife.co.uk/out-and-about/wistmans-wood-devon-the-remnant-of-a-vast-forest-that-once-covered-dartmoor-221437">https://www.countrylife.co.uk/out-and-about/wistmans-wood-devon-the-remnant-of-a-vast-forest-that-once-covered-dartmoor-221437</a> ・ <a href="https://www.forestresearch.gov.uk/research/lowland-native-woodlands/coppice-woodlands">https://www.forestresearch.gov.uk/research/lowland-native-woodlands/coppice-woodlands</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+岩と木は自然。木の形（1 つの根もとから何本も幹）は、人が何百年も切っては生やした跡。窯の跡・村の跡は人工。今はだれも手入れしていない
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>湿った谷・川沿いの低地</strong>（霧が出る）。岩の多い斜面。近くに昔の村の跡を置ける平らな所
+</li><li>
+用意できる立地：林の中の開けた村の跡 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+広さ 約 180 × 180 マス（200 × 200 m）。木の高さ 4〜8 マス（低い）
+</li><li>
+抜ける時間：人の走りで 45 秒〜1 分（倒木をよけるともっと）
+</li><li>
+どこから見つけられるか：低く黒い木の塊と、その上の霧
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+木：灰色がかった樹皮、ねじれた幹が 1 つの根もとから何本も。葉は小さく、少ない
+</li><li>
+地面：苔むした岩・倒木・キノコ・落ち葉。草はほとんどない
+</li><li>
+人の跡：崩れた炭焼き窯（石の輪）・炭焼き小屋の柱だけ・炭を運んだ道の石
+</li><li>
+夜：濃い霧、光るキノコ
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+探検する・跡を探す・材料を取る（朽ち木・キノコ・苔・炭）・ぞくっとする
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+霧と密な木で、遠くから見えない。隠れる・こっそり近づくのに向く
+</li><li>
+ここでしか採れない材料（朽ち木・苔・光るキノコ）
+</li><li>
+弱み：見通しがきかず、敵にも気づきにくい。倒木で乗り物は走れない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>朽ち木と苔の採集</td><td>朽ち木（今の朽ち木の 3D）・苔・キノコを採る</td><td>できる（採集）</td></tr><tr><td>2</td><td>炭焼き窯の跡</td><td>窯の跡で、昔の炭のかけらが見つかる。窯を直すと炭が焼ける</td><td>新しい仕組みが要る（窯）</td></tr><tr><td>3</td><td>霧の日の生き物</td><td>霧の日だけ出る、白くて小さな生き物（おとなしい）を見つける</td><td>新しい仕組みが要る（天気と生き物）</td></tr><tr><td>4</td><td>光るキノコ</td><td>夜だけ光るキノコを採ると、明かりの材料になる</td><td>新しい仕組みが要る（明かりのクラフト）</td></tr><tr><td>5</td><td>炭焼きの村の跡</td><td>村の跡に残った物から、村の話を読み解く</td><td>新しい仕組みが要る（読める物）</td></tr><tr><td>6</td><td>林を手入れする</td><td>みんなで木を切ると、林が少しずつ明るくなり、草花が戻る</td><td>新しい仕組みが要る（変わる森）</td></tr><tr><td>7</td><td>霧の中のかくれんぼ</td><td>フレンドと霧の中でかくれんぼ</td><td>できる（地形と霧）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+採集場。買えない土地（6 の案を決めるときに見直す）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F014-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F014-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F014-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F014-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+地形：Houdini（岩の多い湿った斜面）。木：ねじれた低い木 3〜4 種（1 つの根もとから何本も幹）を Blender で作り、ばらまく。倒木は今の朽ち木（<code>hd_deadwood.py</code>。HOMECRAFT の 3D の質の目安）を使い回す
+</li><li>
+霧：Roblox の Atmosphere か、地面すれすれの霧の板（試しで決める）
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+木 4 種 × 3,000〜4,000 三角形を 200〜400 本（遠くは粗く）。岩 5 種・倒木 2 種・キノコ 2 種
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F014&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;build&quot;: &quot;both&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;forest&quot;,
+  &quot;needs&quot;: [&quot;damp-valley&quot;, &quot;rocky-slope&quot;],
+  &quot;provides&quot;: [&quot;village-ruin-clearing&quot;],
+  &quot;sizeCells&quot;: [180, 180],
+  &quot;heightCells&quot;: 8,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>雑木林などの朽ち果てて霧がでていたりして恐ろしい森</td></tr></tbody></table></div>
+</section><section id="F015" class="fieldpart">
+<h2>F015 森の青い泉</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F015・名前「森の青い泉」（仮）・英名 blue-spring・テーマ：森
+</li><li>
+明るい森の奥、岩の崖の下から水がわき出る、底の見えないほど深く青い泉。あふれた水は小川になって森へ流れていく。さわやかで、ひんやりした場所
+</li><li>
+<strong>印</strong>：作り方 <strong>地形</strong>・<strong>自然</strong>・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：池・森
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：灰色の石灰岩の崖のふもとに、丸い泉。真ん中は深い瑠璃色、ふちに向かって水色、浅い所は透きとおった緑。水面は鏡のように静かだが、ふちの一か所から水があふれ、小さな堰を越えて小川になって流れる。まわりは若い緑のブナの林、木漏れ日が水面できらきら。水はとても冷たく、近づくと空気がひんやりする。小鳥の声と水の音
+</li><li>
+<strong>遠くから見つけたところ</strong>：森を見下ろす丘から、緑の中に、ひとつだけ青い点が光る。そこから細い小川の線
+</li><li>
+<strong>夜</strong>：泉の底のほうが、ほんのり青く光る（月の光を返しているのか、泉自体が光っているのか、わからない）。小川のまわりに蛍
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+山に降った雨が、石灰岩の中の長いほら穴を通って、ここでわき出す。どれくらい深いのか、まだだれも底まで行ったことがない
+</li><li>
+原始の時代から、森の獣と人がこの水を飲みに来た。剣と魔法の時代には、泉のそばに水車小屋が建ち、この水で粉をひいた（今は石の土台だけ）
+</li><li>
+言い伝え：「泉には、笑い声の好きな水の精がすむ。泉のそばで子どもたちが楽しく遊ぶと、水がいっそう青くなる」「泉に小石を投げてはいけない。精が拾いに潜って、しばらく帰ってこない」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+ブラウトップフ（ドイツ）：石灰岩の土地のわき水で、大きなほら穴の出口。水の青さから、毎日インクを流しているとか、底を測ろうとすると水の精が糸を盗むとか、いろいろな話が生まれた。いちばん知られた話は、のちに作家が書いた童話
+</li><li>
+借りる仕組み：<strong>石灰岩の中のほら穴を通った水がわき出し、深い所は青く見える</strong>。青さと深さから水の精の話が生まれる。童話の筋・名前・形は写さない
+</li><li>
+出典：<a href="https://en.wikipedia.org/wiki/Blautopf">https://en.wikipedia.org/wiki/Blautopf</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然：石灰岩の山に染み込んだ雨水が、ほら穴を通ってここでわく。崖はわき水が岩を少しずつ溶かしてできた
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>石灰岩の崖のふもと、明るい広葉樹の森の中</strong>。下流に小川を流せる、ゆるい坂
+</li><li>
+用意できる立地：泉のほとりの広場 1（休む・集まる）・小川の水源 1（別のパーツや川につなげられる）
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+泉の差し渡し 約 27 マス（30 m）、崖の高さ 15〜20 マス。深さは見えない（ゲームでは 20 マス以上）
+</li><li>
+どこから見つけられるか：丘から緑の中の青い点。森の中では、小川をたどってくると見つかる
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+崖：灰色の石灰岩、縦のすじ、ところどころ苔とシダ
+</li><li>
+水：真ん中は瑠璃色、ふちは水色と緑
+</li><li>
+植物：若いブナの林、泉のふちにシダと白い花
+</li><li>
+人の跡：水車小屋の石の土台（少しだけ）
+</li><li>
+夜：底のかすかな青い光、蛍
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+休む・眺める・水をくむ・泳ぐ・潜る・お茶会（フレンドと）
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+きれいな水が手に入る（水をくむ仕組みができたら、料理や畑に使える）
+</li><li>
+崖に背を向けるので、うしろから来られない
+</li><li>
+弱み：泉と崖に挟まれ、逃げ道は小川ぞいだけ
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>泉で休む</td><td>ほとりで座ると、HP がゆっくり戻る</td><td>新しい仕組みが要る（場所の効き目）</td></tr><tr><td>2</td><td>水をくむ</td><td>水筒・桶に泉の水をくむ（料理・畑の水やり）</td><td>新しい仕組みが要る（水をくむ）</td></tr><tr><td>3</td><td>深く潜る</td><td>どこまで潜れるか。底のほら穴の入口が見える</td><td>新しい仕組みが要る（息の長さ）</td></tr><tr><td>4</td><td>小川の釣り</td><td>小川で川魚を釣る</td><td>できる（釣り）</td></tr><tr><td>5</td><td>水車小屋の跡</td><td>土台の上に水車小屋を建て直す（案）</td><td>新しい仕組みが要る</td></tr><tr><td>6</td><td>泉の精に笑い声を</td><td>フレンドとエモートで笑うと、泉がいっそう青く光る</td><td>新しい仕組みが要る（エモートで反応する置き物）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+泉と崖は買えない。まわりの森は採集場
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F015-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F015-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F015-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F015-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形の水（色は Terrain の水の色。泉だけ色を変えられないなら、底の地面の色で深さを出す。試しで決める）
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形だけ。ブナは今の木を使い回す。シダ 2 種・土台の石 1
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F015&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;build&quot;: &quot;terrain&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;pond&quot;,
+  &quot;needs&quot;: [&quot;limestone-cliff&quot;, &quot;broadleaf-forest&quot;, &quot;gentle-slope&quot;],
+  &quot;provides&quot;: [&quot;spring-plaza&quot;, &quot;stream-source&quot;],
+  &quot;sizeCells&quot;: [40, 40],
+  &quot;heightCells&quot;: 20,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>逆にさわやかな森の中の泉</td></tr></tbody></table></div>
+</section><section id="F016" class="fieldpart">
+<h2>F016 森の中の小さな湖</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）。<strong>今の世界にある</strong>（森 -1034, 1462 のあたりから見えた）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F016・名前「森の中の小さな湖」（仮）・英名 hidden-forest-lake・テーマ：森
+</li><li>
+深い森の中に、ぽっかり開いた小さな湖。森の外からは見えず、知っている人だけが来る秘密の憩いの場所
+</li><li>
+<strong>印</strong>：作り方 <strong>地形</strong>・<strong>自然</strong>・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：湖・森
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：まわりを背の高い木がぐるりと囲み、湖の上だけ空がまるく開く。水は静かで、まわりの木と空がさかさまに映る。岸は草と落ち葉、ところどころ平たい岩が水に張り出す（座るのにちょうどいい）。倒れた木が 1 本、水の中へ橋のように伸びる。水面にスイレンの葉。トンボと小鳥
+</li><li>
+<strong>遠くから見つけたところ</strong>：森の中を歩いていると、木の幹の間から、急に明るい水の光がのぞく。上から見ると、森の真ん中にまるい鏡
+</li><li>
+<strong>夜</strong>：湖の上の丸い空に星が集まって見え、水面にもう 1 つの星空。岸で蛍
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+大昔、森の中に小さな火口があり、雨水がたまって湖になった。まわりの土が深く、木がよく育ったので、湖は森に隠された
+</li><li>
+町の人のほとんどはこの湖を知らない。知っている人は、だれにも言わず、大事な人だけを連れてくる
+</li><li>
+言い伝え：「湖に映る星の数を、2 人で同じに数えられたら、ずっと友だちでいられる」
+</li></ul>
+<h3>3. 着想と出典</h3>
+<ul><li>
+2026-11-28 に、村上が Play で今の世界の森の中に見つけた（「秘密のスポットみたいでいい。憩いの場となること間違いなし」）。地球の名所の手本はなく、今の世界の物を番号にした
+</li><li>
+共通の決まり帳 9「すべての地点に意味を持たせる」のランドマークの例
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然：森の中の小さなくぼみ（昔の小さな火口）に、雨水とわき水がたまった
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>深い森の真ん中</strong>（森の外から見えない所）
+</li><li>
+用意できる立地：岸の広場 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+差し渡し 約 45〜70 マス（50〜80 m）。森の木の高さ 15〜20 マス
+</li><li>
+どこから見つけられるか：森の中で、木の間の光。わざと遠くからは見えない（「秘密」なので、見どころの距離の決まりの例外）
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+水：静かで暗い緑、空を映す。スイレン
+</li><li>
+岸：草・落ち葉・平たい岩・水に伸びる倒木
+</li><li>
+夜：星空の映り込み、蛍
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+休む・まったり過ごす（フレンドと）・釣り・眺める
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+森に隠れていて、人に見つかりにくい（静かに過ごせる）
+</li><li>
+水と魚が手に入る
+</li><li>
+弱み：森を抜ける道しか出入り口がない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>秘密の釣り場</td><td>ほかで釣れない魚が少しだけ</td><td>できる（釣り）</td></tr><tr><td>2</td><td>岩に座ってまったり</td><td>平たい岩に座ってフレンドと話す</td><td>できる（座る置き物があれば）</td></tr><tr><td>3</td><td>倒木の橋</td><td>倒木を渡って水の上へ</td><td>できる（地形）</td></tr><tr><td>4</td><td>見つけた実績</td><td>はじめて湖を見つけたら実績「ひみつの湖」</td><td>新しい仕組みが要る（場所の実績）</td></tr><tr><td>5</td><td>星を数える</td><td>夜、湖に映る星を見ながら過ごす</td><td>できる</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+湖は買えない。まわりの森は採集場（岸の木は切れないようにするか、試しで決める）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F016-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F016-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F016-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F016-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+今の世界の湖を、世界を作り直すときに Houdini で整える（岸の岩・倒木を足す）
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+地形だけ。岩 2 種・倒木 1・スイレン 1
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F016&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;build&quot;: &quot;terrain&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;lake&quot;,
+  &quot;needs&quot;: [&quot;deep-forest&quot;],
+  &quot;provides&quot;: [&quot;lakeshore-plaza&quot;],
+  &quot;sizeCells&quot;: [60, 60],
+  &quot;heightCells&quot;: 3,
+  &quot;visibleFromM&quot;: 40
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-28</td><td>案</td><td>秘密のスポットみたいでいい。憩いの場となること間違いなし</td></tr></tbody></table></div>
+</section><section id="F017" class="fieldpart">
+<h2>F017 森の主の大木</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F017・名前「森の主の大木」（仮）・英名 ancient-giant-tree・テーマ：森
+</li><li>
+苔むした深い森の奥に立つ、何千年も生きた大木。幹はこぶだらけでねじれ、大人が何十人も手をつながないと囲めない。まわりの古い大木はみな切られたのに、この木だけが残った
+</li><li>
+<strong>印</strong>：作り方 <strong>置く物</strong>・<strong>自然</strong>・<strong>重い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：町の外
+</li><li>
+種類：木・森
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：幹は灰色と赤茶色で、こぶとねじれがいくつも重なり、根は岩を抱いて地面を這う。根もとには大きな洞（うろ）があり、子どもなら中に入れる。上の方で太い枝が何本も分かれ、ほかの木や草が枝の上に生えている。まわりの地面と岩は苔でびっしり緑。まわりには、昔切られた大木の巨大な切り株が点々と残る。空気はしっとりして、水の音がする
+</li><li>
+<strong>遠くから見つけたところ</strong>：森の上に、ひときわ高く太い木の冠が、ほかの木から頭 1 つ出ている。冠の形がでこぼこで、すぐわかる
+</li><li>
+<strong>夜</strong>：洞の中がほのかに緑に光る。苔の上を小さな光の粒が漂う。大木の影が星空をふさぐ
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+原始の時代より前から生きていると言われる。剣と魔法の時代、王が城を建てるため、森のまっすぐな大木をたくさん切らせた。この木は幹がねじれてこぶだらけで、材木にならないので切られずに残った
+</li><li>
+切られた大木の切り株は、今も森のあちこちに残り、切り株の上から新しい木が育っている
+</li><li>
+言い伝え：「森の主は、森で起きたことを全部覚えている。洞の中で耳をすますと、昔の森の音が聞こえる」「主の葉が落ちた年は、森がよく実る」
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+屋久島の縄文杉（鹿児島）：知られている中でいちばん大きな屋久杉。樹齢は 2,000 年から 7,200 年と幅がある。形がいびつで材木に向かず、切られずに残った。近くには、16 世紀に切られたと考えられる大きな切り株がある
+</li><li>
+借りる仕組み：<strong>まっすぐな木は切られ、いびつな木だけが残って、森でいちばんの古木になった</strong>。まわりの大きな切り株。名前・形・場所は写さない
+</li><li>
+出典：<a href="https://www.mlit.go.jp/tagengo-db/en/R2-00893.html">https://www.mlit.go.jp/tagengo-db/en/R2-00893.html</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+自然の木。人がまわりの木を切ったので、この木だけが古木として残った（残ったのは人のせい、という所が物語）
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>湿った深い森の奥</strong>、雨の多い山の斜面。岩と水
+</li><li>
+用意できる立地：大木の根もとの広場 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+幹の太さ 直径 約 5 マス（6 m）、高さ 25〜30 マス（28〜34 m）、枝の広がり 30 マス
+</li><li>
+どこから見つけられるか：森の上から頭 1 つ出た冠。130 m より先から見える
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+幹：灰色と赤茶色、こぶ・ねじれ・洞。根は岩を抱く
+</li><li>
+枝の上にほかの小さな木と草（ローポリでも、緑のかたまりで表せる）
+</li><li>
+まわり：苔の地面と岩、巨大な切り株（上から若い木）
+</li><li>
+夜：洞のほのかな緑の光、光の粒
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+眺める・お参りする・休む・登る
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+森の中の目印（迷っても、冠を見れば方角がわかる）
+</li><li>
+枝の上に登ると、森の上まで見渡せる
+</li><li>
+洞は雨宿り・隠れ場所
+</li><li>
+弱み：森の奥で、行き来に時間がかかる
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>大木に登る</td><td>根・こぶ・枝を足場に、冠の上まで登る</td><td>新しい仕組みが要る（登れる足場の置き物）</td></tr><tr><td>2</td><td>洞で耳をすます</td><td>洞に入ると、昔の森の音（音だけ）</td><td>新しい仕組みが要る（場所の音）</td></tr><tr><td>3</td><td>主の葉</td><td>ゲームの暦の秋に、めずらしい大きな葉が落ちる（クラフトの材料）</td><td>新しい仕組みが要る（季節の採集）</td></tr><tr><td>4</td><td>切り株の上の若木</td><td>切り株の上で育つ若木から、苗木を採って自分の土地に植える</td><td>新しい仕組みが要る（苗木と植える）</td></tr><tr><td>5</td><td>囲んで記念写真</td><td>フレンドと手をつないで幹を囲む（何人で囲めるか）</td><td>できる（Roblox の写真）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+大木と切り株は切れない。まわりの森は採集場
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F017-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F017-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F017-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F017-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Blender で 1 本の大木（幹・根・枝・洞）。メッシュの上限 20,000 三角形を超えるなら、幹・根・冠に分ける
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+大木 15,000〜25,000 三角形（3 つに分ける）。切り株 2 種。質感は樹皮・苔・葉
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F017&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;build&quot;: &quot;prop&quot;,
+  &quot;origin&quot;: &quot;natural&quot;,
+  &quot;weight&quot;: &quot;heavy&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;field&quot;,
+  &quot;type&quot;: &quot;tree&quot;,
+  &quot;needs&quot;: [&quot;deep-forest&quot;, &quot;humid-slope&quot;],
+  &quot;provides&quot;: [&quot;tree-root-plaza&quot;],
+  &quot;sizeCells&quot;: [30, 30],
+  &quot;heightCells&quot;: 28,
+  &quot;visibleFromM&quot;: 200
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
+</section><section id="F018" class="fieldpart">
+<h2>F018 竹林の小道</h2>
+<p class="note">型：<code>../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
+<h3>0. あらまし</h3>
+<ul><li>
+番号 F018・名前「竹林の小道」（仮）・英名 bamboo-path・テーマ：森
+</li><li>
+両側から高い竹がまっすぐ空へ伸びる小道。風が吹くと葉がさらさら鳴り、幹どうしがかこんと当たる。音を楽しむ場所
+</li><li>
+<strong>印</strong>：作り方 <strong>置く物</strong>（竹と垣根）・<strong>両方</strong>（竹は人が植えて育てた）・<strong>軽い</strong>・見どころとして <strong>数える</strong>
+</li><li>
+置き場所：どちらでも（町はずれ・町の中の名所にもなる）
+</li><li>
+種類：森・道ばた
+</li></ul>
+<h3>1. 場所の特徴</h3>
+<ul><li>
+<strong>近く</strong>：幅 3 マスほどの土の小道。両側に、腕ほどの太さの緑の竹が、すき間なく何百本もまっすぐ伸び、上の方でしなって道の上を覆う。光は葉を通って淡い緑色。道の両脇に、竹を編んだ低い垣根。風が来ると、上の方で葉がさらさらと波のように鳴り、幹がかこん、かこんと当たる。足もとに、たけのこの皮と細い葉
+</li><li>
+<strong>遠くから見つけたところ</strong>：町の近くの山の斜面に、まわりの森とちがう、明るい黄緑色のふわふわした林。上の方が風で一斉にゆれている
+</li><li>
+<strong>夜</strong>：垣根に沿って置いた竹の灯籠（竹の筒に穴を開け、中に明かり）が、穴の形の光の模様を道に落とす。竹の幹が光を受けて縦の線になる
+</li></ul>
+<h3>2. 歴史的背景・言い伝え</h3>
+<ul><li>
+剣と魔法の時代、遠い国から来た魔法使いが、1 本の竹の苗を持ってきて、町はずれに植えた。竹は丈夫で、籠・笛・水筒・家の材料になり、町の人がどんどん増やした
+</li><li>
+竹はたくさんの根で 1 つにつながっているので、この林はぜんぶで「1 本の竹」だと言われる
+</li><li>
+言い伝え：「竹林で風の音に合わせて笛を吹くと、風が答えて違う音を返す」「満月の夜、光る竹が 1 本だけある」（その竹を切ると何かが出てくる、という話は今あるお話に似るので使わない）
+</li></ul>
+<h3>3. 着想と出典（地球の名所）</h3>
+<ul><li>
+嵯峨野の竹林の小径（京都）：昔から竹の子や工芸の材料のために竹を育ててきた。風にそよぐ葉の音と幹が当たる音が「日本の音風景 100 選」に選ばれている。小径の長さは 200〜400 m（案内で違う）
+</li><li>
+借りる仕組み：<strong>材料のために人が育てた竹林が、音を楽しむ名所になる</strong>。両側の垣根・風の音。名前・形・寺は写さない
+</li><li>
+出典：<a href="https://tabi-mag.jp/ky0555/">https://tabi-mag.jp/ky0555/</a>
+</li></ul>
+<h3>4. 成り立ち</h3>
+<ul><li>
+人が材料のために植えて増やした竹林。今も竹を切って使っている（手入れされているので、明るく、竹がまっすぐ）
+</li></ul>
+<h3>5. 立地</h3>
+<ul><li>
+置ける所への要求：<strong>町に近い山の斜面</strong>（竹を使うので町の近く。2026-11-24 村上「竹林は、山のような急な斜面に置いたほうがよい。平地にあってもおかしくはないが、地域としては山にあるほうが合う」）。小道は斜面をゆるく横切る
+</li><li>
+今の世界にも竹林がある（町と村のそば・林のふち、平地。<code>BambooRules</code>。<code>docs/notes/map.md</code>）。世界を作り直すとき、このパーツの形で山の斜面へ移すことを考える
+</li><li>
+用意できる立地：竹林の中の小さな休み場 1
+</li></ul>
+<h3>6. 大きさと見え方</h3>
+<ul><li>
+小道の長さ 約 180〜360 マス（200〜400 m）、竹林の幅 30〜45 マス。竹の高さ 13〜18 マス（15〜20 m）
+</li><li>
+抜ける時間：人の走りで 45 秒〜1 分半（歩いて楽しむ）
+</li><li>
+どこから見つけられるか：明るい黄緑色のゆれる林
+</li></ul>
+<h3>7. 形と作法</h3>
+<ul><li>
+竹：緑の幹、節の線、上の方の細かい葉（ローポリでは、幹は円柱、葉はかたまり）
+</li><li>
+垣根：竹を編んだ低い垣（茶色の結びひも）
+</li><li>
+夜：竹の灯籠の光の模様
+</li></ul>
+<h3>8. 何をする場所か</h3>
+<ul><li>
+歩く・音を聞く・竹を採る（材料）・写真
+</li></ul>
+<h3>9. 戦略的な強み</h3>
+<ul><li>
+竹という、ほかで手に入らない材料（籠・笛・水筒・建材）
+</li><li>
+密な竹で、道を外れると人が通れない（道 1 本に人を集める）
+</li><li>
+弱み：道の上では隠れられない
+</li></ul>
+<h3>10. 遊びの案</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>竹を採る</td><td>決まった所で竹を切り、材料にする（竹の釣り竿など）</td><td>できる（採集・クラフト）</td></tr><tr><td>2</td><td>風の音</td><td>風が吹くたびに、葉と幹の音が鳴る</td><td>新しい仕組みが要る（風に合わせた音）</td></tr><tr><td>3</td><td>竹の笛</td><td>竹で笛を作って吹く</td><td>新しい仕組みが要る（楽器）</td></tr><tr><td>4</td><td>たけのこ掘り</td><td>ゲームの暦の春に、たけのこを掘る</td><td>新しい仕組みが要る（季節の採集）</td></tr><tr><td>5</td><td>夜の灯籠の道</td><td>竹の灯籠をともして歩く</td><td>新しい仕組みが要る（ともる明かり）</td></tr><tr><td>6</td><td>光る竹探し</td><td>満月の夜、1 本だけ光る竹を見つける（実績）</td><td>新しい仕組みが要る（月の満ち欠け）</td></tr></tbody></table></div>
+<h3>11. 使い方の決まり</h3>
+<ul><li>
+小道は買えない。竹林の一部は採集場（切っても生えてくる）
+</li></ul>
+<h3>12. 2D（雰囲気の絵）</h3>
+<div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/field-parts/F018-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/field-parts/F018-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/field-parts/F018-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
+<ul><li>
+頼みのファイル：<code>art/concept/field-parts/F018-*.json</code>（Nano Banana。2026-12-08）
+</li></ul>
+<h3>13. 3D の作り方</h3>
+<ul><li>
+Blender で竹 3 種（高さ違い）と垣根 1 区切りを作り、ばらまく。葉はかたまりのメッシュ
+</li></ul>
+<h3>14. 重さの見積もり</h3>
+<ul><li>
+竹 1 本 200〜400 三角形 × 1,000〜2,000 本（同じメッシュで使い回す）。いちばん重いのは本数。試しのプレイスで減らし方を決める
+</li></ul>
+<h3>15. 数値</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;F018&quot;,
+  &quot;kind&quot;: &quot;fieldpart&quot;,
+  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;build&quot;: &quot;prop&quot;,
+  &quot;origin&quot;: &quot;both&quot;,
+  &quot;weight&quot;: &quot;light&quot;,
+  &quot;countsAsSight&quot;: true,
+  &quot;where&quot;: &quot;either&quot;,
+  &quot;type&quot;: &quot;forest&quot;,
+  &quot;needs&quot;: [&quot;mountain-slope&quot;, &quot;near-town&quot;],
+  &quot;provides&quot;: [&quot;rest-spot&quot;],
+  &quot;sizeCells&quot;: [40, 270],
+  &quot;heightCells&quot;: 16,
+  &quot;visibleFromM&quot;: 130
+}</code></pre>
+<h3>16. 承認の記録</h3>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
+</section></main>
+</div>
+</body>
+</html>
