@@ -15,8 +15,18 @@
 .tabbtn[aria-selected="true"]{background:var(--accent,#3a7d44);color:#fff;border-color:var(--accent,#3a7d44)}
 .tabcount{display:inline-block;margin-left:6px;font-size:12px;opacity:.75}
 .toc li.toc-tab > a{font-weight:700} .toc li.toc-tab ol{margin:2px 0 8px;padding-left:14px;font-size:13px}
+html:not(.tabs-ready) .tabpane{display:none}
+html:not(.tabs-ready)[data-first-tab="world"] #tab-world, html:not(.tabs-ready)[data-first-tab="towns"] #tab-towns,
+html:not(.tabs-ready)[data-first-tab="landmarks"] #tab-landmarks, html:not(.tabs-ready)[data-first-tab="fieldparts"] #tab-fieldparts{display:block}
 </style>
 <script>
+// 読みこみの途中から、印（#L003 など）のタブだけを出しておく。ほかのタブが出たままだと、ブラウザが印へ飛ぶ場所がずれる
+(function () {
+  var h = decodeURIComponent(location.hash.slice(1));
+  var m = { W: "world", T: "towns", L: "landmarks", F: "fieldparts" };
+  var t = /^tab-(\w+)$/.exec(h) ? h.slice(4) : /^(world|towns|landmarks|fieldparts)-\d+$/.test(h) ? h.split("-")[0] : /^[WTLF]\d{2,3}$/.test(h) ? m[h[0]] : "world";
+  document.documentElement.setAttribute("data-first-tab", t);
+})();
 document.addEventListener("DOMContentLoaded", function () {
   var panes = Array.prototype.slice.call(document.querySelectorAll(".tabpane"));
   var btns = Array.prototype.slice.call(document.querySelectorAll(".tabbtn"));
@@ -37,8 +47,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   window.addEventListener("hashchange", route);
   route();
-  // ブラウザが印へ自分で飛んだあと（ほかのタブを隠す前の高さで）にずれるので、読み終わったらもう一度合わせる
-  window.addEventListener("load", function () { if (location.hash) route(); });
+  document.documentElement.classList.add("tabs-ready");
+  if (location.hash) route();
 });
 </script>
 
