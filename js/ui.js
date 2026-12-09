@@ -29,7 +29,9 @@ window.HC_UI = {
   "tab_world": "国",
   "tab_towns": "街",
   "tab_landmarks": "ランドマーク",
-  "tab_fieldparts": "フィールドパーツ"
+  "tab_fieldparts": "フィールドパーツ",
+  "theme": "テーマ",
+  "theme_all": "すべて"
  },
  "en": {
   "langName": "English",
@@ -59,7 +61,9 @@ window.HC_UI = {
   "tab_world": "Countries",
   "tab_towns": "Towns",
   "tab_landmarks": "Landmarks",
-  "tab_fieldparts": "Field parts"
+  "tab_fieldparts": "Field parts",
+  "theme": "Theme",
+  "theme_all": "All"
  },
  "es": {
   "langName": "Español",
@@ -89,7 +93,9 @@ window.HC_UI = {
   "tab_world": "Países",
   "tab_towns": "Ciudades",
   "tab_landmarks": "Lugares emblemáticos",
-  "tab_fieldparts": "Piezas de campo"
+  "tab_fieldparts": "Piezas de campo",
+  "theme": "Tema",
+  "theme_all": "Todos"
  },
  "pt": {
   "langName": "Português",
@@ -119,7 +125,9 @@ window.HC_UI = {
   "tab_world": "Países",
   "tab_towns": "Cidades",
   "tab_landmarks": "Pontos marcantes",
-  "tab_fieldparts": "Peças de campo"
+  "tab_fieldparts": "Peças de campo",
+  "theme": "Tema",
+  "theme_all": "Todos"
  },
  "id": {
   "langName": "Bahasa Indonesia",
@@ -149,7 +157,9 @@ window.HC_UI = {
   "tab_world": "Negara",
   "tab_towns": "Kota",
   "tab_landmarks": "Landmark",
-  "tab_fieldparts": "Bagian lapangan"
+  "tab_fieldparts": "Bagian lapangan",
+  "theme": "Tema",
+  "theme_all": "Semua"
  },
  "fr": {
   "langName": "Français",
@@ -179,7 +189,9 @@ window.HC_UI = {
   "tab_world": "Pays",
   "tab_towns": "Villes",
   "tab_landmarks": "Monuments",
-  "tab_fieldparts": "Éléments de terrain"
+  "tab_fieldparts": "Éléments de terrain",
+  "theme": "Thème",
+  "theme_all": "Tous"
  },
  "de": {
   "langName": "Deutsch",
@@ -209,7 +221,9 @@ window.HC_UI = {
   "tab_world": "Länder",
   "tab_towns": "Städte",
   "tab_landmarks": "Sehenswürdigkeiten",
-  "tab_fieldparts": "Feldteile"
+  "tab_fieldparts": "Feldteile",
+  "theme": "Thema",
+  "theme_all": "Alle"
  },
  "ru": {
   "langName": "Русский",
@@ -239,7 +253,9 @@ window.HC_UI = {
   "tab_world": "Страны",
   "tab_towns": "Города",
   "tab_landmarks": "Достопримечательности",
-  "tab_fieldparts": "Полевые части"
+  "tab_fieldparts": "Полевые части",
+  "theme": "Тема",
+  "theme_all": "Все"
  },
  "ko": {
   "langName": "한국어",
@@ -269,7 +285,9 @@ window.HC_UI = {
   "tab_world": "나라",
   "tab_towns": "도시",
   "tab_landmarks": "랜드마크",
-  "tab_fieldparts": "필드 파츠"
+  "tab_fieldparts": "필드 파츠",
+  "theme": "테마",
+  "theme_all": "전체"
  },
  "th": {
   "langName": "ไทย",
@@ -299,7 +317,9 @@ window.HC_UI = {
   "tab_world": "ประเทศ",
   "tab_towns": "เมือง",
   "tab_landmarks": "สถานที่สำคัญ",
-  "tab_fieldparts": "ชิ้นส่วนภาคสนาม"
+  "tab_fieldparts": "ชิ้นส่วนภาคสนาม",
+  "theme": "ธีม",
+  "theme_all": "ทั้งหมด"
  },
  "vi": {
   "langName": "Tiếng Việt",
@@ -329,7 +349,9 @@ window.HC_UI = {
   "tab_world": "Quốc gia",
   "tab_towns": "Thị trấn",
   "tab_landmarks": "Danh thắng",
-  "tab_fieldparts": "Mảnh địa hình"
+  "tab_fieldparts": "Mảnh địa hình",
+  "theme": "Chủ đề",
+  "theme_all": "Tất cả"
  },
  "zh-Hans": {
   "langName": "简体中文",
@@ -359,7 +381,9 @@ window.HC_UI = {
   "tab_world": "国家",
   "tab_towns": "城镇",
   "tab_landmarks": "名胜",
-  "tab_fieldparts": "野外部件"
+  "tab_fieldparts": "野外部件",
+  "theme": "主题",
+  "theme_all": "全部"
  },
  "zh-Hant": {
   "langName": "繁體中文",
@@ -389,6 +413,8 @@ window.HC_UI = {
   "tab_world": "國家",
   "tab_towns": "城鎮",
   "tab_landmarks": "名勝",
-  "tab_fieldparts": "野外部件"
+  "tab_fieldparts": "野外部件",
+  "theme": "主題",
+  "theme_all": "全部"
  }
 };

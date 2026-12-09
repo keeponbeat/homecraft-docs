@@ -15,6 +15,17 @@
 .tabbtn[aria-selected="true"]{background:var(--accent,#3a7d44);color:#fff;border-color:var(--accent,#3a7d44)}
 .tabcount{display:inline-block;margin-left:6px;font-size:12px;opacity:.75}
 .toc li.toc-tab > a{font-weight:700} .toc li.toc-tab ol{margin:2px 0 8px;padding-left:14px;font-size:13px}
+.fieldpart td img,.fieldpart > p > img{cursor:zoom-in}
+.themefilter{margin:4px 0 14px;font-size:14px} .themefilter select{font:inherit;padding:4px 8px;margin-left:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:92vw;max-height:92vh;display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:92vw;max-height:82vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.6);cursor:default}
+.lb figcaption{color:#eee;font-size:14px;margin-top:10px;text-align:center}
+.lb button{position:absolute;font:inherit;font-size:34px;line-height:1;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:50%;width:52px;height:52px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .lb-close{top:14px;right:14px;font-size:28px} .lb .lb-prev{left:14px;top:50%;transform:translateY(-50%)} .lb .lb-next{right:14px;top:50%;transform:translateY(-50%)}
+.lb.single .lb-prev,.lb.single .lb-next{display:none}
 html:not(.tabs-ready) .tabpane{display:none}
 html:not(.tabs-ready)[data-first-tab="world"] #tab-world, html:not(.tabs-ready)[data-first-tab="towns"] #tab-towns,
 html:not(.tabs-ready)[data-first-tab="landmarks"] #tab-landmarks, html:not(.tabs-ready)[data-first-tab="fieldparts"] #tab-fieldparts{display:block}
@@ -49,6 +60,93 @@ document.addEventListener("DOMContentLoaded", function () {
   route();
   document.documentElement.classList.add("tabs-ready");
   if (location.hash) route();
+
+  // テーマで絞り込む（フィールドパーツのタブ）：本文の物・台帳の表の行・目次を、選んだテーマの物だけにする
+  var filter = document.getElementById("theme-filter");
+  if (filter) {
+    var parts = Array.prototype.slice.call(document.querySelectorAll("#tab-fieldparts .fieldpart[data-theme]"));
+    var themeOf = {};
+    parts.forEach(function (s) { themeOf[s.id] = s.getAttribute("data-theme"); });
+    function applyTheme() {
+      var t = filter.value;
+      function off(id) { return !!t && id in themeOf && themeOf[id] !== t; }
+      parts.forEach(function (s) { s.hidden = off(s.id); });
+      Array.prototype.forEach.call(document.querySelectorAll('#tab-fieldparts tr, .toc li'), function (row) {
+        var a = row.querySelector('a[href^="#F"]');
+        if (a && (row.tagName === "TR" ? row.firstElementChild.contains(a) : row.firstElementChild === a)) row.hidden = off(a.getAttribute("href").slice(1));
+      });
+    }
+    filter.addEventListener("change", applyTheme);
+    applyTheme();
+  }
+
+  // 絵をクリックすると、黒い半透明の上に大きく出す。同じ物（国・街・名所・パーツ）の絵を ‹ › ・矢印キー・スワイプで送る
+  var lb = document.createElement("div");
+  lb.className = "lb"; lb.hidden = true;
+  lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+  lb.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lb-prev" aria-label="previous">‹</button>' +
+    '<button type="button" class="lb-next" aria-label="next">›</button>' +
+    '<button type="button" class="lb-close" aria-label="close">×</button>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+  var group = [], idx = 0, lastFocus = null;
+  function label(img) {
+    var sec = img.closest("section[id]");
+    var h = sec && sec.querySelector("h2");
+    var cell = img.closest("td"), head = "";
+    if (cell) {
+      var table = cell.closest("table"), i = Array.prototype.indexOf.call(cell.parentNode.children, cell);
+      var th = table && table.querySelectorAll("thead th")[i];
+      head = th ? th.textContent.trim() : "";
+    }
+    return (h ? h.textContent.trim() : "") + (head || img.alt ? "　" + (head || img.alt) : "");
+  }
+  function showAt(i) {
+    idx = (i + group.length) % group.length;
+    var img = group[idx];
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = label(img) + (group.length > 1 ? "　" + (idx + 1) + " / " + group.length : "");
+  }
+  function open(img) {
+    var sec = img.closest("section.fieldpart") || img.closest("section") || document.body;
+    group = Array.prototype.slice.call(sec.querySelectorAll("img"));
+    lb.classList.toggle("single", group.length < 2);
+    lastFocus = document.activeElement;
+    showAt(group.indexOf(img));
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lb-close").focus();
+  }
+  function close() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    lbImg.removeAttribute("src");
+    if (lastFocus) lastFocus.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest(".tabpane img");
+    if (img && !lb.contains(img)) { e.preventDefault(); open(img); }
+  });
+  lb.addEventListener("click", function (e) {
+    if (e.target.closest(".lb-prev")) showAt(idx - 1);
+    else if (e.target.closest(".lb-next")) showAt(idx + 1);
+    else if (e.target.closest(".lb-close") || e.target === lb || e.target.tagName === "FIGURE") close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") showAt(idx - 1);
+    else if (e.key === "ArrowRight") showAt(idx + 1);
+  });
+  var sx = null;
+  lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40 && group.length > 1) showAt(idx + (dx < 0 ? 1 : -1));
+  });
 });
 </script>
 
@@ -1432,7 +1530,7 @@ Blender で建物（壁・飛び梁・3 つの屋根・塔）。20,000 三角形
 }</code></pre>
 <h3>14. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>案</td><td>街の名所はフィールドパーツではなく街のタブに集めていこう</td></tr></tbody></table></div>
-</section></div><div class="tabpane" id="tab-fieldparts" role="tabpanel"><p>HOMECRAFT の世界の町の外に置く「フィールドパーツ」（見どころ・自然の地形・橋・山道など）を、1 つずつ番号を付けて集めたもの。決定 0128 の台帳（前の <code>docs/worldgen/field-parts.md</code>）は、ここにまとめた（2026-12-08 村上「すべてフィールドパーツデータベースに統合します」）。同じ日に、ワールドデータベース（<code>../README.md</code>）の「フィールドパーツ」のタブにした（前の <code>docs/worldgen/field-parts-database/</code>）。**町の中の名所はここに入れず、街のタブ（<code>../towns/</code>、L 番号）に集める**（2026-12-08 村上）</p>
+</section></div><div class="tabpane" id="tab-fieldparts" role="tabpanel"><div class="themefilter"><label><span data-ui="theme">テーマ</span> <select id="theme-filter"><option value="" data-ui="theme_all">すべて</option><option value="遺跡">遺跡</option><option value="木">木</option><option value="入り江">入り江</option><option value="海岸">海岸</option><option value="館">館</option><option value="山道">山道</option><option value="森">森</option><option value="水源">水源</option><option value="くつろぎの場">くつろぎの場</option></select></label></div><p>HOMECRAFT の世界の町の外に置く「フィールドパーツ」（見どころ・自然の地形・橋・山道など）を、1 つずつ番号を付けて集めたもの。決定 0128 の台帳（前の <code>docs/worldgen/field-parts.md</code>）は、ここにまとめた（2026-12-08 村上「すべてフィールドパーツデータベースに統合します」）。同じ日に、ワールドデータベース（<code>../README.md</code>）の「フィールドパーツ」のタブにした（前の <code>docs/worldgen/field-parts-database/</code>）。**町の中の名所はここに入れず、街のタブ（<code>../towns/</code>、L 番号）に集める**（2026-12-08 村上）</p>
 <ul><li>
 <strong>なぜ作るか</strong>：4 つの印（作り方・自然か人工か・重さ・見どころとして数えるか）だけで決めると、味気ない物になる。地球の観光名所やパワースポットをテーマごとに調べ、ひとつひとつ言葉にし、コンセプトアートを描いておけば、フィールドパーツを置くときに役に立つ（2026-12-08 村上）
 </li><li>
@@ -1495,7 +1593,7 @@ Blender で建物（壁・飛び梁・3 つの屋根・塔）。20,000 三角形
 <section id="fieldparts-6">
 <h2>出典のまとめ</h2>
 <p>Notion「調べもの：フィールドパーツの手本の名所（環状列石・廃墟・一本木・入り江・長い浜・館・山道。2026-12-08）」。パーツごとの出典は各ページの 3.</p>
-</section><section id="F001" class="fieldpart">
+</section><section id="F001" class="fieldpart" data-theme="遺跡">
 <h2>F001 夏至の環状列石</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -1606,7 +1704,7 @@ Blender で立石を 4〜5 種作り、回して並べる（使い回す）。�
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-11</td><td>台帳に入れた</td><td>「みどころスポットはストーンヘンジとか…含めたい」</td></tr></tbody></table></div>
-</section><section id="F002" class="fieldpart">
+</section><section id="F002" class="fieldpart" data-theme="遺跡">
 <h2>F002 根に抱かれた石の廃墟（アスレ）</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -1719,7 +1817,7 @@ Blender で立石を 4〜5 種作り、回して並べる（使い回す）。�
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-11</td><td>台帳に入れた</td><td>崩れた石の建物がアスレ（足場を跳んで登る）になっていて、ゴールに宝箱。中身はそこそこいい物</td></tr></tbody></table></div>
-</section><section id="F003" class="fieldpart">
+</section><section id="F003" class="fieldpart" data-theme="木">
 <h2>F003 丘の上の一本木</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -1832,7 +1930,7 @@ Blender で 1 本の木（幹と枝の形がはっきりした物）。今の木
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-28</td><td>案</td><td>丘の上に 1 本だけ生えた木のランドマーク</td></tr></tbody></table></div>
-</section><section id="F004" class="fieldpart">
+</section><section id="F004" class="fieldpart" data-theme="入り江">
 <h2>F004 丸い入り江</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -1949,7 +2047,7 @@ Houdini の地形（縞の岩の層・波の浸食・浜）。まわりに「ふ
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>新規に作成するフィールドパーツ（入江）</td></tr></tbody></table></div>
-</section><section id="F005" class="fieldpart">
+</section><section id="F005" class="fieldpart" data-theme="海岸">
 <h2>F005 どこまでも続く浜</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2060,7 +2158,7 @@ Houdini の地形（浜の傾き・砂丘・波打ちぎわ）。今のロング
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>新規に作成するフィールドパーツ（ロングビーチ）</td></tr></tbody></table></div>
-</section><section id="F006" class="fieldpart">
+</section><section id="F006" class="fieldpart" data-theme="館">
 <h2>F006 建て増しの洋館（夜の肝試し）</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2173,7 +2271,7 @@ Blender で、本体・塔・建て増しの部屋を部品で組む（窓・扉
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-21</td><td>案</td><td>懐中電灯などができれば、夜の洋館や夜の学校で肝試しをする遊びが考えられる</td></tr><tr><td>2026-12-08</td><td>足した</td><td>夜の肝試し（夜の洋館 or 夜の学校。世界観に合うものができるなら可）</td></tr></tbody></table></div>
-</section><section id="F007" class="fieldpart">
+</section><section id="F007" class="fieldpart" data-theme="館">
 <h2>F007 魔法の学び舎の旧校舎（夜の肝試し）</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2284,7 +2382,7 @@ Blender で、教室 1 つ分の部品（壁・窓・床・天井）を作って
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-21</td><td>案</td><td>懐中電灯などができれば、夜の洋館や夜の学校で肝試しをする遊びが考えられる</td></tr><tr><td>2026-12-08</td><td>足した</td><td>夜の肝試し（夜の洋館 or 夜の学校。世界観に合うものができるなら可）</td></tr></tbody></table></div>
-</section><section id="F008" class="fieldpart">
+</section><section id="F008" class="fieldpart" data-theme="山道">
 <h2>F008 つづら折りの峠道</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2401,7 +2499,7 @@ Houdini の地形（斜面と、道の切り込み・折り返し）。石垣・
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
-</section><section id="F009" class="fieldpart">
+</section><section id="F009" class="fieldpart" data-theme="山道">
 <h2>F009 やせ尾根の道</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2512,7 +2610,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
-</section><section id="F010" class="fieldpart">
+</section><section id="F010" class="fieldpart" data-theme="山道">
 <h2>F010 岩壁の桟道</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2625,7 +2723,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
-</section><section id="F011" class="fieldpart">
+</section><section id="F011" class="fieldpart" data-theme="山道">
 <h2>F011 杉並木の石段の参道</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2736,7 +2834,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
-</section><section id="F012" class="fieldpart">
+</section><section id="F012" class="fieldpart" data-theme="山道">
 <h2>F012 鎖場</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2851,7 +2949,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>山道も今あるものだけではなく色々な山道があるので要調査</td></tr></tbody></table></div>
-</section><section id="F013" class="fieldpart">
+</section><section id="F013" class="fieldpart" data-theme="森">
 <h2>F013 森の窪んだ古道</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -2960,7 +3058,7 @@ Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>やっぱり森のフィールドパーツも作る。森の中の道（…）など、森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
-</section><section id="F014" class="fieldpart">
+</section><section id="F014" class="fieldpart" data-theme="森">
 <h2>F014 霧の朽ち木林</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3079,7 +3177,7 @@ Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>雑木林などの朽ち果てて霧がでていたりして恐ろしい森</td></tr></tbody></table></div>
-</section><section id="F015" class="fieldpart">
+</section><section id="F015" class="fieldpart" data-theme="水源">
 <h2>F015 湧き水があふれて小川になる森の青い泉</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3192,7 +3290,7 @@ Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形�
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>逆にさわやかな森の中の泉</td></tr><tr><td>2026-12-09</td><td>名前とテーマ</td><td>F015は分かりやすく、「湧き水があふれて小川になる森の青い泉」にリネームしたら分かりやすいのではないでしょうか（テーマを水源へ）</td></tr></tbody></table></div>
-</section><section id="F016" class="fieldpart">
+</section><section id="F016" class="fieldpart" data-theme="森">
 <h2>F016 森の中の小さな湖</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）。<strong>今の世界にある</strong>（森 -1034, 1462 のあたりから見えた）</p>
 <h3>0. あらまし</h3>
@@ -3299,7 +3397,7 @@ Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形�
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-11-28</td><td>案</td><td>秘密のスポットみたいでいい。憩いの場となること間違いなし</td></tr></tbody></table></div>
-</section><section id="F017" class="fieldpart">
+</section><section id="F017" class="fieldpart" data-theme="森">
 <h2>F017 森の主の大木</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3412,7 +3510,7 @@ Blender で 1 本の大木（幹・根・枝・洞）。メッシュの上限 20
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
-</section><section id="F018" class="fieldpart">
+</section><section id="F018" class="fieldpart" data-theme="森">
 <h2>F018 竹林の小道</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3525,7 +3623,7 @@ Blender で竹 3 種（高さ違い）と垣根 1 区切りを作り、ばらま
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
-</section><section id="F019" class="fieldpart">
+</section><section id="F019" class="fieldpart" data-theme="水源">
 <h2>F019 火山のふもとの溶岩の割れ目からわく湧き水</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-09 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3638,7 +3736,7 @@ Houdini の地形（溶岩の崖・淵の並び・川の始まり）。崖は溶
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-09</td><td>足した</td><td>「火山のふもとの溶岩の割れ目からわく湧き水」もよいと思いますよ</td></tr></tbody></table></div>
-</section><section id="F020" class="fieldpart">
+</section><section id="F020" class="fieldpart" data-theme="水源">
 <h2>F020 湖の出口</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-09 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3751,7 +3849,7 @@ Houdini の地形（湖のふちのくびれ・岩の段・すぐ下の滝）。
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-09</td><td>足した</td><td>わき水の水源、湖の出口、雪どけの水源、湿地など、、、フィールドパーツにしてもおかしくないと思います</td></tr></tbody></table></div>
-</section><section id="F021" class="fieldpart">
+</section><section id="F021" class="fieldpart" data-theme="水源">
 <h2>F021 雪どけの水源</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-09 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3866,7 +3964,7 @@ Houdini の地形（深い谷）。雪の帯は Roblox の地形の雪（Snow）
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-09</td><td>足した</td><td>わき水の水源、湖の出口、雪どけの水源、湿地など、、、フィールドパーツにしてもおかしくないと思います</td></tr></tbody></table></div>
-</section><section id="F022" class="fieldpart">
+</section><section id="F022" class="fieldpart" data-theme="水源">
 <h2>F022 湿地の水源</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-09 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
@@ -3981,7 +4079,7 @@ Houdini の地形（平らな盆地・小さな池のくぼみ・水の筋）。
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-09</td><td>足した</td><td>わき水の水源、湖の出口、雪どけの水源、湿地など、、、フィールドパーツにしてもおかしくないと思います</td></tr></tbody></table></div>
-</section><section id="F023" class="fieldpart">
+</section><section id="F023" class="fieldpart" data-theme="くつろぎの場">
 <h2>F023 水辺のウッドデッキ</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-09 文章と雰囲気の絵。村上の承認待ち）</p>
 <h3>0. あらまし</h3>
