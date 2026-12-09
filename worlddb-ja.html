@@ -478,14 +478,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3>4. 高さと植物の帯</h3>
 <div class="table-wrap"><table><thead><tr><th>高さ</th><th>帯</th><th>植物</th></tr></thead><tbody><tr><td>火山</td><td>岩場・カルデラ</td><td>今のまま</td></tr><tr><td>火山のまわり</td><td>森</td><td>杉・ブナ。F017・F014</td></tr><tr><td>東の台地</td><td>草の台地</td><td>背の低い草（春に野焼きの黒、夏は緑、秋はすすきの銀）・白い岩。木はくぼみの中だけ</td></tr><tr><td>台地のふちの崖の下</td><td>わき水の森</td><td>明るいブナ林・シダ（F015）</td></tr><tr><td>入り江</td><td>海辺の林</td><td>松・椿。入り江の中に養殖の筏</td></tr></tbody></table></div>
 <h3>5. 立地の集計（町とフィールドパーツの台帳から）</h3>
-<div class="table-wrap"><table><thead><tr><th>立地</th><th>要る数（町）</th><th>要る数（パーツ）</th><th>用意できる数（骨組み）</th><th>足りないか</th></tr></thead><tbody><tr><td>火山のふもと</td><td>1（T01）</td><td>0</td><td>1</td><td>足りる</td></tr><tr><td>森の中の空き地</td><td>1（T02）</td><td>3</td><td>火山のまわりの森</td><td>足りる</td></tr><tr><td>粘土の採れる所</td><td>1（T03）</td><td>0</td><td>台地のくぼみの底（赤い粘土がたまる）・ダンジョン D1 の床のよどみと地底湖の岸</td><td>足りる</td></tr><tr><td>海辺</td><td>1（T04）</td><td>2</td><td>入り江 4〜5 本</td><td>足りる</td></tr><tr><td>丘・台地</td><td>1（T05）</td><td>2</td><td>東の台地</td><td>足りる</td></tr><tr><td>風の強い平らな所</td><td>1（T06）</td><td>0</td><td>台地の上（風が抜ける）</td><td>足りる</td></tr><tr><td>柔らかい岩の谷</td><td>1（T07）</td><td>1</td><td><strong>少ない</strong>（火山灰の谷が北に 1 つだけ）</td><td>ぎりぎり</td></tr><tr><td>石灰岩の崖</td><td>0</td><td>1（F015）</td><td>台地のふち</td><td>足りる</td></tr><tr><td>溶岩の崖のふもと（湧き水）</td><td>0</td><td>2（F019）</td><td>火山の南のふもと</td><td>足りる</td></tr><tr><td>カルデラ湖のふち</td><td>0</td><td>1（F020）</td><td>カルデラの南のふち</td><td>足りる</td></tr><tr><td>石灰岩のダンジョン（ほら穴）</td><td>0</td><td>5（F024・F025・F029・F030・F032）</td><td>台地の下の大ほら穴（D1）</td><td>足りる</td></tr></tbody></table></div>
+<p class="note">立地＝町やパーツが成り立つのに要る土地の条件（町のページの「2. 立地」・パーツの「置ける所への要求」）。建物が建つ場所そのものは「6. 並べ方」に書く</p>
+<div class="table-wrap"><table><thead><tr><th>立地</th><th>要る数（町）</th><th>要る数（パーツ）</th><th>用意できる数（骨組み）</th><th>足りないか</th></tr></thead><tbody><tr><td>火山のふもと</td><td>1（T01）</td><td>0</td><td>1</td><td>足りる</td></tr><tr><td>森の中の空き地</td><td>1（T02）</td><td>3</td><td>火山のまわりの森</td><td>足りる</td></tr><tr><td>粘土の採れる所</td><td>1（T03）</td><td>0</td><td>台地のくぼみ（底に赤い粘土がたまる。村はくぼみのふちに建ち、粘土は底で掘る）・ダンジョン D1 の床のよどみと地底湖の岸</td><td>足りる</td></tr><tr><td>海辺</td><td>1（T04）</td><td>2</td><td>入り江 4〜5 本</td><td>足りる</td></tr><tr><td>丘・台地</td><td>1（T05）</td><td>2</td><td>東の台地</td><td>足りる</td></tr><tr><td>風の強い平らな所</td><td>1（T06）</td><td>0</td><td>台地の上（風が抜ける）</td><td>足りる</td></tr><tr><td>柔らかい岩の谷</td><td>1（T07）</td><td>1</td><td><strong>少ない</strong>（火山灰の谷が北に 1 つだけ）</td><td>ぎりぎり</td></tr><tr><td>石灰岩の崖</td><td>0</td><td>1（F015）</td><td>台地のふち</td><td>足りる</td></tr><tr><td>溶岩の崖のふもと（湧き水）</td><td>0</td><td>2（F019）</td><td>火山の南のふもと</td><td>足りる</td></tr><tr><td>カルデラ湖のふち</td><td>0</td><td>1（F020）</td><td>カルデラの南のふち</td><td>足りる</td></tr><tr><td>石灰岩のダンジョン（ほら穴）</td><td>0</td><td>5（F024・F025・F029・F030・F032）</td><td>台地の下の大ほら穴（D1）</td><td>足りる</td></tr></tbody></table></div>
 <h3>6. 並べ方（はめ込みの図）</h3>
 <ul><li>
 北：火山とカルデラ。T01 ゲンノウの町は南のふもと
 </li><li>
 西の森：T02 森の村
 </li><li>
-東の台地の上：T06 風車の街（風が強い）、くぼみのまわりに T03 粘土の村
+東の台地の上：T06 風車の街（風が強い）、くぼみのふちに T03 粘土の村（粘土はくぼみの底で掘る）
 </li><li>
 台地の南のふち：T05 団地（台地の上の平らな所。見晴らし）
 </li><li>
