@@ -61,15 +61,15 @@ document.addEventListener("DOMContentLoaded", function () {
   document.documentElement.classList.add("tabs-ready");
   if (location.hash) route();
 
-  // テーマで絞り込む（フィールドパーツのタブ）：本文の物・台帳の表の行・目次を、選んだテーマの物だけにする
+  // テーマで絞り込む（フィールドパーツのタブ。1 つのパーツがいくつかのテーマを持てる）：本文の物・台帳の表の行・目次を、選んだテーマの物だけにする
   var filter = document.getElementById("theme-filter");
   if (filter) {
     var parts = Array.prototype.slice.call(document.querySelectorAll("#tab-fieldparts .fieldpart[data-theme]"));
     var themeOf = {};
-    parts.forEach(function (s) { themeOf[s.id] = s.getAttribute("data-theme"); });
+    parts.forEach(function (s) { themeOf[s.id] = s.getAttribute("data-theme").split("|"); });
     function applyTheme() {
       var t = filter.value;
-      function off(id) { return !!t && id in themeOf && themeOf[id] !== t; }
+      function off(id) { return !!t && id in themeOf && themeOf[id].indexOf(t) < 0; }
       parts.forEach(function (s) { s.hidden = off(s.id); });
       Array.prototype.forEach.call(document.querySelectorAll('#tab-fieldparts tr, .toc li'), function (row) {
         var a = row.querySelector('a[href^="#F"]');
@@ -1564,12 +1564,12 @@ Blender で建物（壁・飛び梁・3 つの屋根・塔）。20,000 三角形
 </section>
 <section id="fieldparts-2">
 <h2>台帳</h2>
-<div class="table-wrap"><table><thead><tr><th>番号</th><th>名前</th><th>テーマ</th><th>作り方</th><th>自然・人工</th><th>重さ</th><th>見どころ</th><th>要る立地</th><th>状態</th></tr></thead><tbody><tr><td><a href="#F001">F001</a></td><td>夏至の環状列石</td><td>遺跡</td><td>置く物</td><td>人工</td><td>軽い</td><td>○</td><td>開けた草原・丘の上</td><td>2D</td></tr><tr><td><a href="#F002">F002</a></td><td>根に抱かれた石の廃墟（アスレ）</td><td>遺跡</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>丘・崖・森のふち</td><td>2D</td></tr><tr><td><a href="#F003">F003</a></td><td>丘の上の一本木</td><td>木</td><td>置く物</td><td>自然</td><td>軽い</td><td>○</td><td>見晴らしのよい丘の上</td><td>2D</td></tr><tr><td><a href="#F004">F004</a></td><td>丸い入り江</td><td>入り江</td><td>地形</td><td>自然</td><td>重い</td><td>○</td><td>海辺（硬い岩の岬）</td><td>2D</td></tr><tr><td><a href="#F005">F005</a></td><td>どこまでも続く浜</td><td>海岸</td><td>地形</td><td>自然</td><td>軽い</td><td>―</td><td>遠浅の海辺</td><td>2D</td></tr><tr><td><a href="#F006">F006</a></td><td>建て増しの洋館（夜の肝試し）</td><td>館</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>町はずれの小高い所・森のふち</td><td>2D</td></tr><tr><td><a href="#F007">F007</a></td><td>魔法の学び舎の旧校舎（夜の肝試し）</td><td>館</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>町の近くの丘・林の中</td><td>2D</td></tr><tr><td><a href="#F008">F008</a></td><td>つづら折りの峠道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>山と山の間の鞍部</td><td>2D</td></tr><tr><td><a href="#F009">F009</a></td><td>やせ尾根の道</td><td>山道</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>山の稜線</td><td>2D</td></tr><tr><td><a href="#F010">F010</a></td><td>岩壁の桟道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>峡谷・切り立った岩壁</td><td>2D</td></tr><tr><td><a href="#F011">F011</a></td><td>杉並木の石段の参道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>山腹（ふもとから頂の祠へ）</td><td>2D</td></tr><tr><td><a href="#F012">F012</a></td><td>鎖場</td><td>山道</td><td>両方</td><td>両方</td><td>軽い</td><td>○</td><td>山頂の手前の岩場</td><td>2D</td></tr><tr><td><a href="#F013">F013</a></td><td>森の窪んだ古道</td><td>森</td><td>地形</td><td>両方</td><td>軽い</td><td>○</td><td>森の中のゆるい坂</td><td>2D</td></tr><tr><td><a href="#F014">F014</a></td><td>霧の朽ち木林</td><td>森</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>湿った谷・岩の多い斜面</td><td>2D</td></tr><tr><td><a href="#F015">F015</a></td><td>湧き水があふれて小川になる森の青い泉</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>石灰岩の崖のふもとの森</td><td>2D</td></tr><tr><td><a href="#F016">F016</a></td><td>森の中の小さな湖</td><td>森</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>深い森の真ん中（今の世界にある）</td><td>2D</td></tr><tr><td><a href="#F017">F017</a></td><td>森の主の大木</td><td>森</td><td>置く物</td><td>自然</td><td>重い</td><td>○</td><td>湿った深い森の奥</td><td>2D</td></tr><tr><td><a href="#F018">F018</a></td><td>竹林の小道</td><td>森</td><td>置く物</td><td>両方</td><td>軽い</td><td>○</td><td>町に近い山の斜面</td><td>2D</td></tr><tr><td><a href="#F019">F019</a></td><td>火山のふもとの溶岩の割れ目からわく湧き水</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>火山のふもとの溶岩の崖の下</td><td>2D</td></tr><tr><td><a href="#F020">F020</a></td><td>湖の出口</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>湖のふちのいちばん低い所</td><td>2D</td></tr><tr><td><a href="#F021">F021</a></td><td>雪どけの水源</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>高い山の深い谷の奥（雪の降る国）</td><td>2D</td></tr><tr><td><a href="#F022">F022</a></td><td>湿地の水源</td><td>水源</td><td>地形</td><td>自然</td><td>重い</td><td>○</td><td>山の上の平らな盆地・高原</td><td>2D</td></tr><tr><td><a href="#F023">F023</a></td><td>水辺のウッドデッキ</td><td>くつろぎの場</td><td>置く物</td><td>人工</td><td>軽い</td><td>―</td><td>水辺の見どころの岸（添える）</td><td>2D</td></tr><tr><td><a href="#F024">F024</a></td><td>地底湖</td><td>ダンジョン内の見どころ</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>ダンジョンのいちばん低い所の広い空間</td><td>承認（2D）</td></tr><tr><td><a href="#F025">F025</a></td><td>光るキノコの洞</td><td>ダンジョン内の見どころ</td><td>両方</td><td>自然</td><td>軽い</td><td>○</td><td>ダンジョンの湿った低い所</td><td>承認（2D）</td></tr><tr><td><a href="#F026">F026</a></td><td>結晶の広間</td><td>ダンジョン内の見どころ</td><td>両方</td><td>自然</td><td>重い</td><td>○</td><td>火山の近くのダンジョンの奥</td><td>承認（2D）</td></tr><tr><td><a href="#F027">F027</a></td><td>溶岩の川をまたぐ橋</td><td>ダンジョン内の見どころ</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>火山のダンジョン（溶岩のトンネル）</td><td>承認（2D）</td></tr><tr><td><a href="#F028">F028</a></td><td>崩れた坑道とトロッコの線路</td><td>ダンジョン内の見どころ</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>坑道の長いまっすぐな所・縦穴の近く</td><td>承認（2D）</td></tr><tr><td><a href="#F029">F029</a></td><td>鍾乳石の柱の森</td><td>ダンジョン内の見どころ</td><td>両方</td><td>自然</td><td>軽い</td><td>○</td><td>石灰岩のダンジョンの大きな空間</td><td>承認（2D）</td></tr><tr><td><a href="#F030">F030</a></td><td>地下の滝</td><td>ダンジョン内の見どころ</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>上に地上の水があるダンジョン</td><td>承認（2D）</td></tr><tr><td><a href="#F031">F031</a></td><td>坑夫の休み場</td><td>ダンジョン内の見どころ</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>坑道の分かれ道の近く</td><td>承認（2D）</td></tr><tr><td><a href="#F032">F032</a></td><td>閉ざされた扉の部屋（謎解き）</td><td>ダンジョン内の見どころ</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>ダンジョンのいちばん奥・行き止まり</td><td>承認（2D）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>番号</th><th>名前</th><th>テーマ</th><th>作り方</th><th>自然・人工</th><th>重さ</th><th>見どころ</th><th>要る立地</th><th>状態</th></tr></thead><tbody><tr><td><a href="#F001">F001</a></td><td>夏至の環状列石</td><td>遺跡</td><td>置く物</td><td>人工</td><td>軽い</td><td>○</td><td>開けた草原・丘の上</td><td>2D</td></tr><tr><td><a href="#F002">F002</a></td><td>根に抱かれた石の廃墟（アスレ）</td><td>遺跡</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>丘・崖・森のふち</td><td>2D</td></tr><tr><td><a href="#F003">F003</a></td><td>丘の上の一本木</td><td>木</td><td>置く物</td><td>自然</td><td>軽い</td><td>○</td><td>見晴らしのよい丘の上</td><td>2D</td></tr><tr><td><a href="#F004">F004</a></td><td>丸い入り江</td><td>入り江</td><td>地形</td><td>自然</td><td>重い</td><td>○</td><td>海辺（硬い岩の岬）</td><td>2D</td></tr><tr><td><a href="#F005">F005</a></td><td>どこまでも続く浜</td><td>海岸</td><td>地形</td><td>自然</td><td>軽い</td><td>―</td><td>遠浅の海辺</td><td>2D</td></tr><tr><td><a href="#F006">F006</a></td><td>建て増しの洋館（夜の肝試し）</td><td>館</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>町はずれの小高い所・森のふち</td><td>2D</td></tr><tr><td><a href="#F007">F007</a></td><td>魔法の学び舎の旧校舎（夜の肝試し）</td><td>館</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>町の近くの丘・林の中</td><td>2D</td></tr><tr><td><a href="#F008">F008</a></td><td>つづら折りの峠道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>山と山の間の鞍部</td><td>2D</td></tr><tr><td><a href="#F009">F009</a></td><td>やせ尾根の道</td><td>山道</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>山の稜線</td><td>2D</td></tr><tr><td><a href="#F010">F010</a></td><td>岩壁の桟道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>峡谷・切り立った岩壁</td><td>2D</td></tr><tr><td><a href="#F011">F011</a></td><td>杉並木の石段の参道</td><td>山道</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>山腹（ふもとから頂の祠へ）</td><td>2D</td></tr><tr><td><a href="#F012">F012</a></td><td>鎖場</td><td>山道</td><td>両方</td><td>両方</td><td>軽い</td><td>○</td><td>山頂の手前の岩場</td><td>2D</td></tr><tr><td><a href="#F013">F013</a></td><td>森の窪んだ古道</td><td>森</td><td>地形</td><td>両方</td><td>軽い</td><td>○</td><td>森の中のゆるい坂</td><td>2D</td></tr><tr><td><a href="#F014">F014</a></td><td>霧の朽ち木林</td><td>森</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>湿った谷・岩の多い斜面</td><td>2D</td></tr><tr><td><a href="#F015">F015</a></td><td>湧き水があふれて小川になる森の青い泉</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>石灰岩の崖のふもとの森</td><td>2D</td></tr><tr><td><a href="#F016">F016</a></td><td>森の中の小さな湖</td><td>森</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>深い森の真ん中（今の世界にある）</td><td>2D</td></tr><tr><td><a href="#F017">F017</a></td><td>森の主の大木</td><td>森</td><td>置く物</td><td>自然</td><td>重い</td><td>○</td><td>湿った深い森の奥</td><td>2D</td></tr><tr><td><a href="#F018">F018</a></td><td>竹林の小道</td><td>森</td><td>置く物</td><td>両方</td><td>軽い</td><td>○</td><td>町に近い山の斜面</td><td>2D</td></tr><tr><td><a href="#F019">F019</a></td><td>火山のふもとの溶岩の割れ目からわく湧き水</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>火山のふもとの溶岩の崖の下</td><td>2D</td></tr><tr><td><a href="#F020">F020</a></td><td>湖の出口</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>湖のふちのいちばん低い所</td><td>2D</td></tr><tr><td><a href="#F021">F021</a></td><td>雪どけの水源</td><td>水源</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>高い山の深い谷の奥（雪の降る国）</td><td>2D</td></tr><tr><td><a href="#F022">F022</a></td><td>湿地の水源</td><td>水源</td><td>地形</td><td>自然</td><td>重い</td><td>○</td><td>山の上の平らな盆地・高原</td><td>2D</td></tr><tr><td><a href="#F023">F023</a></td><td>水辺のウッドデッキ</td><td>くつろぎの場</td><td>置く物</td><td>人工</td><td>軽い</td><td>―</td><td>水辺の見どころの岸（添える）</td><td>2D</td></tr><tr><td><a href="#F024">F024</a></td><td>地底湖</td><td>ダンジョン内の見どころ</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>ダンジョンのいちばん低い所の広い空間</td><td>承認（2D）</td></tr><tr><td><a href="#F025">F025</a></td><td>光るキノコの洞</td><td>ダンジョン内の見どころ</td><td>両方</td><td>自然</td><td>軽い</td><td>○</td><td>ダンジョンの湿った低い所</td><td>承認（2D）</td></tr><tr><td><a href="#F026">F026</a></td><td>結晶の広間</td><td>ダンジョン内の見どころ</td><td>両方</td><td>自然</td><td>重い</td><td>○</td><td>火山の近くのダンジョンの奥</td><td>承認（2D）</td></tr><tr><td><a href="#F027">F027</a></td><td>溶岩の川をまたぐ橋</td><td>ダンジョン内の見どころ</td><td>両方</td><td>両方</td><td>重い</td><td>○</td><td>火山のダンジョン（溶岩のトンネル）</td><td>承認（2D）</td></tr><tr><td><a href="#F028">F028</a></td><td>崩れた坑道とトロッコの線路</td><td>ダンジョン内の見どころ</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>坑道の長いまっすぐな所・縦穴の近く</td><td>承認（2D）</td></tr><tr><td><a href="#F029">F029</a></td><td>鍾乳石の柱の森</td><td>ダンジョン内の見どころ</td><td>両方</td><td>自然</td><td>軽い</td><td>○</td><td>石灰岩のダンジョンの大きな空間</td><td>承認（2D）</td></tr><tr><td><a href="#F030">F030</a></td><td>地下の滝</td><td>ダンジョン内の見どころ</td><td>地形</td><td>自然</td><td>軽い</td><td>○</td><td>上に地上の水があるダンジョン</td><td>承認（2D）</td></tr><tr><td><a href="#F031">F031</a></td><td>坑夫の休み場</td><td>ダンジョン内の見どころ・くつろぎの場</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>坑道の分かれ道の近く</td><td>承認（2D）</td></tr><tr><td><a href="#F032">F032</a></td><td>閉ざされた扉の部屋（謎解き）</td><td>ダンジョン内の見どころ</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>ダンジョンのいちばん奥・行き止まり</td><td>承認（2D）</td></tr></tbody></table></div>
 </section>
 <section id="fieldparts-3">
 <h2>テーマ</h2>
 <p>同じテーマの中で、まだ集めていない違い（次に足す候補）も書いておく。</p>
-<div class="table-wrap"><table><thead><tr><th>テーマ</th><th>集めた物</th><th>次に足す候補</th></tr></thead><tbody><tr><td>遺跡</td><td>F001・F002</td><td>立石の並木道・地下の墓・崩れた砦</td></tr><tr><td>木</td><td>F003・F017</td><td>枯れ木・花の木の並木</td></tr><tr><td>入り江・海岸</td><td>F004・F005</td><td>海の門（波が抜けた岩のアーチ）・切り立った海の崖・砂州でつながる島</td></tr><tr><td>館</td><td>F006・F007</td><td>灯台・風車・からくりの工房</td></tr><tr><td>山道</td><td>F008〜F012</td><td>切り通し・峠の茶屋・吊り橋・洞門（岩をくり抜いた道）・雪渓</td></tr><tr><td>森</td><td>F013・F014・F016〜F018</td><td>光るキノコの谷・炭焼きの森（手入れされた明るい雑木林）・花の森（春だけ花で埋まる）・ツリーハウスの森・木の根の洞窟</td></tr><tr><td>水源</td><td>F015・F019〜F022</td><td>氷河の口・石灰岩のほら穴の出口（地下の川）・滝つぼの湧き水</td></tr><tr><td>ダンジョン内の見どころ</td><td>F024〜F032</td><td>地下の川の舟着き場・コウモリの天井・古い祭壇・宝の部屋・氷の洞（夏でも凍る）・地下の畑（光るキノコを育てる）</td></tr><tr><td>くつろぎの場</td><td>F023</td><td>焚き火の輪・東屋・ハンモックの林・足湯・ボードゲームの卓・見晴らしのベンチ</td></tr><tr><td>（まだない）</td><td></td><td>滝（幅の広い滝・細く高い滝・段々の滝）・崖・谷・島・湖・洞窟の入口（町の中の名所は街のタブへ）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>テーマ</th><th>集めた物</th><th>次に足す候補</th></tr></thead><tbody><tr><td>遺跡</td><td>F001・F002</td><td>立石の並木道・地下の墓・崩れた砦</td></tr><tr><td>木</td><td>F003・F017</td><td>枯れ木・花の木の並木</td></tr><tr><td>入り江・海岸</td><td>F004・F005</td><td>海の門（波が抜けた岩のアーチ）・切り立った海の崖・砂州でつながる島</td></tr><tr><td>館</td><td>F006・F007</td><td>灯台・風車・からくりの工房</td></tr><tr><td>山道</td><td>F008〜F012</td><td>切り通し・峠の茶屋・吊り橋・洞門（岩をくり抜いた道）・雪渓</td></tr><tr><td>森</td><td>F013・F014・F016〜F018</td><td>光るキノコの谷・炭焼きの森（手入れされた明るい雑木林）・花の森（春だけ花で埋まる）・ツリーハウスの森・木の根の洞窟</td></tr><tr><td>水源</td><td>F015・F019〜F022</td><td>氷河の口・石灰岩のほら穴の出口（地下の川）・滝つぼの湧き水</td></tr><tr><td>ダンジョン内の見どころ</td><td>F024〜F032</td><td>地下の川の舟着き場・コウモリの天井・古い祭壇・宝の部屋・氷の洞（夏でも凍る）・地下の畑（光るキノコを育てる）</td></tr><tr><td>くつろぎの場</td><td>F023・F031</td><td>焚き火の輪・東屋・ハンモックの林・足湯・ボードゲームの卓・見晴らしのベンチ</td></tr><tr><td>（まだない）</td><td></td><td>滝（幅の広い滝・細く高い滝・段々の滝）・崖・谷・島・湖・洞窟の入口（町の中の名所は街のタブへ）</td></tr></tbody></table></div>
 </section>
 <section id="fieldparts-4">
 <h2>見送った物</h2>
@@ -1689,7 +1689,7 @@ Blender で立石を 4〜5 種作り、回して並べる（使い回す）。�
 <pre><code>{
   &quot;id&quot;: &quot;F001&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;ruins&quot;,
+  &quot;theme&quot;: [&quot;ruins&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -1799,7 +1799,7 @@ Blender で立石を 4〜5 種作り、回して並べる（使い回す）。�
 <pre><code>{
   &quot;id&quot;: &quot;F002&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;ruins&quot;,
+  &quot;theme&quot;: [&quot;ruins&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -1909,7 +1909,7 @@ Blender で 1 本の木（幹と枝の形がはっきりした物）。今の木
 <pre><code>{
   &quot;id&quot;: &quot;F003&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;tree&quot;,
+  &quot;theme&quot;: [&quot;tree&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -2023,7 +2023,7 @@ Houdini の地形（縞の岩の層・波の浸食・浜）。まわりに「ふ
 <pre><code>{
   &quot;id&quot;: &quot;F004&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;cove&quot;,
+  &quot;theme&quot;: [&quot;cove&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -2131,7 +2131,7 @@ Houdini の地形（浜の傾き・砂丘・波打ちぎわ）。今のロング
 <pre><code>{
   &quot;id&quot;: &quot;F005&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;coast&quot;,
+  &quot;theme&quot;: [&quot;coast&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -2241,7 +2241,7 @@ Blender で、本体・塔・建て増しの部屋を部品で組む（窓・扉
 <pre><code>{
   &quot;id&quot;: &quot;F006&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mansion&quot;,
+  &quot;theme&quot;: [&quot;mansion&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -2349,7 +2349,7 @@ Blender で、教室 1 つ分の部品（壁・窓・床・天井）を作って
 <pre><code>{
   &quot;id&quot;: &quot;F007&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mansion&quot;,
+  &quot;theme&quot;: [&quot;mansion&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -2463,7 +2463,7 @@ Houdini の地形（斜面と、道の切り込み・折り返し）。石垣・
 <pre><code>{
   &quot;id&quot;: &quot;F008&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;theme&quot;: [&quot;mountain-path&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -2571,7 +2571,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 <pre><code>{
   &quot;id&quot;: &quot;F009&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;theme&quot;: [&quot;mountain-path&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -2681,7 +2681,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 <pre><code>{
   &quot;id&quot;: &quot;F010&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;theme&quot;: [&quot;mountain-path&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -2789,7 +2789,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 <pre><code>{
   &quot;id&quot;: &quot;F011&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;theme&quot;: [&quot;mountain-path&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -2901,7 +2901,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 <pre><code>{
   &quot;id&quot;: &quot;F012&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;mountain-path&quot;,
+  &quot;theme&quot;: [&quot;mountain-path&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3007,7 +3007,7 @@ Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・
 <pre><code>{
   &quot;id&quot;: &quot;F013&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;theme&quot;: [&quot;forest&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3123,7 +3123,7 @@ Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・
 <pre><code>{
   &quot;id&quot;: &quot;F014&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;theme&quot;: [&quot;forest&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -3233,7 +3233,7 @@ Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形�
 <pre><code>{
   &quot;id&quot;: &quot;F015&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;water-source&quot;,
+  &quot;theme&quot;: [&quot;water-source&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3337,7 +3337,7 @@ Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形�
 <pre><code>{
   &quot;id&quot;: &quot;F016&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;theme&quot;: [&quot;forest&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3447,7 +3447,7 @@ Blender で 1 本の大木（幹・根・枝・洞）。メッシュの上限 20
 <pre><code>{
   &quot;id&quot;: &quot;F017&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;theme&quot;: [&quot;forest&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -3557,7 +3557,7 @@ Blender で竹 3 種（高さ違い）と垣根 1 区切りを作り、ばらま
 <pre><code>{
   &quot;id&quot;: &quot;F018&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;forest&quot;,
+  &quot;theme&quot;: [&quot;forest&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3667,7 +3667,7 @@ Houdini の地形（溶岩の崖・淵の並び・川の始まり）。崖は溶
 <pre><code>{
   &quot;id&quot;: &quot;F019&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;water-source&quot;,
+  &quot;theme&quot;: [&quot;water-source&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3777,7 +3777,7 @@ Houdini の地形（湖のふちのくびれ・岩の段・すぐ下の滝）。
 <pre><code>{
   &quot;id&quot;: &quot;F020&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;water-source&quot;,
+  &quot;theme&quot;: [&quot;water-source&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -3889,7 +3889,7 @@ Houdini の地形（深い谷）。雪の帯は Roblox の地形の雪（Snow）
 <pre><code>{
   &quot;id&quot;: &quot;F021&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;water-source&quot;,
+  &quot;theme&quot;: [&quot;water-source&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4001,7 +4001,7 @@ Houdini の地形（平らな盆地・小さな池のくぼみ・水の筋）。
 <pre><code>{
   &quot;id&quot;: &quot;F022&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;water-source&quot;,
+  &quot;theme&quot;: [&quot;water-source&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -4106,7 +4106,7 @@ Blender で直に組む（板・手すり・ベンチ・台・ランタン）。
 <pre><code>{
   &quot;id&quot;: &quot;F023&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;rest-spot&quot;,
+  &quot;theme&quot;: [&quot;rest-spot&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4211,7 +4211,7 @@ Houdini の地形（ドームの空間と湖のくぼみ）。水は Roblox の�
 <pre><code>{
   &quot;id&quot;: &quot;F024&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4319,7 +4319,7 @@ Houdini の地形（ドームの空間と湖のくぼみ）。水は Roblox の�
 <pre><code>{
   &quot;id&quot;: &quot;F025&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4427,7 +4427,7 @@ Houdini の地形（ドームの空間と湖のくぼみ）。水は Roblox の�
 <pre><code>{
   &quot;id&quot;: &quot;F026&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -4535,7 +4535,7 @@ Houdini の地形（ドームの空間と湖のくぼみ）。水は Roblox の�
 <pre><code>{
   &quot;id&quot;: &quot;F027&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;both&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
@@ -4645,7 +4645,7 @@ Houdini の地形（ドームの空間と湖のくぼみ）。水は Roblox の�
 <pre><code>{
   &quot;id&quot;: &quot;F028&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4751,7 +4751,7 @@ Houdini の地形（ドームの空間と湖のくぼみ）。水は Roblox の�
 <pre><code>{
   &quot;id&quot;: &quot;F029&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4857,7 +4857,7 @@ Houdini の地形（縦長の空洞・滝つぼ）。滝は板の水か粒（Par
 <pre><code>{
   &quot;id&quot;: &quot;F030&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;terrain&quot;,
   &quot;origin&quot;: &quot;natural&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -4871,12 +4871,12 @@ Houdini の地形（縦長の空洞・滝つぼ）。滝は板の水か粒（Par
 }</code></pre>
 <h3>16. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-09</td><td>足した</td><td>地底湖・光るキノコの洞・結晶の広間・溶岩の川をまたぐ橋・崩れた坑道とトロッコの線路・鍾乳石の柱の森・地下の滝・坑夫の休み場・閉ざされた扉の部屋（謎解き）全部足そう</td></tr><tr><td>2026-12-09</td><td>2D の承認</td><td>承認する</td></tr></tbody></table></div>
-</section><section id="F031" class="fieldpart" data-theme="ダンジョン内の見どころ">
+</section><section id="F031" class="fieldpart" data-theme="ダンジョン内の見どころ|くつろぎの場">
 <h2>F031 坑夫の休み場</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>承認（2D）</strong>（2026-12-09 村上「承認する」。3D〔Houdini・Blender〕はまだ）</p>
 <h3>0. あらまし</h3>
 <ul><li>
-番号 F031・名前「坑夫の休み場」（仮）・英名 miners-rest・テーマ：<strong>ダンジョン内の見どころ</strong>（ダンジョンの中のくつろぎの場）
+番号 F031・名前「坑夫の休み場」（仮）・英名 miners-rest・テーマ：<strong>ダンジョン内の見どころ</strong>・<strong>くつろぎの場</strong>
 </li><li>
 坑道の途中を広く掘り広げた、坑夫たちの休み場。岩を彫った長いベンチと台、壁のくぼみに小さな祠、天井から下がるランプ。ダンジョンの中で、敵が来ない、ほっとできる場所。フレンドと待ち合わせて、ひと休みしてしゃべる
 </li><li>
@@ -4965,7 +4965,7 @@ Houdini の地形（縦長の空洞・滝つぼ）。滝は板の水か粒（Par
 <pre><code>{
   &quot;id&quot;: &quot;F031&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;, &quot;rest-spot&quot;],
   &quot;build&quot;: &quot;both&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;light&quot;,
@@ -5071,7 +5071,7 @@ Blender で直に組む（石の部屋・扉・板・円盤）。動く部品は
 <pre><code>{
   &quot;id&quot;: &quot;F032&quot;,
   &quot;kind&quot;: &quot;fieldpart&quot;,
-  &quot;theme&quot;: &quot;dungeon&quot;,
+  &quot;theme&quot;: [&quot;dungeon&quot;],
   &quot;build&quot;: &quot;prop&quot;,
   &quot;origin&quot;: &quot;artificial&quot;,
   &quot;weight&quot;: &quot;heavy&quot;,
