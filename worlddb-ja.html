@@ -37,6 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   window.addEventListener("hashchange", route);
   route();
+  // ブラウザが印へ自分で飛んだあと（ほかのタブを隠す前の高さで）にずれるので、読み終わったらもう一度合わせる
+  window.addEventListener("load", function () { if (location.hash) route(); });
 });
 </script>
 
