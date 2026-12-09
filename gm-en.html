@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT GM Handbook</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-gm" data-doc="gm" data-lang="en" data-bodies="ja,de,en">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="gm_t">HOMECRAFT GM Handbook</h1><p data-ui="gm_s" class="tagline">How to use the team window, and how work is split between AI and people</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">All documents</a></nav>
+    <label class="lang"><span data-ui="language">Language</span><select id="lang-select" aria-label="Language"></select></label>
+  </div>
+</header>
+<p id="lang-note" class="lang-note" hidden></p>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1 data-ui="gm_t">HOMECRAFT GM Handbook</h1>
+  <p data-ui="gm_s" class="cover-sub">How to use the team window, and how work is split between AI and people</p>
+  <p class="cover-for" data-ui="for" data-date="2026-12-05">For test players and GMs (2026-12-05)</p>
+  <dl class="cover-urls">
+    <dt data-ui="html">Link to this document</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-en.html">https://keeponbeat.github.io/homecraft-docs/gm-en.html</a></dd>
+    <dt data-ui="repo">Game repository</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+  </dl>
+  <p data-ui="wip" class="cover-wip">This game is in development. Things will still change.</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Contents</h2><ol><li><a href="#policy">The GM's job, and how work is split between AI and people</a></li><li><a href="#become">Becoming a GM (invitation and permissions)</a></li><li><a href="#alert">Noticing new arrivals</a></li><li><a href="#open">Opening the team window</a></li><li><a href="#detail">Reading the details</a></li><li><a href="#assign">Taking on and resolving</a></li><li><a href="#go">Going to the scene (［行く］)</a></li><li><a href="#replay">Replaying movements (［再生］)</a></li><li><a href="#events">Server events (the last hour's records)</a></li><li><a href="#notices">Publishing notices</a></li><li><a href="#cheats">Command list</a></li><li><a href="#audit">GM action log</a></li><li><a href="#player">What players see</a></li><li><a href="#rules">Rules</a></li><li><a href="#notyet">Tools that do not exist yet (to be built)</a></li></ol></nav>
+  <main id="content" lang="en"><section id="policy">
+<h2>The GM's job, and how work is split between AI and people</h2>
+<p>GMs (game masters) answer what players send: "Send to the team" (feedback, bugs, questions) and reports (scams, griefing, cheating, bug abuse). They keep the game a safe place.</p>
+<div class="box">
+<p><strong>Policy: an AI takes on GM work first.</strong> An "AI GM" that runs on a cheap model such as Kimi responds first to incoming reports and messages. Human GMs take the cases the AI could not settle.</p>
+</div>
+<h3>Cases that go to a human GM (examples)</h3>
+<ul>
+<li><strong>The AI already responded, but the same person contacts the team again within 1 week</strong> (a sign that the AI did not solve the problem)</li>
+<li>Deciding on penalties such as kicks or bans. A penalty happens only after a person approves it (a person also reviews any urgent kick by the AI later)</li>
+<li>Cases the AI put on hold as "cannot decide", and cases where the records alone are not clear</li>
+<li>Sensitive cases that involve players under 13</li>
+<li>Data deletion requests and other cases about personal data or legal rules (the owner handles these)</li>
+</ul>
+<h3>Flow</h3>
+<ol class="flow">
+<li>A player presses "Send to the team" or "Report" in the settings window. For a report, the server attaches the events of the last hour (position, inventory, money, actions). Chat is not attached</li>
+<li>Clear cases (such as an obvious speed violation) are logged and handled by rules alone</li>
+<li>For cases that need judgment, the AI GM responds. It reads the records, talks to players in the game if needed, writes what it did in "Resolution", and marks the case resolved</li>
+<li>If the same person writes again within 1 week, a penalty is needed, or the AI put the case on hold, the case goes to a human GM</li>
+<li>The human GM takes on, investigates and resolves the case in this team window</li>
+</ol>
+<div class="box warn">
+<p><strong>Current status (2026-12-05):</strong> The system that sends out the AI GM on each alert (Issue #66) is not built yet. <strong>During test play, human GMs handle everything directly in this team window.</strong> Human GMs will keep using the steps in this handbook after the AI GM exists.</p>
+</div>
+</section>
+
+<section id="become">
+<h2>Becoming a GM (invitation and permissions)</h2>
+<p>Only the owner (the game's creator) can change the GM list, in the 「GM 権限」 (GM permissions) tab of the team window. Enter a user name or UserId and press ［GM に招待］ (Invite as GM). A newly invited GM has all permissions OFF. The owner turns on the switches the GM needs for their work.</p>
+<figure class="shot"><img src="img/gm/permissions.jpg" alt="GM permissions tab" loading="lazy"><figcaption>Fig. 1　The 「GM 権限」 (GM permissions) tab. Top: the GM list with 7 permissions. Bottom: the log of permission changes</figcaption></figure>
+<table>
+<thead><tr><th>Permission (column header)</th><th>What it allows</th></tr></thead>
+<tbody>
+<tr><td>通報・ポストを読む (Read reports/posts)</td><td>Read the list and the details. Take on, step down, mark resolved, set back to open</td></tr>
+<tr><td>通報現場へ行く (Go to report location)</td><td>Travel to the scene with ［行く］ (Go) on a report</td></tr>
+<tr><td>ポスト現場へ行く (Go to post location)</td><td>Travel with ［行く］ on a post ("Send to the team") to the place it was sent from</td></tr>
+<tr><td>イベントを閲覧する (View events)</td><td>See the last hour's records attached to a report (server events) and use replay</td></tr>
+<tr><td>お知らせの作成・投稿 (Notices)</td><td>Write, publish, edit and delete in-game notices</td></tr>
+<tr><td>チート一覧を閲覧する (View command list)</td><td>See the list of chat commands</td></tr>
+<tr><td>チートコードを使う (Use commands)</td><td>Use commands (only /height works in the live game)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Permission changes take effect on all servers right away (no need to rejoin)</li>
+<li>The server checks permissions. Actions without permission are refused, and these refused actions are logged too</li>
+<li>When someone is removed as a GM, all cases they had taken on go back to "open". Their action log is not deleted</li>
+<li>To remove a GM, press ［外す］ (Remove) twice (to prevent misclicks)</li>
+</ul>
+</section>
+
+<section id="alert">
+<h2>Noticing new arrivals</h2>
+<p>When a new report arrives, every GM with the "Read reports/posts" permission gets a big alert, on whatever server they are. A police light 🚨 flashing red and blue slides in from the right, with 「通報が届きました！」 (A report has arrived!) and the type. The sound is a police siren.</p>
+<p>When a post ("Send to the team") arrives, a big tilted letter ✉ and 「運営さんにご連絡です！」 (A message for the team!) appear, with a mail sound. Both texts also appear in chat (on your own screen only).</p>
+<figure class="shot"><img src="img/gm/alert.jpg" alt="Alert when a report arrives" loading="lazy"><figcaption>Fig. 2　The alert when a report arrives (type: griefing)</figcaption></figure>
+</section>
+
+<section id="open">
+<h2>Opening the team window</h2>
+<p>The ［運］ button at the top right opens the team window. Only GMs see ［運］. The team window always sits in front of all other windows. Close it with ［×］ at the top right.</p>
+<p>There are 5 tabs at the top: <strong>運営（ポスト・通報）</strong> (Team: posts and reports), <strong>サーバーイベント</strong> (Server events), <strong>お知らせ</strong> (Notices), <strong>チートコード一覧</strong> (Command list) and <strong>GM 権限</strong> (GM permissions). Tabs you have no permission for are not shown.</p>
+<figure class="shot"><img src="img/gm/ops_list.jpg" alt="List in the team window" loading="lazy"><figcaption>Fig. 3　The "Posts and reports" tab. The list on the left, the details on the right</figcaption></figure>
+<ul>
+<li>［通報］ (Reports) and ［運営ポスト］ (Posts) switch which list you see</li>
+<li>The three checkboxes at 「表示」 (Show) – 未対応 (open), 対応中 (in progress), 解決済 (resolved) – choose which states appear in the list. At first: open and in progress</li>
+<li>▼▲ above the time changes the order (▼ = oldest first, ▲ = newest first). The order you choose is saved for each GM</li>
+<li>Reports are numbered <strong>R-number</strong>, posts <strong>P-number</strong></li>
+</ul>
+</section>
+
+<section id="detail">
+<h2>Reading the details</h2>
+<p>Click a row in the list to see its details on the right: number, type, time (real date and time, and game date), sender (UserId), target (a person, or "place/object"), coordinates where it was sent, server, text, and a list of everyone on the server at the time.</p>
+<figure class="shot"><img src="img/gm/ops_detail.jpg" alt="Details of a report" loading="lazy"><figcaption>Fig. 4　Details of report R-1. The state is "open", with ［担当する］ (Take on), ［行く］ (Go) and ［再生］ (Replay)</figcaption></figure>
+<p>At the very bottom are the state and the buttons you can use in that state.</p>
+<table>
+<thead><tr><th>State</th><th>Buttons shown</th></tr></thead>
+<tbody>
+<tr><td>未対応 (open)</td><td>［担当する］ (Take on), ［行く］ (Go), and ［再生］ (Replay) if there are records</td></tr>
+<tr><td>あなたが対応中 (you are handling it)</td><td>［担当を外れる］ (Step down), ［行く］, ［解決した］ (Resolved)</td></tr>
+<tr><td>〇〇が対応中 (XX is handling it)</td><td>［行く］ (the owner also gets ［担当を外す］ = remove the handler)</td></tr>
+<tr><td>解決済 (resolved, by whom, when)</td><td>［行く］, ［未対応に戻す］ (Set back to open)</td></tr>
+</tbody>
+</table>
+<p>［行く］ is not in the list. It is only below the details, so you do not jump to another server by mistake.</p>
+</section>
+
+<section id="assign">
+<h2>Taking on and resolving</h2>
+<ol class="flow">
+<li>Press <strong>［担当する］ (Take on)</strong>. The state becomes "you are handling it", and other GMs see "XX is handling it" in their list. If two GMs press at the same time, the request that arrives first wins (the other sees "XX has already taken it on")</li>
+<li>Investigate (server events, replay, go to the scene)</li>
+<li>Press <strong>［解決した］ (Resolved)</strong> to open a dialog for the resolution. Write what you did and press ［解決する］ (Resolve). It cannot be empty, and the limit is 1,000 characters. Other GMs read it too, so it goes through the Roblox filter before it is saved</li>
+<li>If you clicked by mistake, <strong>［未対応に戻す］</strong> sets a resolved case back. To stop handling your case, press <strong>［担当を外れる］</strong></li>
+</ol>
+<div class="two">
+<figure class="shot"><img src="img/gm/ops_doing.jpg" alt="You are handling it" loading="lazy"><figcaption>Fig. 5　Taken on ("you are handling it")</figcaption></figure>
+<figure class="shot"><img src="img/gm/resolve_dialog.jpg" alt="Resolve dialog" loading="lazy"><figcaption>Fig. 6　The resolve dialog. Write the resolution</figcaption></figure>
+</div>
+<figure class="shot"><img src="img/gm/ops_done.jpg" alt="Resolved" loading="lazy"><figcaption>Fig. 7　Resolved. The resolution text, with ［行く］, ［未対応に戻す］ and ［再生］</figcaption></figure>
+<ul>
+<li>Only the GM handling the case can resolve it (the owner too must first remove the handler and take it on themselves)</li>
+<li>Everything you do (take on, resolve, set back …) is kept in 「運営のしたこと」 (Team actions)</li>
+<li>Resolved cases are deleted automatically 1 year after they were resolved. Open and in-progress cases are not deleted</li>
+</ul>
+</section>
+
+<section id="go">
+<h2>Going to the scene (［行く］)</h2>
+<p>Press ［行く］ (Go) to move right away to the server where the report came from (no confirmation dialog). If the reported person is still there, you appear next to them. If not, you appear where they were, or where the report was sent. On the same server, you are moved on the spot.</p>
+<ul>
+<li>［行く］ on reports and ［行く］ on posts are separate permissions</li>
+<li>［行く］ is also kept in "Team actions" and in the GM action log</li>
+<li>Moving to another server can only be tested in the published game when there are 2 servers (in Studio, only moving within the same server was tested)</li>
+</ul>
+</section>
+
+<section id="replay">
+<h2>Replaying movements (［再生］)</h2>
+<p>For reports with records, ［再生］ (Replay) shows the movements of the last hour in 3D inside the game. The team window hides, and semi-transparent figures appear only on your screen (others cannot see them).</p>
+<figure class="shot"><img src="img/gm/replay.jpg" alt="Replay bar" loading="lazy"><figcaption>Fig. 8　During replay. The bar at the bottom controls play, speed, time and view</figcaption></figure>
+<ul>
+<li>Figure colors: the reporter = blue, the reported person = red, others = gray</li>
+<li>Bar at the bottom: ［▶／II］, speed (×1, ×5, ×20, ×60), time slider, ［視点］ (View: whom to follow), 「当事者のみ」 (Involved only), ［閉じる］ (Close)</li>
+<li>Positions are recorded every 5 seconds and joined with straight lines, so they are an <strong>estimate</strong>. The terrain and buildings are how they are <strong>now</strong> (places rebuilt after the report look different from back then)</li>
+<li>Terrain far away may not be loaded. If it is hard to see, first go to the scene with ［行く］, then replay</li>
+</ul>
+</section>
+
+<section id="events">
+<h2>Server events (the last hour's records)</h2>
+<p>This tab shows, in time order, the last hour's events attached to the report selected in the "Posts and reports" tab. It lists joining and leaving, position every 5 seconds, inventory changes, money movements, and actions (building, placing, picking up, crafting, buying and selling, land, equipment, and so on). Chat is not included.</p>
+<figure class="shot"><img src="img/gm/events.jpg" alt="Server events" loading="lazy"><figcaption>Fig. 9　The "Server events" tab. 257 records of the people involved in report R-1</figcaption></figure>
+<ul>
+<li>「今選択されているメッセージの当事者のみに絞る」 (Only people involved in the selected message): show only the reporter and the target (ON at first)</li>
+<li>Enter a UserId or name and press ［絞り込む］ (Filter) (or Enter). Only rows that match both the checkbox and the name filter are shown</li>
+<li>Pages of 150 rows. Use ＜ ＞ at the top to change pages</li>
+<li>Rows in red are actions the server refused for lack of permission (kept for GMs and normal players alike)</li>
+</ul>
+</section>
+
+<section id="notices">
+<h2>Publishing notices</h2>
+<p>This tab is for writing in-game notices (shown as "Notices from the team" in the guide window). Press ［新しく書く］ (Write new), choose a type, and write a title and text.</p>
+<figure class="shot"><img src="img/gm/notice_edit.jpg" alt="Writing a notice" loading="lazy"><figcaption>Fig. 10　The "Notices" tab. A sample of type "Event" (not published)</figcaption></figure>
+<ul>
+<li>4 types: 更新 (Update), イベント (Event), メンテナンス (Maintenance), 大事なお知らせ (Important)</li>
+<li>Title up to 40 characters, text up to 2,000. <strong>No URLs</strong> (a Roblox rule). For now, <strong>Japanese only</strong></li>
+<li>Formatting: "#" at the start of a line = heading, **bold**, colors such as [赤]…[/赤] (red), [大]…[/大] (large), [小]…[/小] (small)</li>
+<li>Up to 3 images, by the number of an image uploaded to Roblox. Write [画像1]–[画像3] on its own line to show the image there</li>
+<li>Start and end times are in Japan time (JST). Empty means "now" and "forever"</li>
+<li>Up to 50 notices in total (when full, the oldest finished ones are deleted)</li>
+</ul>
+<p>Before publishing, always check with <strong>［見え方を確かめる］</strong> (Preview) how players will see it, and only then press <strong>［出す］</strong> (Publish).</p>
+<figure class="shot"><img src="img/gm/notice_preview.jpg" alt="Notice preview" loading="lazy"><figcaption>Fig. 11　The player's view, shown with ［見え方を確かめる］</figcaption></figure>
+</section>
+
+<section id="cheats">
+<h2>Command list</h2>
+<p>The list of chat commands. It shows how to type each one, what it does, and who can use it.</p>
+<figure class="shot"><img src="img/gm/cheats.jpg" alt="Command list" loading="lazy"><figcaption>Fig. 12　The "Command list" tab</figcaption></figure>
+<ul>
+<li><strong>/height</strong>: sets the maximum building height of the land you stand on ("Use commands" permission; works in the live game too)</li>
+<li><strong>/delete_record</strong>: answers a deletion request by deleting a person's reports, posts and records. <strong>Owner only.</strong> Two steps (the first shows what will be deleted, then confirm within 60 seconds). It cannot be undone</li>
+<li>The other commands (/mountain, /weather, /speed, etc.) are only for testing in Studio and do not work in the live game</li>
+</ul>
+</section>
+
+<section id="audit">
+<h2>GM action log</h2>
+<p>Everything GMs do and look at is logged (viewed the list or details, took on, resolved, went to a scene, viewed events, published a notice, used a command, was refused for lack of permission, and so on). The owner can read it day by day with ［GM の行動履歴］ (GM action log) at the bottom of the "GM permissions" tab.</p>
+<figure class="shot"><img src="img/gm/audit.jpg" alt="GM action log" loading="lazy"><figcaption>Fig. 13　GM action log (by day, in Japan time)</figcaption></figure>
+<p>GM actions also go into the players' activity records (server events) as "gm" actions. The action log is not deleted when someone stops being a GM.</p>
+</section>
+
+<section id="player">
+<h2>What players see</h2>
+<p>Players open the gear (settings) at the top right and, in the 「運営」 (Team) section, press ［運営に送る］ (Send to the team) or ［通報する］ (Report).</p>
+<div class="two">
+<figure class="shot"><img src="img/gm/player_post.jpg" alt="Send to the team" loading="lazy"><figcaption>Fig. 14　Send to the team (feedback/request, bug, question, other)</figcaption></figure>
+<figure class="shot"><img src="img/gm/player_report.jpg" alt="Report" loading="lazy"><figcaption>Fig. 15　Report (scam, griefing, cheating, bug abuse, other)</figcaption></figure>
+</div>
+<table>
+<thead><tr><th></th><th>Send to the team</th><th>Report</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td>Feedback/request, bug, question, other</td><td>Scam, griefing, cheating, bug abuse, other</td></tr>
+<tr><td>Target</td><td>None</td><td>A person on the same server, or "place/object" (where you stand now)</td></tr>
+<tr><td>Length</td><td>Text up to 500 characters</td><td>Comment up to 200 characters (optional)</td></tr>
+<tr><td>Limit</td><td>5 per day, 60 seconds between sends</td><td>10 per day, 60 seconds between sends</td></tr>
+<tr><td>Attached</td><td>Time, place, version, game date</td><td>The last hour's events and everyone on the server at the time</td></tr>
+</tbody>
+</table>
+<ul>
+<li>The reported person is not told about the report</li>
+<li>For abusive language, harassment and anything in chat, we ask players to also use Roblox's report feature (the game does not record chat)</li>
+</ul>
+</section>
+
+<section id="rules">
+<h2>Rules</h2>
+<ul>
+<li><strong>Never copy the contents of reports (UserIds, names, text, records) outside the game, such as to Discord or social media.</strong> Keep them in the team window only. When GMs discuss on Discord, do not copy the contents; refer only to the number, like "please look at R-12"</li>
+<li>Never tell the reported person or other players who made the report</li>
+<li>The game does not record chat. To check chat, use Roblox's own system (read-only chat for team members aged 18 and over, once the game is moved to a group)</li>
+<li>Players under 13 also play. When you talk to players in the game, use kind words, and do not rush or blame them</li>
+<li>People decide penalties (kick, ban). Base them on the records (made by the server), never on the report text or chat alone</li>
+<li>Write the resolution so that other GMs can understand what you checked and what you did</li>
+<li>Pass data deletion requests to the owner (Murakami)</li>
+</ul>
+</section>
+
+<section id="notyet">
+<h2>Tools that do not exist yet (to be built)</h2>
+<ul>
+<li>Sending out the AI GM (waking an AI on each alert, including urgent kicks and bans) – Issue #66</li>
+<li>Kick and ban buttons (the team window does not have them yet)</li>
+<li>GM commands /give (give items) and /teleport toplayer (jump to a person) – Issue #35</li>
+<li>Keeping activity records outside the game (Google Cloud) – Issues #1–#6</li>
+<li>Making the game a group asset so team members can read chat – Issue #27</li>
+<li>Deleting all of a person's data (inventory, land, etc.) on a deletion request – Issue #26</li>
+</ul>
+</section>
+</main>
+</div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -8,28 +8,30 @@
 <link rel="stylesheet" href="css/member.css">
 
 </head>
-<body class="doc-roadmap">
+<body class="doc-roadmap" data-doc="roadmap" data-lang="de" data-bodies="ja,de,en">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT – Was als Nächstes kommt</h1><p class="tagline">Geplante Funktionen mit Konzeptbildern</p></div></div>
-    <nav class="doc-links"><a href="index.html">Alle Dokumente</a> · <a href="roadmap-ja.html">日本語版</a> · <a href="pdf/roadmap-de.pdf">PDF (zum Ausdrucken)</a></nav>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="roadmap_t">HOMECRAFT – Was als Nächstes kommt</h1><p data-ui="roadmap_s" class="tagline">Geplante Funktionen mit Konzeptbildern</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">Alle Dokumente</a></nav>
+    <label class="lang"><span data-ui="language">Sprache</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
 </header>
+<p id="lang-note" class="lang-note" hidden></p>
 
 <section class="cover">
   <div class="cover-logo">H</div>
-  <h1>HOMECRAFT – Was als Nächstes kommt</h1>
-  <p class="cover-sub">Geplante Funktionen mit Konzeptbildern</p>
-  <p class="cover-for">Für Testspieler und GMs (Stand 2026-12-05)</p>
+  <h1 data-ui="roadmap_t">HOMECRAFT – Was als Nächstes kommt</h1>
+  <p data-ui="roadmap_s" class="cover-sub">Geplante Funktionen mit Konzeptbildern</p>
+  <p class="cover-for" data-ui="for" data-date="2026-12-05">Für Testspieler und GMs (Stand 2026-12-05)</p>
   <dl class="cover-urls">
-    <dt>HTML-Version (im Browser lesen)</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/roadmap-de.html">https://keeponbeat.github.io/homecraft-docs/roadmap-de.html</a></dd>
-    <dt>Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+    <dt data-ui="html">Link zu diesem Dokument</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/roadmap-de.html">https://keeponbeat.github.io/homecraft-docs/roadmap-de.html</a></dd>
+    <dt data-ui="repo">Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
   </dl>
-  <p class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
+  <p data-ui="wip" class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2>Inhalt</h2><ol><li><a href="#about">Über dieses Dokument</a></li><li><a href="#town">Gelände und Städte neu gestalten</a></li><li><a href="#look">Werkzeuge und Gegenstände in 3D, Bewegungen der Figur</a></li><li><a href="#land">Regeln für Land und Haus</a></li><li><a href="#furniture">Möbel mit Funktionen</a></li><li><a href="#post">Post und Briefe</a></li><li><a href="#townland">Stadtgrundstücke und Wohnungen</a></li><li><a href="#shops">Offizielle Läden und Bank</a></li><li><a href="#trade">Handel zwischen Spielern und NPC-Händler</a></li><li><a href="#book">Abschriften, Gegenstandslexikon, leere Flaschen</a></li><li><a href="#moving">Das ganze Haus einpacken (Umzug)</a></li><li><a href="#play">Mehr Spielinhalte</a></li><li><a href="#ride">Fahrzeuge und Gepäck</a></li><li><a href="#ops">Werkzeuge für das Team</a></li><li><a href="#launch">Pflicht vor der Veröffentlichung</a></li><li><a href="#dropped">Gestrichen und zurückgestellt</a></li></ol></nav>
-  <main id="content"><section id="about">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Inhalt</h2><ol><li><a href="#about">Über dieses Dokument</a></li><li><a href="#town">Gelände und Städte neu gestalten</a></li><li><a href="#look">Werkzeuge und Gegenstände in 3D, Bewegungen der Figur</a></li><li><a href="#land">Regeln für Land und Haus</a></li><li><a href="#furniture">Möbel mit Funktionen</a></li><li><a href="#post">Post und Briefe</a></li><li><a href="#townland">Stadtgrundstücke und Wohnungen</a></li><li><a href="#shops">Offizielle Läden und Bank</a></li><li><a href="#trade">Handel zwischen Spielern und NPC-Händler</a></li><li><a href="#book">Abschriften, Gegenstandslexikon, leere Flaschen</a></li><li><a href="#moving">Das ganze Haus einpacken (Umzug)</a></li><li><a href="#play">Mehr Spielinhalte</a></li><li><a href="#ride">Fahrzeuge und Gepäck</a></li><li><a href="#ops">Werkzeuge für das Team</a></li><li><a href="#launch">Pflicht vor der Veröffentlichung</a></li><li><a href="#dropped">Gestrichen und zurückgestellt</a></li></ol></nav>
+  <main id="content" lang="de"><section id="about">
 <h2>Über dieses Dokument</h2>
 <p>Hier steht, was in HOMECRAFT als Nächstes gebaut werden soll – in der geplanten Reihenfolge. Reihenfolge und Inhalt folgen der Überprüfung der noch nicht gebauten Ideen durch den Autor (Murakami) (Entscheidung 0123 vom 2026-11-09) und späteren Ergänzungen. Zu jedem Punkt steht die Nummer des GitHub-Issues.</p>
 <div class="box warn">
@@ -81,7 +83,7 @@
 <li><strong>Zutrittsregeln</strong>: pro Grundstück öffentlich, nur Freunde oder privat. Truhen, Haustüren und Fabrikeingänge lassen sich abschließen</li>
 <li><strong>Freunde einladen und herholen</strong>: Freunde ins eigene Haus einladen und gemeinsam Zeit verbringen (das wichtigste Ziel des Spiels)</li>
 </ul>
-<p class="note">Der Abschnitt „Grundsteuer“ in der Spielvorstellung beschreibt das heutige Spiel. Mit dieser Änderung fällt er weg.</p>
+<p class="note">Der Abschnitt „Grundsteuer“ in der Spielanleitung beschreibt das heutige Spiel. Mit dieser Änderung fällt er weg.</p>
 </section>
 
 <section id="furniture">
@@ -232,5 +234,7 @@
 </section>
 </main>
 </div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

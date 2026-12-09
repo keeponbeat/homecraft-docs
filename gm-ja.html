@@ -8,28 +8,30 @@
 <link rel="stylesheet" href="css/member.css">
 
 </head>
-<body class="doc-gm">
+<body class="doc-gm" data-doc="gm" data-lang="ja" data-bodies="ja,de,en">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT GM 業務マニュアル</h1><p class="tagline">運営画面の使い方と、AI と人の分担</p></div></div>
-    <nav class="doc-links"><a href="index.html">資料の一覧</a> · <a href="gm-de.html">Deutsche Version</a> · <a href="pdf/gm-ja.pdf">PDF（印刷用）</a></nav>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="gm_t">HOMECRAFT GM 業務マニュアル</h1><p data-ui="gm_s" class="tagline">運営画面の使い方と、AI と人の分担</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">資料の一覧</a></nav>
+    <label class="lang"><span data-ui="language">言語</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
 </header>
+<p id="lang-note" class="lang-note" hidden></p>
 
 <section class="cover">
   <div class="cover-logo">H</div>
-  <h1>HOMECRAFT GM 業務マニュアル</h1>
-  <p class="cover-sub">運営画面の使い方と、AI と人の分担</p>
-  <p class="cover-for">テストプレイヤー・GM のみなさんへ（2026-12-05 版）</p>
+  <h1 data-ui="gm_t">HOMECRAFT GM 業務マニュアル</h1>
+  <p data-ui="gm_s" class="cover-sub">運営画面の使い方と、AI と人の分担</p>
+  <p class="cover-for" data-ui="for" data-date="2026-12-05">テストプレイヤー・GM のみなさんへ（2026-12-05 版）</p>
   <dl class="cover-urls">
-    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-ja.html">https://keeponbeat.github.io/homecraft-docs/gm-ja.html</a></dd>
-    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+    <dt data-ui="html">この資料の URL</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-ja.html">https://keeponbeat.github.io/homecraft-docs/gm-ja.html</a></dd>
+    <dt data-ui="repo">ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
   </dl>
-  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+  <p data-ui="wip" class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#policy">GM の役目と、AI と人の分担</a></li><li><a href="#become">GM になる（招待と権限）</a></li><li><a href="#alert">届いたことに気づく</a></li><li><a href="#open">運営の窓を開く</a></li><li><a href="#detail">中身を読む</a></li><li><a href="#assign">担当する・解決する</a></li><li><a href="#go">現場へ行く（［行く］）</a></li><li><a href="#replay">動きを再生する（［再生］）</a></li><li><a href="#events">サーバーイベント（直前 1 時間の記録）</a></li><li><a href="#notices">お知らせを出す</a></li><li><a href="#cheats">チートコード一覧</a></li><li><a href="#audit">GM の行動履歴</a></li><li><a href="#player">プレイヤー側の画面</a></li><li><a href="#rules">守ること</a></li><li><a href="#notyet">まだない道具（これから作る物）</a></li></ol></nav>
-  <main id="content"><section id="policy">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">目次</h2><ol><li><a href="#policy">GM の役目と、AI と人の分担</a></li><li><a href="#become">GM になる（招待と権限）</a></li><li><a href="#alert">届いたことに気づく</a></li><li><a href="#open">運営の窓を開く</a></li><li><a href="#detail">中身を読む</a></li><li><a href="#assign">担当する・解決する</a></li><li><a href="#go">現場へ行く（［行く］）</a></li><li><a href="#replay">動きを再生する（［再生］）</a></li><li><a href="#events">サーバーイベント（直前 1 時間の記録）</a></li><li><a href="#notices">お知らせを出す</a></li><li><a href="#cheats">チートコード一覧</a></li><li><a href="#audit">GM の行動履歴</a></li><li><a href="#player">プレイヤー側の画面</a></li><li><a href="#rules">守ること</a></li><li><a href="#notyet">まだない道具（これから作る物）</a></li></ol></nav>
+  <main id="content" lang="ja"><section id="policy">
 <h2>GM の役目と、AI と人の分担</h2>
 <p>GM（ゲームマスター）は、プレイヤーからの「運営に送る（ご意見・不具合・質問）」と「通報（詐欺・荒らし・ずる・バグの悪用）」に応え、ゲームの場を安全に保つ係です。</p>
 <div class="box">
@@ -254,5 +256,7 @@
 </section>
 </main>
 </div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

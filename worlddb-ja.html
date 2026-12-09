@@ -39,30 +39,33 @@ document.addEventListener("DOMContentLoaded", function () {
   route();
 });
 </script>
+
 </head>
-<body class="doc-worlddb">
+<body class="doc-worlddb" data-doc="worlddb" data-lang="ja" data-bodies="ja">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT ワールドデータベース</h1><p class="tagline">世界の案・街と名所・フィールドパーツを、言葉と雰囲気の絵で集めたもの</p></div></div>
-    <nav class="doc-links"><a href="index.html">資料の一覧</a></nav>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="worlddb_t">HOMECRAFT ワールドデータベース</h1><p data-ui="worlddb_s" class="tagline">国・街・街の名所・フィールドパーツの案を、言葉と雰囲気の絵で集めたもの</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">資料の一覧</a></nav>
+    <label class="lang"><span data-ui="language">言語</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
 </header>
+<p id="lang-note" class="lang-note" hidden></p>
 
 <section class="cover">
   <div class="cover-logo">H</div>
-  <h1>HOMECRAFT ワールドデータベース</h1>
-  <p class="cover-sub">世界の案・街と名所・フィールドパーツを、言葉と雰囲気の絵で集めたもの</p>
-  <p class="cover-for">コントリビューター・GM のみなさんへ（2026-12-08 版。時間のあるときに少しずつ育てる）</p>
+  <h1 data-ui="worlddb_t">HOMECRAFT ワールドデータベース</h1>
+  <p data-ui="worlddb_s" class="cover-sub">国・街・街の名所・フィールドパーツの案を、言葉と雰囲気の絵で集めたもの</p>
+  <p class="cover-for" data-ui="for_worlddb" data-date="2026-12-09">コントリビューター・GM のみなさんへ（2026-12-09 版。時間のあるときに少しずつ育てる）</p>
   <dl class="cover-urls">
-    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/worlddb-ja.html">https://keeponbeat.github.io/homecraft-docs/worlddb-ja.html</a></dd>
-    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+    <dt data-ui="html">この資料の URL</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/worlddb-ja.html">https://keeponbeat.github.io/homecraft-docs/worlddb-ja.html</a></dd>
+    <dt data-ui="repo">ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
   </dl>
-  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+  <p data-ui="wip" class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#db1">数</a></li><li><a href="#db2">出典のまとめ</a></li><li class="toc-tab"><a href="#tab-world">ワールド</a><ol><li><a href="#world-1">台帳</a></li><li><a href="#world-2">次に足す候補</a></li><li><a href="#W001">W001 火山と放射の川の国</a></li><li><a href="#W002">W002 山の湖と段々の谷の国</a></li><li><a href="#W003">W003 白い石の台地と入り江の国</a></li></ol></li><li class="toc-tab"><a href="#tab-towns">街</a><ol><li><a href="#towns-1">町の台帳</a></li><li><a href="#towns-2">街の名所の台帳</a></li><li><a href="#T01">T01 ゲンノウの町（セントラルシティ）</a></li><li><a href="#T02">T02 森の村</a></li><li><a href="#T03">T03 粘土の村</a></li><li><a href="#T04">T04 海の街</a></li><li><a href="#T05">T05 団地</a></li><li><a href="#T06">T06 風車の街</a></li><li><a href="#T07">T07 岩窟の街</a></li><li><a href="#L001">L001 鉱夫の記念の柱と坂の広場</a></li><li><a href="#L002">L002 造幣所</a></li><li><a href="#L003">L003 精錬所とズリの山</a></li><li><a href="#L004">L004 山のため池と水路</a></li><li><a href="#L005">L005 鉱夫の大屋根の祈りの建物</a></li></ol></li><li class="toc-tab"><a href="#tab-fieldparts">フィールドパーツ</a><ol><li><a href="#fieldparts-1">状態と印</a></li><li><a href="#fieldparts-2">台帳</a></li><li><a href="#fieldparts-3">テーマ</a></li><li><a href="#fieldparts-4">見送った物</a></li><li><a href="#fieldparts-5">今の世界にある物（参考）</a></li><li><a href="#fieldparts-6">出典のまとめ</a></li><li><a href="#F001">F001 夏至の環状列石</a></li><li><a href="#F002">F002 根に抱かれた石の廃墟（アスレ）</a></li><li><a href="#F003">F003 丘の上の一本木</a></li><li><a href="#F004">F004 丸い入り江</a></li><li><a href="#F005">F005 どこまでも続く浜</a></li><li><a href="#F006">F006 建て増しの洋館（夜の肝試し）</a></li><li><a href="#F007">F007 魔法の学び舎の旧校舎（夜の肝試し）</a></li><li><a href="#F008">F008 つづら折りの峠道</a></li><li><a href="#F009">F009 やせ尾根の道</a></li><li><a href="#F010">F010 岩壁の桟道</a></li><li><a href="#F011">F011 杉並木の石段の参道</a></li><li><a href="#F012">F012 鎖場</a></li><li><a href="#F013">F013 森の窪んだ古道</a></li><li><a href="#F014">F014 霧の朽ち木林</a></li><li><a href="#F015">F015 森の青い泉</a></li><li><a href="#F016">F016 森の中の小さな湖</a></li><li><a href="#F017">F017 森の主の大木</a></li><li><a href="#F018">F018 竹林の小道</a></li></ol></li></ol></nav>
-  <main id="content"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/tree/main/docs/worldgen/world-database">docs/worldgen/world-database</a>（こちらが正本）</p><p>HOMECRAFT の世界を作るための案と材料を、<strong>ワールド・街・フィールドパーツ</strong>の 3 つに分けて、1 つずつ番号を付けて集めたもの（決定 0128 の世界を作るメタの仕組みの台帳）。2026-12-08 村上「HOMECRAFT フィールドパーツデータベース＞HOMECRAFT ワールドデータベースに改名し、タブでワールド・街・フィールドパーツの3つに分けよう。街の名所はフィールドパーツではなく街のタブに集めていこう」。</p>
-<div class="table-wrap"><table><thead><tr><th>タブ</th><th>フォルダ</th><th>番号</th><th>中身</th><th>型</th></tr></thead><tbody><tr><td>ワールド</td><td><code>world/</code></td><td>W001〜</td><td>世界の骨組み（山・大きな川・海岸）の案と、町とパーツの並べ方</td><td><code>../templates/world.md</code></td></tr><tr><td>街</td><td><code>towns/</code></td><td>T01〜・L001〜</td><td>町の決まり帳（T）と、町の中の名所（L）</td><td><code>../templates/town.md</code>・<code>../templates/landmark.md</code></td></tr><tr><td>フィールドパーツ</td><td><code>field-parts/</code></td><td>F001〜</td><td>町の外の見どころ・地形・山道・森など</td><td><code>../templates/field-part.md</code></td></tr></tbody></table></div>
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">目次</h2><ol><li><a href="#db1">数</a></li><li><a href="#db2">出典のまとめ</a></li><li class="toc-tab"><a href="#tab-world"><span data-ui="tab_world">国</span></a><ol><li><a href="#world-1">台帳</a></li><li><a href="#world-2">次に足す候補</a></li><li><a href="#W001">W001 火山と放射の川の国</a></li><li><a href="#W002">W002 山の湖と段々の谷の国</a></li><li><a href="#W003">W003 白い石の台地と入り江の国</a></li></ol></li><li class="toc-tab"><a href="#tab-towns"><span data-ui="tab_towns">街</span></a><ol><li><a href="#towns-1">町の台帳</a></li><li><a href="#T01">T01 ゲンノウの町（セントラルシティ）</a></li><li><a href="#T02">T02 森の村</a></li><li><a href="#T03">T03 粘土の村</a></li><li><a href="#T04">T04 海の街</a></li><li><a href="#T05">T05 団地</a></li><li><a href="#T06">T06 風車の街</a></li><li><a href="#T07">T07 岩窟の街</a></li></ol></li><li class="toc-tab"><a href="#tab-landmarks"><span data-ui="tab_landmarks">ランドマーク</span></a><ol><li><a href="#landmarks-1">街の名所の台帳</a></li><li><a href="#L001">L001 鉱夫の記念の柱と坂の広場</a></li><li><a href="#L002">L002 造幣所</a></li><li><a href="#L003">L003 精錬所とズリの山</a></li><li><a href="#L004">L004 山のため池と水路</a></li><li><a href="#L005">L005 鉱夫の大屋根の祈りの建物</a></li></ol></li><li class="toc-tab"><a href="#tab-fieldparts"><span data-ui="tab_fieldparts">フィールドパーツ</span></a><ol><li><a href="#fieldparts-1">状態と印</a></li><li><a href="#fieldparts-2">台帳</a></li><li><a href="#fieldparts-3">テーマ</a></li><li><a href="#fieldparts-4">見送った物</a></li><li><a href="#fieldparts-5">今の世界にある物（参考）</a></li><li><a href="#fieldparts-6">出典のまとめ</a></li><li><a href="#F001">F001 夏至の環状列石</a></li><li><a href="#F002">F002 根に抱かれた石の廃墟（アスレ）</a></li><li><a href="#F003">F003 丘の上の一本木</a></li><li><a href="#F004">F004 丸い入り江</a></li><li><a href="#F005">F005 どこまでも続く浜</a></li><li><a href="#F006">F006 建て増しの洋館（夜の肝試し）</a></li><li><a href="#F007">F007 魔法の学び舎の旧校舎（夜の肝試し）</a></li><li><a href="#F008">F008 つづら折りの峠道</a></li><li><a href="#F009">F009 やせ尾根の道</a></li><li><a href="#F010">F010 岩壁の桟道</a></li><li><a href="#F011">F011 杉並木の石段の参道</a></li><li><a href="#F012">F012 鎖場</a></li><li><a href="#F013">F013 森の窪んだ古道</a></li><li><a href="#F014">F014 霧の朽ち木林</a></li><li><a href="#F015">F015 森の青い泉</a></li><li><a href="#F016">F016 森の中の小さな湖</a></li><li><a href="#F017">F017 森の主の大木</a></li><li><a href="#F018">F018 竹林の小道</a></li></ol></li></ol></nav>
+  <main id="content" lang="ja"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/tree/main/docs/worldgen/world-database">docs/worldgen/world-database</a>（こちらが正本）</p><p>HOMECRAFT の世界を作るための案と材料を、<strong>ワールド・街・フィールドパーツ</strong>の 3 つに分けて、1 つずつ番号を付けて集めたもの（決定 0128 の世界を作るメタの仕組みの台帳）。2026-12-08 村上「HOMECRAFT フィールドパーツデータベース＞HOMECRAFT ワールドデータベースに改名し、タブでワールド・街・フィールドパーツの3つに分けよう。街の名所はフィールドパーツではなく街のタブに集めていこう」。</p>
+<div class="table-wrap"><table><thead><tr><th>タブ</th><th>フォルダ</th><th>番号</th><th>中身</th><th>型</th></tr></thead><tbody><tr><td>ワールド</td><td><code>world/</code></td><td>W001〜</td><td>国（world）の案：国の形を決める大きな地形（山・大きな川・渓谷・砂漠・海岸など）と、町とパーツの並べ方。国ごとに別のプレイスで、国はみな連合の国（決定 0155）</td><td><code>../templates/world.md</code></td></tr><tr><td>街</td><td><code>towns/</code></td><td>T01〜・L001〜</td><td>町の決まり帳（T）と、町の中の名所（L）</td><td><code>../templates/town.md</code>・<code>../templates/landmark.md</code></td></tr><tr><td>フィールドパーツ</td><td><code>field-parts/</code></td><td>F001〜</td><td>町の外の、1 か所に置く見どころ（滝・崖・山道・森など。国の形を決める大きな地形は国に書く）</td><td><code>../templates/field-part.md</code></td></tr></tbody></table></div>
 <ul><li>
 <strong>なぜ作るか</strong>：4 つの印や数字だけで決めると、味気ない物になる。地球の地形・町・名所をテーマごとに調べ、ひとつひとつ言葉（場所の特徴・歴史と言い伝え・遊び）にし、雰囲気の絵を描いておけば、世界を組むときに役に立つ（2026-12-08 村上）。時間のあるときに少しずつ育てる
 </li><li>
@@ -87,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="db2">
 <h2>出典のまとめ</h2>
 <p>Notion「調べもの：フィールドパーツの手本の名所（2026-12-08）」と「調べもの：ワールドと街の手本（2026-12-08）」。それぞれの出典は各ページの「着想と出典」。</p>
-</section><div class="tabbar" role="tablist"><button type="button" class="tabbtn" role="tab" data-tab="tab-world">ワールド<span class="tabcount">3</span></button><button type="button" class="tabbtn" role="tab" data-tab="tab-towns">街<span class="tabcount">12</span></button><button type="button" class="tabbtn" role="tab" data-tab="tab-fieldparts">フィールドパーツ<span class="tabcount">18</span></button></div><div class="tabpane" id="tab-world" role="tabpanel"><p>世界の骨組み（山・大きな川・海岸。世界を通してつながる地形）の案を、W001 から 1 つずつ番号を付けて集めたもの。型は <code>../../templates/world.md</code>。案をいくつか並べ、村上が 1 つ選ぶか混ぜて、世界の決まり帳にする（決定 0128 の「世界は最後に組む」）。</p>
+</section><div class="tabbar" role="tablist"><button type="button" class="tabbtn" role="tab" data-tab="tab-world"><span data-ui="tab_world">国</span><span class="tabcount">3</span></button><button type="button" class="tabbtn" role="tab" data-tab="tab-towns"><span data-ui="tab_towns">街</span><span class="tabcount">7</span></button><button type="button" class="tabbtn" role="tab" data-tab="tab-landmarks"><span data-ui="tab_landmarks">ランドマーク</span><span class="tabcount">5</span></button><button type="button" class="tabbtn" role="tab" data-tab="tab-fieldparts"><span data-ui="tab_fieldparts">フィールドパーツ</span><span class="tabcount">18</span></button></div><div class="tabpane" id="tab-world" role="tabpanel"><p>世界の骨組み（山・大きな川・海岸。世界を通してつながる地形）の案を、W001 から 1 つずつ番号を付けて集めたもの。型は <code>../../templates/world.md</code>。案をいくつか並べ、村上が 1 つ選ぶか混ぜて、世界の決まり帳にする（決定 0128 の「世界は最後に組む」）。</p>
 <ul><li>
 <strong>守ること</strong>：今の北の山（火山とカルデラ）と、町の大体の位置は残す（2026-11-09 村上）。町と町の間は人の走りで約 2〜3 分、見どころは 30 秒ごと（決定 0125）。地形の成り立ちが自然であること（#45）
 </li><li>
@@ -419,15 +422,6 @@ T01 から南へ大通り、入り江の奥の T04 へ
 <section id="towns-1">
 <h2>町の台帳</h2>
 <div class="table-wrap"><table><thead><tr><th>番号</th><th>名前</th><th>英名</th><th>大きさ</th><th>性格・名産（住む理由）</th><th>要る立地</th><th>状態</th><th>メモ</th></tr></thead><tbody><tr><td><a href="#T01">T01</a></td><td>ゲンノウの町（セントラルシティ）</td><td>genno</td><td>大きな町</td><td>山の街。山に入って採掘をする人が寝泊まりする。鉱石</td><td>北の山のふもと</td><td>決まり帳</td><td>出発の町。FF14 のように広く（#47）。運営の店・郵便局・銀行・広場。名所 L001〜L005</td></tr><tr><td><a href="#T02">T02</a></td><td>森の村</td><td>forest</td><td>村</td><td>森にいろいろな木とキノコ。アスレチックもある。木・キノコの採集。冬の手仕事のからくり時計</td><td>森の中の空き地</td><td>2D</td><td>今の「西の村」（南西の端）。森に囲まれた村。キノコ以外にも特徴を持たせる（2026-11-11 村上。キノコは 1 年中、秋だけの珍しいキノコもある。決定 0130）</td></tr><tr><td><a href="#T03">T03</a></td><td>粘土の村</td><td>clay</td><td>村</td><td>家が全部粘土でできている。まわりで粘土が採れ、壷などの焼き物の家具やタイルの壁に加工できる（2026-11-10 村上）。毎年の塗りの祭り</td><td>粘土の採れる所</td><td>2D</td><td>今の「東の町」（北東）。粘土・焼き物・タイルはまだゲームにない（採集と作り方を足す）</td></tr><tr><td><a href="#T04">T04</a></td><td>海の街</td><td>sea</td><td>町</td><td>海に面し、いろいろな魚介類が採れる。水ぎわの舟の家と、坂と路地の町</td><td>海辺（丘の上と港）</td><td>2D</td><td>決定 0090（南の海）。丘の上・崖の階段・港の浜</td></tr><tr><td><a href="#T05">T05</a></td><td>団地</td><td>danchi</td><td>町</td><td>団地。<strong>横浜市の若葉台団地をモデルに作る</strong>。町の中心にショッピングセンター。<strong>分譲：土地を買わなくても部屋を買って住める。建築はできない</strong>。部屋の中は家具を置ける・壁や床は作れない・部屋は土地の枚数に数える（2026-11-10 村上。決定 0129、#58）</td><td>丘の上の台地</td><td>2D</td><td>決定 0085「これから作りたい所」。店の名前・看板・ロゴなど実在の物の名前は写さない</td></tr><tr><td><a href="#T06">T06</a></td><td>風車の街</td><td>windmill</td><td>町</td><td>風車で木を挽き・油をしぼり・絵の具を練り・水をくむ、からくり（自動化）の街。板・油・絵の具</td><td>風の強い平らな低い所（水路）</td><td>2D</td><td>2026-12-08 新しい案</td></tr><tr><td><a href="#T07">T07</a></td><td>岩窟の街</td><td>cave</td><td>町</td><td>火山灰の柔らかい岩の柱と谷の壁をくり抜いた、いちばん古い町。地下の町。石の彫り物・地下のキノコ</td><td>柔らかい岩の谷（火山の近く）</td><td>2D</td><td>2026-12-08 新しい案</td></tr></tbody></table></div>
-</section>
-<section id="towns-2">
-<h2>街の名所の台帳</h2>
-<div class="table-wrap"><table><thead><tr><th>番号</th><th>名前</th><th>町</th><th>種類</th><th>作り方</th><th>自然・人工</th><th>重さ</th><th>見どころ</th><th>状態</th></tr></thead><tbody><tr><td><a href="#L001">L001</a></td><td>鉱夫の記念の柱と坂の広場</td><td>T01</td><td>広場・柱</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L002">L002</a></td><td>造幣所</td><td>T01</td><td>運営の建物（銀行）</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L003">L003</a></td><td>精錬所とズリの山</td><td>T01</td><td>工場</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L004">L004</a></td><td>山のため池と水路</td><td>T01</td><td>水路・池</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L005">L005</a></td><td>鉱夫の大屋根の祈りの建物</td><td>T01</td><td>祈りの建物</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>2D</td></tr></tbody></table></div>
-<ul><li>
-次に足す候補：T02 の大時計の広場・吊り橋の道、T03 の登り窯の坂・タイルの広場、T04 の舟の家の並び・魚市場・灯台、T05 のショッピングセンター、T06 の水路の跳ね橋、T07 の地下の町の入口
-</li><li>
-町の中にも置けるフィールドパーツ（F006 建て増しの洋館・F007 魔法の学び舎の旧校舎）は、フィールドパーツのまま（置き場所「どちらでも」）
-</li></ul>
 </section><section id="T01" class="fieldpart">
 <h2>T01 ゲンノウの町（セントラルシティ）</h2>
 <p class="note">型（決定 0128）から作った。共通の決まり帳（<code>../../common.md</code>）と食い違うことは書かない。</p>
@@ -886,6 +880,14 @@ T07・岩窟の街（仮）・cave
 <p><img src="img/worlddb/towns/T07.jpg" alt="岩窟の街" loading="lazy"></p>
 <h3>14. 承認の記録</h3>
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>案</td><td>world と town もアイデア出しを開始しましょう（新しい街の案）</td></tr></tbody></table></div>
+</section></div><div class="tabpane" id="tab-landmarks" role="tabpanel"><section id="landmarks-1">
+<h2>街の名所の台帳</h2>
+<div class="table-wrap"><table><thead><tr><th>番号</th><th>名前</th><th>町</th><th>種類</th><th>作り方</th><th>自然・人工</th><th>重さ</th><th>見どころ</th><th>状態</th></tr></thead><tbody><tr><td><a href="#L001">L001</a></td><td>鉱夫の記念の柱と坂の広場</td><td>T01</td><td>広場・柱</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L002">L002</a></td><td>造幣所</td><td>T01</td><td>運営の建物（銀行）</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L003">L003</a></td><td>精錬所とズリの山</td><td>T01</td><td>工場</td><td>両方</td><td>人工</td><td>重い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L004">L004</a></td><td>山のため池と水路</td><td>T01</td><td>水路・池</td><td>両方</td><td>人工</td><td>軽い</td><td>○</td><td>2D</td></tr><tr><td><a href="#L005">L005</a></td><td>鉱夫の大屋根の祈りの建物</td><td>T01</td><td>祈りの建物</td><td>置く物</td><td>人工</td><td>重い</td><td>○</td><td>2D</td></tr></tbody></table></div>
+<ul><li>
+次に足す候補：T02 の大時計の広場・吊り橋の道、T03 の登り窯の坂・タイルの広場、T04 の舟の家の並び・魚市場・灯台、T05 のショッピングセンター、T06 の水路の跳ね橋、T07 の地下の町の入口
+</li><li>
+町の中にも置けるフィールドパーツ（F006 建て増しの洋館・F007 魔法の学び舎の旧校舎）は、フィールドパーツのまま（置き場所「どちらでも」）
+</li></ul>
 </section><section id="L001" class="fieldpart">
 <h2>L001 鉱夫の記念の柱と坂の広場</h2>
 <p class="note">型：<code>../../templates/landmark.md</code>。状態：<strong>2D</strong>（2026-12-08 文章と雰囲気の絵。村上の承認待ち）</p>
@@ -1453,11 +1455,7 @@ Blender で建物（壁・飛び梁・3 つの屋根・塔）。20,000 三角形
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-ゲンノウ国に文字も鉄もなかったころ、丘のまわりで暮らした「石の民」が、何世代もかけて谷から石を運んで立てた。季節を知り、種をまく日と祭りの日を決めるためだったと言われる
-</li><li>
-石の民がどこへ行ったかはわからない。のちの魔法使いたちは、ここの石が日の光をため込むことに気づき、夏至の日に集まって力を分け合ったという
-</li><li>
-土地の言い伝え：「夏至の夕日を門の間に見た者は、その年いちばんの願いが 1 つかなう」「石を数えると、日によって 12 本だったり 13 本だったりする」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -1568,11 +1566,7 @@ Blender で立石を 4〜5 種作り、回して並べる（使い回す）。�
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-剣と魔法の時代のはじめ、崖の上に「見張りの修道院」があった。魔法使いと石工が、森の向こうから来る者を見張るために建てた。やがて争いが終わり、だれも来なくなった
-</li><li>
-何百年のうちに、修道院の中庭に植えた 1 本の木が大きくなり、根で壁を抱き、屋根を落とした。今は、木が修道院を食べているように見える
-</li><li>
-言い伝え：「最後の修道院長は、いちばん上の部屋に宝を残した。登ってこられる者にだけ渡せ、と」。宝箱は、だれかが開けても、しばらくするとまた中身が戻っている
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -1685,11 +1679,7 @@ Blender で立石を 4〜5 種作り、回して並べる（使い回す）。�
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-昔、丘のまわりは一面の森だった。からくりの時代のはじめに、町の人が畑を開くため森を切ったとき、この 1 本だけは「道しるべの木」として残された。迷った旅人は、この木を目当てに町へ帰った
-</li><li>
-言い伝え：「この木の下で約束したことは忘れない」。町の若い人たちは、ここで待ち合わせる。毎年、春のはじめに町の子どもが根もとに花を 1 輪置いていく
-</li><li>
-1 度、嵐で枝が折れたことがある。町の人が総出で添え木をして、木は生き返った
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -1802,11 +1792,7 @@ Blender で 1 本の木（幹と枝の形がはっきりした物）。今の木
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-原始の時代から、嵐の日に小舟が逃げ込む「風よけの湾」だった。石の民は浜の小石で釣りの重りを作った
-</li><li>
-剣と魔法の時代には、海賊が口の岩の陰に船を隠したと言われる。崖の割れ目に、海賊が残した印（波と錨の線）が刻まれている
-</li><li>
-言い伝え：「満月の夜、湾の真ん中の水が丸く光ったら、海の底の宝の扉が開く」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -1923,11 +1909,7 @@ Houdini の地形（縞の岩の層・波の浸食・浜）。まわりに「ふ
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-大昔、北の山の火山が噴いたとき、川が山の砂を海へ運び、波がそれを岸に沿って長く並べた
-</li><li>
-からくりの時代には、浜を走る「砂の早馬」の競走があった。今も、毎年夏に町の人が浜で競走をする
-</li><li>
-言い伝え：「浜の端までたどり着いた者はいない。歩いても歩いても、浜は少し先まで続いている」（本当は岬で終わる）。浜には、遠い国から流れ着いた不思議な物が時々打ち上がる
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2038,11 +2020,7 @@ Houdini の地形（浜の傾き・砂丘・波打ちぎわ）。今のロング
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-からくりの時代、腕のよいからくり師が住んでいた。「館が完成した日に、自分の一番のからくりが目を覚ます」と言って、毎日少しずつ建て増しを続けた。からくり師がいなくなってからも、館のどこかで歯車の音がする
-</li><li>
-中のからくり（勝手に開く扉・回る本棚・歩く人形）は、まだ動いているものがある
-</li><li>
-言い伝え：「塔の緑の明かりは、からくり師の作業灯。真夜中に最上階まで行くと、止まった時計が 1 回だけ鳴る」（怖すぎない肝試し。13 歳未満も遊ぶ）
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2155,13 +2133,7 @@ Blender で、本体・塔・建て増しの部屋を部品で組む（窓・扉
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-剣と魔法の時代、町の魔法使いたちが、子どもに火・水・風の小さな魔法を教えるために建てた。子どもが増えて町の中に新しい学び舎ができ、ここは使われなくなった
-</li><li>
-子どもたちの練習した魔法が、少しだけ建物に残っている。それが夜の「七つのふしぎ」になったと言われる
-</li><li>
-七つのふしぎ（例）：①音楽の部屋で勝手に鳴る笛 ②数が変わる階段 ③しゃべる黒板 ④夜だけ現れる 8 つめの教室 ⑤鐘楼の鐘 ⑥運動場を走るほうき ⑦ ⑦つめを知った人はいない
-</li><li>
-怖すぎず、少し不思議で楽しい話にする（13 歳未満も遊ぶ）
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2272,11 +2244,7 @@ Blender で、教室 1 つ分の部品（壁・窓・床・天井）を作って
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-昔は、山を越えるには岩をよじ登るしかなかった。からくりの時代、2 つの町を荷馬車で結ぶために、石工とからくり師が 5 年かけて斜面を切り開いた。折り返しの数は、山側から数えて 48
-</li><li>
-峠の小屋は、雪の日に旅人を泊めるために建てられた。小屋の番人は代々、ふもとに灯籠の明かりで天気を知らせる
-</li><li>
-言い伝え：「折り返しの数を、登りながら声に出して数えると、峠で必ず晴れる」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2393,11 +2361,7 @@ Houdini の地形（斜面と、道の切り込み・折り返し）。石垣・
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-火山の時代に、2 つの火口の間の壁が削られ残ったもの。石の民は、この尾根を渡りきることを大人になる試しにしたという
-</li><li>
-剣と魔法の時代には、2 つの頂の見張り同士が、尾根を走って知らせを運んだ
-</li><li>
-言い伝え：「尾根の真ん中で風が止まったら、山の精が見ている。そこで休んではいけない」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2508,11 +2472,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-からくりの時代、峡谷の奥に水車の発電の小屋（からくりの力の小屋）を作ったとき、職人が通うために岩壁に板を渡した。のちに町の長が歩いて渡り、「長の小道」と呼ばれるようになった
-</li><li>
-それより昔、剣と魔法の時代には、山の上の祠へ通う修行者が、岩に木の杭を打ち込んで最初の道を作ったと伝わる
-</li><li>
-言い伝え：「古い板を踏んでも落ちなかった者は、山に認められた者」。古い板の何枚かは、今も修行者の時代の物だという
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2625,11 +2585,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-剣と魔法の時代、山の上に「山の精」をまつる祠が作られた。修行者の長が、何十年もかけて石段を積み、両側に杉の苗を植えた。今の杉は、そのとき植えた木が何百年も育ったもの
-</li><li>
-石段の数は 2,000 段を超える。途中の石のどこかに、ひょうたん・杯・葉っぱなどの彫り物が隠れていて、全部見つけると願いがかなうと言われる
-</li><li>
-言い伝え：「石段を数えながら登ると、登るたびに数がちがう」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2740,11 +2696,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-剣と魔法の時代、山の頂上は「天にいちばん近い場所」と言われ、修行者が岩をよじ登ってお参りした。落ちる人が出たので、町の鍛冶屋が鎖を打ち、修行者たちが岩に留めた
-</li><li>
-鎖は 3 本あり、下から「ためしの鎖」「なかの鎖」「天の鎖」と呼ばれる。天の鎖を登りきると、一人前の修行者と認められた
-</li><li>
-言い伝え：「鎖の輪の 1 つに、鍛冶屋の印が打ってある。その輪をつかんだ者は、山で迷わない」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2859,11 +2811,7 @@ Houdini の地形（尾根の背と両側の斜面）。岩の段は置く岩で
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-原始の時代、獣が通った細い道を、石の民が使い始めた。剣と魔法の時代には、山の村から町の市へ、牛と荷車が毎週通う「市の道」になった。雨は道を流れ、人の足と車輪と雨が、何百年もかけて道を掘り下げた
-</li><li>
-からくりの時代に新しい広い道ができ、ここを通る人は少なくなった
-</li><li>
-言い伝え：「土の壁から出ている根に、旅人が小さな布を結ぶと、無事に市に着く」。今も根に色あせた布がいくつも結ばれている
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -2972,13 +2920,7 @@ Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-からくりの時代、炭焼きの村の人たちが、この林の木を十何年かごとに根もとから切り、炭を焼いていた。切った根もとからはまた新しい幹が生え、林はいつも明るかった
-</li><li>
-からくりの燃料が炭から別の物に変わり、村の人は町へ移った。だれも切らなくなった木は、ねじれたまま伸び、林は暗くなった
-</li><li>
-言い伝え：「霧の日に林の奥で炭を焼くにおいがしたら、昔の炭焼きが窯の番をしている。邪魔をしなければ、帰り道を霧の中に教えてくれる」。13 歳未満も遊ぶので、怖さは「ぞくっとする」まで。だれかがいなくなった話は使わない
-</li><li>
-<strong>ここが広い理由</strong>（共通の決まり帳 9）：昔の炭焼きの村のまわりの林だから。林の中に、窯の跡・村の跡・炭を運んだ道が残る
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -3097,11 +3039,7 @@ Houdini の地形（道を掘り下げ、壁を少し崩す）。根・シダ・
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-山に降った雨が、石灰岩の中の長いほら穴を通って、ここでわき出す。どれくらい深いのか、まだだれも底まで行ったことがない
-</li><li>
-原始の時代から、森の獣と人がこの水を飲みに来た。剣と魔法の時代には、泉のそばに水車小屋が建ち、この水で粉をひいた（今は石の土台だけ）
-</li><li>
-言い伝え：「泉には、笑い声の好きな水の精がすむ。泉のそばで子どもたちが楽しく遊ぶと、水がいっそう青くなる」「泉に小石を投げてはいけない。精が拾いに潜って、しばらく帰ってこない」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -3214,11 +3152,7 @@ Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形�
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-大昔、森の中に小さな火口があり、雨水がたまって湖になった。まわりの土が深く、木がよく育ったので、湖は森に隠された
-</li><li>
-町の人のほとんどはこの湖を知らない。知っている人は、だれにも言わず、大事な人だけを連れてくる
-</li><li>
-言い伝え：「湖に映る星の数を、2 人で同じに数えられたら、ずっと友だちでいられる」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典</h3>
 <ul><li>
@@ -3325,11 +3259,7 @@ Houdini の地形（崖・泉のすり鉢・小川）。水は Roblox の地形�
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-原始の時代より前から生きていると言われる。剣と魔法の時代、王が城を建てるため、森のまっすぐな大木をたくさん切らせた。この木は幹がねじれてこぶだらけで、材木にならないので切られずに残った
-</li><li>
-切られた大木の切り株は、今も森のあちこちに残り、切り株の上から新しい木が育っている
-</li><li>
-言い伝え：「森の主は、森で起きたことを全部覚えている。洞の中で耳をすますと、昔の森の音が聞こえる」「主の葉が落ちた年は、森がよく実る」
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -3442,11 +3372,7 @@ Blender で 1 本の大木（幹・根・枝・洞）。メッシュの上限 20
 </li></ul>
 <h3>2. 歴史的背景・言い伝え</h3>
 <ul><li>
-剣と魔法の時代、遠い国から来た魔法使いが、1 本の竹の苗を持ってきて、町はずれに植えた。竹は丈夫で、籠・笛・水筒・家の材料になり、町の人がどんどん増やした
-</li><li>
-竹はたくさんの根で 1 つにつながっているので、この林はぜんぶで「1 本の竹」だと言われる
-</li><li>
-言い伝え：「竹林で風の音に合わせて笛を吹くと、風が答えて違う音を返す」「満月の夜、光る竹が 1 本だけある」（その竹を切ると何かが出てくる、という話は今あるお話に似るので使わない）
+パーツには書かない（型なので。決定 0155）。ゲンノウ国の話として書いてあった物は <code>../world/genno-legends.md</code> に移した。国に置いた名所のいわれは、国のページの「6b. 名所の登録」に書く
 </li></ul>
 <h3>3. 着想と出典（地球の名所）</h3>
 <ul><li>
@@ -3536,5 +3462,7 @@ Blender で竹 3 種（高さ違い）と垣根 1 区切りを作り、ばらま
 <div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-08</td><td>足した</td><td>森関連で思いつくフィールドパーツをいくつか考案してほしい</td></tr></tbody></table></div>
 </section></div></main>
 </div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

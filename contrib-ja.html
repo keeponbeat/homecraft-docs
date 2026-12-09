@@ -8,29 +8,32 @@
 <link rel="stylesheet" href="css/member.css">
 
 </head>
-<body class="doc-contrib">
+<body class="doc-contrib" data-doc="contrib" data-lang="ja" data-bodies="ja,de,en">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT に参加する人へ</h1><p class="tagline">コントリビューター兼 GM の入り方と、Claude と一緒に作る進め方</p></div></div>
-    <nav class="doc-links"><a href="index.html">資料の一覧</a> · <a href="contrib-de.html">Deutsche Version</a> · <a href="pdf/contrib-ja.pdf">PDF（印刷用）</a></nav>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="contrib_t">HOMECRAFT に参加する人へ</h1><p data-ui="contrib_s" class="tagline">コントリビューター兼 GM の入り方と、Claude と一緒に作る進め方</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">資料の一覧</a></nav>
+    <label class="lang"><span data-ui="language">言語</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
 </header>
+<p id="lang-note" class="lang-note" hidden></p>
 
 <section class="cover">
   <div class="cover-logo">H</div>
-  <h1>HOMECRAFT に参加する人へ</h1>
-  <p class="cover-sub">コントリビューター兼 GM の入り方と、Claude と一緒に作る進め方</p>
-  <p class="cover-for">コントリビューター兼 GM のみなさんへ（2026-12-07 版）</p>
+  <h1 data-ui="contrib_t">HOMECRAFT に参加する人へ</h1>
+  <p data-ui="contrib_s" class="cover-sub">コントリビューター兼 GM の入り方と、Claude と一緒に作る進め方</p>
+  <p class="cover-for" data-ui="for_contrib" data-date="2026-12-09">コントリビューター兼 GM のみなさんへ（2026-12-09 版）</p>
   <dl class="cover-urls">
-    <dt>HTML 版（ブラウザで見る）</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-ja.html">https://keeponbeat.github.io/homecraft-docs/contrib-ja.html</a></dd>
-    <dt>ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+    <dt data-ui="html">この資料の URL</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-ja.html">https://keeponbeat.github.io/homecraft-docs/contrib-ja.html</a></dd>
+    <dt data-ui="repo">ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
   </dl>
-  <p class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+  <p data-ui="wip" class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2>目次</h2><ol><li><a href="#s1">チームへの入り方</a></li><li><a href="#s2">用意するもの</a></li><li><a href="#s3">作業する場所（Studio）</a></li><li><a href="#s4">Claude との進め方</a></li><li><a href="#s5">Claude が使う書類</a></li><li><a href="#s6">プルリクの出し方</a></li><li><a href="#s7">GM の仕事</a></li><li><a href="#s8">画像・3D を作る（グラフィックボードがある人）</a></li></ol></nav>
-  <main id="content"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>（こちらが正本）</p><p>HOMECRAFT（Roblox）を、村上と一緒に作る人のための案内です。ドイツ語は <code>CONTRIBUTING.de.md</code>。読みやすい版（HTML・PDF）は <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a> にあります。</p>
-<p>ゲームの中身は「ゲーム紹介」、これから作るものは「ロードマップ」、GM の仕事は「GM 業務マニュアル」（どれも上のサイト）を読んでください。ここでは、<strong>チームへの入り方</strong>と、<strong>Claude と一緒に作る進め方</strong>を書きます。</p>
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">目次</h2><ol><li><a href="#s1">チームへの入り方</a></li><li><a href="#s2">用意するもの</a></li><li><a href="#s3">作業する場所（Studio）</a></li><li><a href="#s4">Claude との進め方</a></li><li><a href="#s5">Claude が使う書類</a></li><li><a href="#s6">プルリクの出し方</a></li><li><a href="#s7">GM の仕事</a></li><li><a href="#s8">画像・3D を作る（グラフィックボードがある人）</a></li></ol></nav>
+  <main id="content" lang="ja"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>（こちらが正本）</p><p class="note"><strong>遊び方は「<a href="https://keeponbeat.github.io/homecraft-docs/playguide/">HOMECRAFT 遊び方ガイド</a>」</strong>（13 の言葉・ゲーム内の写真つき）。まずこれで、ゲームの中身を知ってください。</p>
+<p>HOMECRAFT（Roblox）を、村上と一緒に作る人のための案内です。ドイツ語は <code>CONTRIBUTING.de.md</code>、英語は <code>CONTRIBUTING.en.md</code>。読みやすい版（HTML）は <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a> にあります。</p>
+<p>ゲームの中身は「遊び方ガイド」、これから作るものは「ロードマップ」、GM の仕事は「GM 業務マニュアル」（どれも上のサイト）を読んでください。ここでは、<strong>チームへの入り方</strong>と、<strong>Claude と一緒に作る進め方</strong>を書きます。</p>
 <section id="s1">
 <h2>1. チームへの入り方</h2>
 <ol><li>
@@ -159,7 +162,7 @@ Roblox に上げる形のファイル（.glb・KeyframeSequence の .rbxmx・.pn
 </section>
 <section id="s5">
 <h2>5. Claude が使う書類</h2>
-<div class="table-wrap"><table><thead><tr><th>書類</th><th>中身</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>決まりの正本。作り方・作業の決まり・出来事の決まり・作業の種類ごとの決まり</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>いまの状況と残り（全体の要約）。直すのは村上の Claude だけ</td></tr><tr><td><code>docs/notes/&lt;種類&gt;.md</code></td><td>作業の種類（direction・modeling・motion・debug・ui・map）ごとの状況と残り</td></tr><tr><td><code>docs/decisions/</code></td><td>決めたこと（番号つき。0050 から）</td></tr><tr><td><code>src/</code></td><td>コードの正本（Rojo と同じ並び）</td></tr><tr><td><code>tests/</code></td><td>テスト（<code>&lt;名前&gt;.test.luau</code>）</td></tr><tr><td><code>web/</code></td><td>プレイヤー向けのサイト。遊び方の窓の中身もここから作る</td></tr><tr><td><code>docs/member/</code></td><td>テストプレイヤー・GM・コントリビューター向けの資料（HTML・PDF の元）</td></tr><tr><td>Issue（GitHub）</td><td>作ること・不具合の一覧。順番は決定 0123</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>書類</th><th>中身</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>決まりの正本。作り方・作業の決まり・出来事の決まり・作業の種類ごとの決まり</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>いまの状況と残り（全体の要約）。直すのは村上の Claude だけ</td></tr><tr><td><code>docs/notes/&lt;種類&gt;.md</code></td><td>作業の種類（direction・modeling・motion・debug・ui・map）ごとの状況と残り</td></tr><tr><td><code>docs/decisions/</code></td><td>決めたこと（番号つき。0050 から）</td></tr><tr><td><code>src/</code></td><td>コードの正本（Rojo と同じ並び）</td></tr><tr><td><code>tests/</code></td><td>テスト（<code>&lt;名前&gt;.test.luau</code>）</td></tr><tr><td><code>web/</code></td><td>プレイヤー向けのサイト。遊び方の窓の中身もここから作る</td></tr><tr><td><code>docs/member/</code></td><td>テストプレイヤー・GM・コントリビューター向けの資料（書類サイトの HTML の元）</td></tr><tr><td>Issue（GitHub）</td><td>作ること・不具合の一覧。順番は決定 0123</td></tr></tbody></table></div>
 </section>
 <section id="s6">
 <h2>6. プルリクの出し方</h2>
@@ -186,5 +189,7 @@ Roblox に上げる形のファイル（.glb・KeyframeSequence の .rbxmx・.pn
 <p><code>docs/contributing/comfyui-setup.md</code> を Claude に渡すと、Claude が ComfyUI を組みます。組めば、Claude が <code>tools/comfyui/</code> の台本で、画像を言葉で直したり（Qwen-Image-Edit）、画像 1 枚から 3D を作ったり（TRELLIS.2）できます。Hassaku XL と MiniMax H3 は使いません。</p>
 </section></main>
 </div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

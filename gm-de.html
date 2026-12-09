@@ -8,28 +8,30 @@
 <link rel="stylesheet" href="css/member.css">
 
 </head>
-<body class="doc-gm">
+<body class="doc-gm" data-doc="gm" data-lang="de" data-bodies="ja,de,en">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT – GM-Handbuch</h1><p class="tagline">Das Team-Fenster und die Aufgabenteilung zwischen KI und Menschen</p></div></div>
-    <nav class="doc-links"><a href="index.html">Alle Dokumente</a> · <a href="gm-ja.html">日本語版</a> · <a href="pdf/gm-de.pdf">PDF (zum Ausdrucken)</a></nav>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="gm_t">HOMECRAFT – GM-Handbuch</h1><p data-ui="gm_s" class="tagline">Das Team-Fenster und die Aufgabenteilung zwischen KI und Menschen</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">Alle Dokumente</a></nav>
+    <label class="lang"><span data-ui="language">Sprache</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
 </header>
+<p id="lang-note" class="lang-note" hidden></p>
 
 <section class="cover">
   <div class="cover-logo">H</div>
-  <h1>HOMECRAFT – GM-Handbuch</h1>
-  <p class="cover-sub">Das Team-Fenster und die Aufgabenteilung zwischen KI und Menschen</p>
-  <p class="cover-for">Für Testspieler und GMs (Stand 2026-12-05)</p>
+  <h1 data-ui="gm_t">HOMECRAFT – GM-Handbuch</h1>
+  <p data-ui="gm_s" class="cover-sub">Das Team-Fenster und die Aufgabenteilung zwischen KI und Menschen</p>
+  <p class="cover-for" data-ui="for" data-date="2026-12-05">Für Testspieler und GMs (Stand 2026-12-05)</p>
   <dl class="cover-urls">
-    <dt>HTML-Version (im Browser lesen)</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-de.html">https://keeponbeat.github.io/homecraft-docs/gm-de.html</a></dd>
-    <dt>Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+    <dt data-ui="html">Link zu diesem Dokument</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/gm-de.html">https://keeponbeat.github.io/homecraft-docs/gm-de.html</a></dd>
+    <dt data-ui="repo">Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
   </dl>
-  <p class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
+  <p data-ui="wip" class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2>Inhalt</h2><ol><li><a href="#policy">Aufgabe der GMs und Arbeitsteilung zwischen KI und Menschen</a></li><li><a href="#become">GM werden (Einladung und Rechte)</a></li><li><a href="#alert">Neue Meldungen bemerken</a></li><li><a href="#open">Das Team-Fenster öffnen</a></li><li><a href="#detail">Den Inhalt lesen</a></li><li><a href="#assign">Übernehmen und lösen</a></li><li><a href="#go">Zum Ort reisen (［行く］)</a></li><li><a href="#replay">Bewegungen abspielen (［再生］)</a></li><li><a href="#events">Server-Ereignisse (die letzte Stunde)</a></li><li><a href="#notices">Mitteilungen veröffentlichen</a></li><li><a href="#cheats">Befehlsliste</a></li><li><a href="#audit">GM-Aktionsprotokoll</a></li><li><a href="#player">Was Spieler sehen</a></li><li><a href="#rules">Regeln</a></li><li><a href="#notyet">Werkzeuge, die es noch nicht gibt</a></li></ol></nav>
-  <main id="content"><section id="policy">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Inhalt</h2><ol><li><a href="#policy">Aufgabe der GMs und Arbeitsteilung zwischen KI und Menschen</a></li><li><a href="#become">GM werden (Einladung und Rechte)</a></li><li><a href="#alert">Neue Meldungen bemerken</a></li><li><a href="#open">Das Team-Fenster öffnen</a></li><li><a href="#detail">Den Inhalt lesen</a></li><li><a href="#assign">Übernehmen und lösen</a></li><li><a href="#go">Zum Ort reisen (［行く］)</a></li><li><a href="#replay">Bewegungen abspielen (［再生］)</a></li><li><a href="#events">Server-Ereignisse (die letzte Stunde)</a></li><li><a href="#notices">Mitteilungen veröffentlichen</a></li><li><a href="#cheats">Befehlsliste</a></li><li><a href="#audit">GM-Aktionsprotokoll</a></li><li><a href="#player">Was Spieler sehen</a></li><li><a href="#rules">Regeln</a></li><li><a href="#notyet">Werkzeuge, die es noch nicht gibt</a></li></ol></nav>
+  <main id="content" lang="de"><section id="policy">
 <h2>Aufgabe der GMs und Arbeitsteilung zwischen KI und Menschen</h2>
 <p>GMs (Game Master) beantworten Nachrichten der Spieler („Ans Team schreiben“: Meinungen, Fehler, Fragen) und Meldungen (Betrug, Vandalismus, Cheaten, Ausnutzen von Bugs) und sorgen dafür, dass das Spiel ein sicherer Ort bleibt.</p>
 <p class="note">Hinweis: Die Spieloberfläche ist derzeit auf Japanisch. Bei Schaltflächen steht in dieser Anleitung zuerst der japanische Text, dann die Übersetzung, z. B. ［担当する］ (Übernehmen).</p>
@@ -255,5 +257,7 @@
 </section>
 </main>
 </div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining HOMECRAFT</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-contrib" data-doc="contrib" data-lang="en" data-bodies="ja,de,en">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="contrib_t">Joining HOMECRAFT</h1><p data-ui="contrib_s" class="tagline">How to join as a contributor and GM, and how to build the game with Claude</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">All documents</a></nav>
+    <label class="lang"><span data-ui="language">Language</span><select id="lang-select" aria-label="Language"></select></label>
+  </div>
+</header>
+<p id="lang-note" class="lang-note" hidden></p>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1 data-ui="contrib_t">Joining HOMECRAFT</h1>
+  <p data-ui="contrib_s" class="cover-sub">How to join as a contributor and GM, and how to build the game with Claude</p>
+  <p class="cover-for" data-ui="for_contrib" data-date="2026-12-09">For contributors and GMs (2026-12-09)</p>
+  <dl class="cover-urls">
+    <dt data-ui="html">Link to this document</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-en.html">https://keeponbeat.github.io/homecraft-docs/contrib-en.html</a></dd>
+    <dt data-ui="repo">Game repository</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+  </dl>
+  <p data-ui="wip" class="cover-wip">This game is in development. Things will still change.</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Contents</h2><ol><li><a href="#s1">Joining the team</a></li><li><a href="#s2">What you need</a></li><li><a href="#s3">Where you work (Studio)</a></li><li><a href="#s4">How to work with Claude</a></li><li><a href="#s5">Documents Claude uses</a></li><li><a href="#s6">How to open a pull request</a></li><li><a href="#s7">GM tasks</a></li><li><a href="#s8">Making images and 3D (with a graphics card)</a></li></ol></nav>
+  <main id="content" lang="en"><p class="web-note">Source: <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.en.md">CONTRIBUTING.en.md</a> (translation; the Japanese version <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> is authoritative)</p><p class="note"><strong>How to play is in the "<a href="https://keeponbeat.github.io/homecraft-docs/playguide/">HOMECRAFT Player Guide</a>"</strong> (13 languages, with in-game screenshots). Read it first to get to know the game.</p>
+<p>This guide is for everyone who builds HOMECRAFT (Roblox) together with Murakami. The Japanese version is <code>CONTRIBUTING.md</code> (it is authoritative). The German version is <code>CONTRIBUTING.de.md</code>. Easy-to-read versions (HTML) are at <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a>.</p>
+<p>What the game is about is in the "Player Guide", what comes next is in the "Roadmap", and the GM tasks are in the "GM Manual" (all on the site above). This page covers <strong>how to join the team</strong> and <strong>how to build together with Claude</strong>.</p>
+<section id="s1">
+<h2>1. Joining the team</h2>
+<ol><li>
+<strong>Discord</strong>: Use the invite from Murakami to join the server "HOMECRAFT-dev-team". At first you only see #ようこそ-willkommen (welcome).
+</li><li>
+<strong>Link your Roblox account</strong>: Type <code>/verify</code> in Discord and link your Roblox account through Bloxlink.
+</li><li>
+<strong>Roblox group</strong>: Ask to join the group "HOMECRAFT-dev-team" (<a href="https://www.roblox.com/communities/615676812">https://www.roblox.com/communities/615676812</a> ). Murakami approves and gives you the role "コントリビューター兼GM" (Contributor &amp; GM). Then you also get the role with the same name in Discord, and you can see the channels.
+</li><li>
+<strong>GitHub</strong>: Send Murakami your GitHub username. You will be invited with "Read" to the (private) repository <code>homecraft-dev-team/homecraft-roblox</code>; accept the invite. With "Read" you can see the code and Issues, write Issues and comments, and open pull requests from your fork (no direct push to main).
+</li><li>
+<strong>Your own place</strong>: Murakami creates your own place "HOMECRAFT テスト-&lt;your GitHub name&gt;" (owned by the group) and sends you the game name and the placeId in Discord. Start working after it arrives.
+</li><li>
+<strong>Age check</strong>: The shared test place uses Team Create (several people edit at the same time). To enter it, you must finish the age check in Roblox (ID check or age estimation by face).
+</li><li>
+<strong>Fork and clone</strong>: Let Claude do this (see 2.). If you do it yourself: fork the repository to your account on GitHub and <code>git clone</code> it to your PC.
+</li></ol>
+</section>
+<section id="s2">
+<h2>2. What you need</h2>
+<p><strong>Claude can set things up for you</strong>: Install Claude Code (<a href="https://claude.com/claude-code">https://claude.com/claude-code</a> ), open it, and ask: "Set up my PC following <code>docs/contributing/claude-setup.md</code> in <code>homecraft-dev-team/homecraft-roblox</code> on GitHub." (Claude also does the fork and clone.) You click through the install and sign-in screens yourself; Claude shows the commands and checks the result.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Used for</th></tr></thead><tbody><tr><td>Roblox Studio</td><td>Opening and testing the game</td></tr><tr><td>Rojo 7.7.1 and the Rojo plugin for Studio</td><td>Copying <code>src/</code> (the source of the code) into Studio. <code>rojo plugin install</code> installs the plugin</td></tr><tr><td>git, GitHub CLI (<code>gh</code>) and Git LFS</td><td>Fork, branches, pull requests. Large files (3D, sound, etc.) go into Git LFS</td></tr><tr><td>Claude Code</td><td>The AI you build with. Open it in the repository folder</td></tr><tr><td>Studio MCP server</td><td>Lets Claude control Studio (run tests, check with Play)</td></tr><tr><td>(for 3D) Blender 5.2 and MCP for Blender</td><td>Lets Claude control Blender</td></tr><tr><td>Node.js</td><td><code>node tools/export_guide.mjs</code> (builds the content of the play guide window from the site)</td></tr><tr><td>(for images/sound, optional) Asphalt 2.0.2</td><td>Testing images and sounds in your local Studio (<code>asphalt sync studio</code>, no key needed). <code>docs/contributing/assets.md</code></td></tr><tr><td>(with a graphics card) ComfyUI</td><td>Making images and 3D. <code>docs/contributing/comfyui-setup.md</code></td></tr></tbody></table></div>
+</section>
+<section id="s3">
+<h2>3. Where you work (Studio)</h2>
+<p>There are three places.</p>
+<ul><li>
+<strong>Your own place</strong> "HOMECRAFT テスト-&lt;your GitHub name&gt;": owned by the group, used only by you. You bring in your branch's code with Rojo and test it here. Murakami creates it (after you send your GitHub name).
+</li><li>
+<strong>The shared test place</strong> "HOMECRAFT テスト": several people edit it at the same time with Team Create. Murakami brings in merged code. When you play together with GMs, you play this game after Murakami has [published] it.
+</li><li>
+<strong>The live game</strong> "HOMECRAFT": do not touch.
+</li></ul>
+<h3>What you want to change, and where</h3>
+<div class="table-wrap"><table><thead><tr><th>What you want to change or check</th><th>Where</th><th>Flow</th></tr></thead><tbody><tr><td>Code (<code>src/</code>) and tests (<code>tests/</code>)</td><td>Your own place, connected with Rojo</td><td>Branch → all tests → pull request</td></tr><tr><td>Where objects are (towns, buildings, trees, rocks, ore deposits, insects, etc.)</td><td>The placement in the code (<code>TownLayout</code>, <code>NatureLayout</code>, <code>MineLayout</code>, <code>WorldMap</code>, <code>MineProps</code>, etc.), changed in your own place</td><td>Same as code (pull request). The code places the objects when the game starts, so the place's Workspace holds almost nothing</td></tr><tr><td>Small terrain fixes</td><td>Open the shared test place in Studio and fix it directly</td><td>Write in #gm what you changed. Murakami does [Publish]</td></tr><tr><td>Things that exist only in the place (everything in the Explorer that Rojo does not manage: Lighting, StarterGui, SoundService, objects in Workspace, etc.) and their properties</td><td>Fix directly in the shared test place</td><td>First check that code does not set the value (Lighting is driven by code such as <code>Weather</code>, so it resets on Play; in that case fix the code and open a pull request). After the fix, write in #gm</td></tr><tr><td>Large terrain changes (shape of mountains, rivers, coasts)</td><td>The Houdini source (<code>houdini/</code>)</td><td>Talk with Murakami in #gm first (see "Where the terrain is saved" below)</td></tr><tr><td>3D, animations, images, sound</td><td>Put them in <code>assets/</code> and test in your own place</td><td>Write "what to upload" in the pull request. Murakami uploads to Roblox (see 4. below)</td></tr><tr><td>Site, play guide window</td><td><code>web/</code> (<code>ja.js</code> is the source)</td><td>Pull request. <code>node tools/export_guide.mjs</code></td></tr><tr><td>Play alone and check</td><td>Play in your own place</td><td></td></tr><tr><td>Check with several people (giving items, PvP, etc. between people on the same server)</td><td>In your own place, [Test] → "Clients and Servers" (2 or more)</td><td></td></tr><tr><td>Storage (DataStore), whether data stays after leaving and coming back</td><td>Play in your own place (real storage; the data belongs only to your game)</td><td></td></tr><tr><td>Messages across servers (MessagingService)</td><td>[Publish to Roblox] your own place and join two servers (if you set the game's max players to 1, the second person joins another server)</td><td></td></tr><tr><td>Try out and discuss an unfinished feature with other contributors or Murakami</td><td>[Publish to Roblox] your own place, and have the others join <strong>from Roblox (the game page), not from Studio</strong>. To look at code or structure together, show your Studio by screen share in Discord</td><td>Do not let others open your place in their Studio (Team Create is off, so you get separate copies, and whoever saves later overwrites). Do not bring it into the shared test place (main only)</td></tr><tr><td>Real devices such as phones, together with GMs</td><td>The published shared test game (play in Roblox)</td><td>After the merge, once Murakami has [published] it</td></tr><tr><td>The live game</td><td>Do not touch</td><td>Only Murakami publishes (<code>docs/contributing/release.md</code>)</td></tr></tbody></table></div>
+<p><strong>Where the terrain is saved</strong>: Roblox terrain (<code>Workspace.Terrain</code>) lives inside the place and is saved to Roblox (not in git; older versions stay in the place's version history). The source of the HOMECRAFT terrain is Houdini (<code>houdini/world.hiplc</code>). The exported height and cave data (<code>houdini/export/</code>) goes into the test place with <code>tools/terrain_import.luau</code>. Re-importing overwrites all terrain, so terrain you fixed by hand in the test place is lost the next time it is imported from Houdini. If you note your hand fixes in #gm, they can be added to the Houdini side before the next import.</p>
+<h3>How to use your own place</h3>
+<ul><li>
+<strong>Start</strong>: Open your place in Studio, run <code>rojo serve default.project.json</code> in the repository folder, then click [Connect] in the Rojo plugin in Studio.
+</li><li>
+<strong>Update the code</strong>: Create a branch from the latest main (see 6. below) and reconnect Rojo.
+</li><li>
+<strong>Update terrain and 3D templates</strong> (when the shared test place has changed; tried with Murakami on 2026-12-07):
+<ol><li>
+If your own place is open, close it with [File] → [Close Place].
+</li><li>
+Open the shared test place and copy it with [File] → [Download a Copy]. Open that copy with [File] → [Open from File].
+</li><li>
+Choose [File] → [Save to Roblox As], pick not a new game but your existing game "HOMECRAFT テスト-&lt;name&gt;", and overwrite it. (The window now shows your own place, but it is still opened from the file, so do not connect Rojo here; close it. If you connect and then close, what you brought in is not saved.)
+</li><li>
+Reopen your own place from Roblox, click [Connect] in Rojo to bring your branch's code back in, and save.
+</li></ol>
+<ul><li>
+Data in storage (DataStore) is not lost (the data belongs to the game, not to the place). Things you placed only in your own place are lost.
+</li><li>
+For a single object, you can also open both places, press Ctrl+C on the object in the shared place, and Ctrl+V it into the same spot in yours (delete the old one first).
+</li></ul>
+</li><li>
+<strong>Test on real servers</strong>: You may [Publish to Roblox] your own place (only Murakami publishes the shared test game and the live game).
+</li></ul>
+<h3>Rules</h3>
+<ul><li>
+<strong>Do not open or publish</strong> the live game (HOMECRAFT). Only Murakami publishes.
+</li><li>
+Do not connect Rojo to the shared test place (because of Team Create, the scripts of your branch reach everyone at once). Do not edit by hand in Studio anything in the folders Rojo manages (<code>ReplicatedStorage.Homecraft</code>, <code>ServerScriptService.Homecraft</code>, <code>StarterPlayerScripts</code>, <code>ServerStorage.HomecraftTests</code>) (it is removed the next time Rojo syncs).
+</li><li>
+Run tests and Claude's <code>execute_luau</code> in your own place. Do not run them in the shared test place (tests briefly change the place's contents and affect the people working there with you).
+</li><li>
+You can open other people's "HOMECRAFT テスト-&lt;name&gt;", but do not touch them.
+</li><li>
+When you change something in the shared test place (it does not go through a pull request), write in #gm on Discord what you changed.
+</li><li>
+When you put test objects in the shared test place, start their names with <code>_</code> (they are removed automatically at release; <code>docs/contributing/release.md</code>).
+</li><li>
+Storage (DataStore) is separate for each game. If you add money or items in your own place, it does not affect other people or the live game.
+</li></ul>
+</section>
+<section id="s4">
+<h2>4. How to work with Claude</h2>
+<p>Before working, Claude reads <code>CLAUDE.md</code> in the repository (the authoritative rules of this project) and <code>docs/HANDOFF.md</code> (the current status). <code>CLAUDE.md</code> also says how to read the rules when the person is not Murakami (that is, you). You can talk in whatever language is easy for you (Japanese, German, etc.). Claude writes code comments and documents in Japanese.</p>
+<h3>Flow</h3>
+<ol><li>
+<strong>Firm up the content in debate mode</strong>: Tell Claude what you want to build and say "debate mode" (Japanese "ディベートモード"). Claude says clearly whether it agrees or not, and points out gaps in logic, evidence, completeness, players, technology, money, effort and risk. When the content is settled, say "end debate" (Japanese "ディベート終わり").
+</li><li>
+<strong>Set the completion criteria</strong>: Before working, Claude asks "Please set the completion criteria." Normally you set them yourself. If you say "show me a draft" (Japanese "たたき台を示して"), Claude proposes one. Claude restates the criteria in one line at the start and reports against them at the end.
+</li><li>
+<strong>Choose the development mode</strong>:
+<ul><li>
+<strong>① Loop mode</strong>: Write tests for each feature; Claude checks with Play in Studio (and takes screenshots). Use this for new systems.
+</li><li>
+<strong>② Human check mode</strong>: For small fixes (text, colors, numbers, etc.), Claude only checks that it compiles, and you check it by eye.
+</li></ul>
+</li><li>
+<strong>Build with TDD (tests first)</strong>: Put rules (prices, slots, recipes, hit detection, etc.) in a ModuleScript. <strong>Write the tests first</strong> in <code>tests/</code>, then the implementation. Tests never touch the real storage; they check with a fake in memory.
+</li><li>
+<strong>Run all tests</strong>: The tests in <code>tests/</code> go into Studio under <code>ServerStorage.HomecraftTests</code> through Rojo. Ask Claude to "run all tests". (There is no automatic test run on GitHub, so they run in your Studio.)
+</li><li>
+<strong>Open a pull request</strong> (see 6. below)
+</li></ol>
+<h3>The rules that matter most</h3>
+<ul><li>
+Anything that makes something happen in the game (items, machines, buying and selling, etc.) follows "5. 出来事の決まり" (rules for events) in <code>CLAUDE.md</code>; run <code>eventrules.test</code>.
+</li><li>
+The "first time" of a new kind of play goes into the achievements (<code>Firsts.luau</code>).
+</li><li>
+When you build something, also update the site (<code>web/</code>, 13 languages, <code>ja.js</code> is the source) and the play guide window (<code>node tools/export_guide.mjs</code>).
+</li><li>
+Write new decisions as a "proposal" (案) in <code>docs/decisions/</code>. They take effect when Murakami merges them.
+</li><li>
+Do not put secrets (API keys, etc.) in the repository.
+</li></ul>
+<h3>3D, animations, images, sound</h3>
+<ul><li>
+The detailed steps are in <code>docs/contributing/assets.md</code> (you can ask Claude: "Add ... following assets.md"). The rules are in decision 0152.
+</li><li>
+Put files in the form they are uploaded to Roblox (.glb, .rbxmx with a KeyframeSequence, .png, .wav, etc.) in <code>assets/</code>. They go into <strong>Git LFS</strong> (rules in <code>.gitattributes</code>; run <code>git lfs install</code> once before use). Working files (.blend, etc.) go in <code>art/</code>.
+</li><li>
+Code does not write IDs directly; it reads them by name from the list (<code>ReplicatedStorage.Homecraft.Assets</code>). Do not edit the list (<code>Assets/*.luau</code>) or <code>asphalt.lock.toml</code>.
+</li><li>
+<strong>Only Murakami uploads to Roblox</strong> (as group property; animations and sounds only work if they belong to the game's owner, which is the group. An animation owned by a person did not play in the test game, not even with Play in Studio). Write "what to upload" in the pull request and turn on [Allow edits by maintainers]. Murakami uploads it and adds the ID list to your branch.
+</li><li>
+Testing locally: images and sounds with <code>asphalt sync studio</code> (revert before you commit). Import 3D into your own place with [Import 3D]; test animations with a temporary ID you uploaded as your own (do not write it in the code; write it in the pull request).
+</li><li>
+Images and 3D cannot be merged. Two people must not work on the same file. Before you touch one, write "I'm fixing ..." in #gm on Discord (<code>git lfs lock</code> needs write access and does not work from a fork).
+</li></ul>
+</section>
+<section id="s5">
+<h2>5. Documents Claude uses</h2>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>Content</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>The authoritative rules: how things are built, work rules, rules for events, rules for each type of work</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>Current status and what is left (overall summary). Only Murakami's Claude edits it</td></tr><tr><td><code>docs/notes/&lt;type&gt;.md</code></td><td>Status and what is left for each type of work (direction, modeling, motion, debug, ui, map)</td></tr><tr><td><code>docs/decisions/</code></td><td>Decisions made (numbered, from 0050)</td></tr><tr><td><code>src/</code></td><td>The source of the code (same layout as Rojo)</td></tr><tr><td><code>tests/</code></td><td>Tests (<code>&lt;name&gt;.test.luau</code>)</td></tr><tr><td><code>web/</code></td><td>The site for players. The content of the play guide window is also built from here</td></tr><tr><td><code>docs/member/</code></td><td>Material for test players, GMs and contributors (the source of the HTML pages on the docs site)</td></tr><tr><td>Issues (GitHub)</td><td>List of things to build and bugs. Order follows decision 0123</td></tr></tbody></table></div>
+</section>
+<section id="s6">
+<h2>6. How to open a pull request</h2>
+<ol><li>
+Create a branch from the latest main: <code>git fetch upstream</code> → <code>git switch -c feature/&lt;task&gt; upstream/main</code>
+</li><li>
+Build it and run all tests.
+</li><li>
+Put <code>[claude] &lt;your GitHub name&gt;</code> at the end of the commit subject line (example: <code>釣りのエサを足す [claude] lena-dev</code>).
+</li><li>
+Open the pull request to main of <code>homecraft-dev-team/homecraft-roblox</code>. Fill in the template (completion criteria, test results, site, rules for events, 3D and sound). If there are 3D, animations, images or sound, write "what to upload" and turn on [Allow edits by maintainers] (<code>docs/contributing/assets.md</code>).
+</li><li>
+Do not edit <code>docs/HANDOFF.md</code> or <code>docs/notes/</code> (they cause conflicts). Write what you did and what is left in the pull request description.
+</li><li>
+Murakami reviews and merges → it goes into the test game → Murakami and the GMs check it → it goes to the live game with the next release (irregular; the deadline is announced in #gm; <code>docs/contributing/release.md</code>. To see whether it is live, look for the <code>release-YYYYMMDD</code> tag).
+</li></ol>
+</section>
+<section id="s7">
+<h2>7. GM tasks</h2>
+<p>GM tasks (handling reports, etc.) follow the "GM Manual". First a low-cost AI GM responds; what the AI cannot resolve (for example, repeated contacts from the same person within one week) goes to human GMs. In the live game, the role permission "Moderate experiences" lets you read chat and issue bans (18 and over). Do not copy report contents or personal information to Discord.</p>
+</section>
+<section id="s8">
+<h2>8. Making images and 3D (with a graphics card)</h2>
+<p>Give Claude <code>docs/contributing/comfyui-setup.md</code>, and Claude sets up ComfyUI. After that, Claude can use the scripts in <code>tools/comfyui/</code> to edit images with words (Qwen-Image-Edit) and make a 3D model from a single image (TRELLIS.2). Hassaku XL and MiniMax H3 are not used.</p>
+</section></main>
+</div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECRAFT – What&#x27;s coming next</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-roadmap" data-doc="roadmap" data-lang="en" data-bodies="ja,de,en">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="roadmap_t">HOMECRAFT – What&#x27;s coming next</h1><p data-ui="roadmap_s" class="tagline">Planned features with concept images</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">All documents</a></nav>
+    <label class="lang"><span data-ui="language">Language</span><select id="lang-select" aria-label="Language"></select></label>
+  </div>
+</header>
+<p id="lang-note" class="lang-note" hidden></p>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1 data-ui="roadmap_t">HOMECRAFT – What&#x27;s coming next</h1>
+  <p data-ui="roadmap_s" class="cover-sub">Planned features with concept images</p>
+  <p class="cover-for" data-ui="for" data-date="2026-12-05">For test players and GMs (2026-12-05)</p>
+  <dl class="cover-urls">
+    <dt data-ui="html">Link to this document</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/roadmap-en.html">https://keeponbeat.github.io/homecraft-docs/roadmap-en.html</a></dd>
+    <dt data-ui="repo">Game repository</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+  </dl>
+  <p data-ui="wip" class="cover-wip">This game is in development. Things will still change.</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Contents</h2><ol><li><a href="#about">About this document</a></li><li><a href="#town">Rebuild the field and the towns</a></li><li><a href="#look">Tools and items in 3D, and character movements</a></li><li><a href="#land">Rules for land and houses</a></li><li><a href="#furniture">Furniture that does things</a></li><li><a href="#post">Post office and letters</a></li><li><a href="#townland">Town plots and apartments</a></li><li><a href="#shops">Official shops and bank</a></li><li><a href="#trade">Trading between players and NPC vendors</a></li><li><a href="#book">Copying scrolls, item encyclopedia, empty bottles</a></li><li><a href="#moving">Packing up your whole house (moving)</a></li><li><a href="#play">More to do</a></li><li><a href="#ride">Vehicles and carrying</a></li><li><a href="#ops">Tools for the team</a></li><li><a href="#launch">Must-do before launch</a></li><li><a href="#dropped">Dropped and on hold</a></li></ol></nav>
+  <main id="content" lang="en"><section id="about">
+<h2>About this document</h2>
+<p>This is a list of what we plan to build next in HOMECRAFT, in the order we plan to build it. The order and the contents come from the creator's (Murakami's) review of ideas that are not built yet (Decision 0123, 2026-11-09), plus later decisions. Each item shows its GitHub Issue number.</p>
+<div class="box warn">
+<p><strong>About the pictures:</strong> The pictures in this document are <strong>concept images</strong>. An AI (Qwen-Image-Edit in ComfyUI) drew them from in-game screenshots. They show the mood only, and the real game will look different. Text and shapes in the pictures are not final.</p>
+</div>
+<h3>The big picture</h3>
+<ol class="flow">
+<li>Rebuild the field and the towns (size, sights, towns and villages)</li>
+<li>Tools and items in 3D, movements for your own character</li>
+<li>Land and houses: selling land with everything on it, entry rules and locks, inviting friends, furniture</li>
+<li>Towns: post office, town plots and apartments, shops and bank, trading</li>
+<li>Moving house and more to do (fishing, cooking, bamboo, vehicles, and more)</li>
+<li>Must-do tasks before launch (records, rules, payments, group)</li>
+</ol>
+</section>
+
+<section id="town">
+<h2>Rebuild the field and the towns</h2>
+<p><span class="tag">First up</span><span class="tag">#40, #41, #45–#51, #57, #59</span></p>
+<figure class="shot"><img src="img/roadmap/town.jpg" alt="Concept image of a town" loading="lazy"><figcaption>Concept image: towns and villages linked by roads</figcaption></figure>
+<p>The current field is a test build. If it gets boring, players quit quickly, so we will rebuild it before launch for sure.</p>
+<ul>
+<li>Decide the size and the sights, and draw a 2D map of the whole world (a plan to scale and a mood picture)</li>
+<li>2D maps of the towns and villages. Every plot faces a road</li>
+<li>Things to do that fit each place, like ruins. In big forests, legends or mazes, and landmarks like a lone tree on a hill</li>
+<li>Design and art for each region → 3D in Houdini → bring it into Roblox and fit the game systems to the new map</li>
+<li>Turn the way we make towns, sights and terrain into a set process (research → rule book → 2D → creator's approval → 3D)</li>
+</ul>
+</section>
+
+<section id="look">
+<h2>Tools and items in 3D, and character movements</h2>
+<p><span class="tag">#39, #38, #42–#44</span></p>
+<figure class="shot"><img src="img/roadmap/mine.jpg" alt="Concept image of a mine tunnel" loading="lazy"><figcaption>Concept image: mine tunnel frames that follow the ceiling, and glowing stones</figcaption></figure>
+<ul>
+<li>Make a 3D model for each tool and item, one by one (held in the hand, dropped on the ground, the swing, and the look of worn gear)</li>
+<li>Movements for your own character (make motions from text, then fit them to the Roblox body in Blender)</li>
+<li>Mine tunnels: make the frames follow the ceiling, and make the glowing stones on the ceiling and the rock texture look more real</li>
+</ul>
+</section>
+
+<section id="land">
+<h2>Rules for land and houses</h2>
+<p><span class="tag">①–③</span><span class="tag">#14, #15, #16, #56</span></p>
+<ul>
+<li><strong>Land is sold with everything on it</strong>: when you put land up for sale, everything on it is locked in place. When someone buys it, the buildings, machines and even what is inside the chests all go to the buyer</li>
+<li><strong>No more property tax</strong> (Decision 0122). Instead, land of players who have not come back for a long time is put up for sale. Buying and selling has a 5% fee</li>
+<li><strong>The number of plots you can own grows with experience</strong>: you start with 1. You get experience by crafting, gathering, growing and defeating enemies. Each time you level up, you can own one more plot: 2, then 3, and so on (Decision 0126)</li>
+<li><strong>Entry rules</strong>: for each plot, you can choose Public, Friends only, or Private. You can lock chests, house doors and factory entrances</li>
+<li><strong>Inviting and bringing friends</strong>: invite friends to your house and spend time together (the main goal of this game)</li>
+</ul>
+<p class="note">The "Property tax" section in the Player Guide describes the game as it is now. It will go away when this change comes in.</p>
+</section>
+
+<section id="furniture">
+<h2>Furniture that does things</h2>
+<p><span class="tag">⑤</span><span class="tag">#18</span></p>
+<figure class="shot"><img src="img/roadmap/furniture.jpg" alt="Concept image of furniture" loading="lazy"><figcaption>Concept image: a room with a light, a lockable chest and a door that opens and closes</figcaption></figure>
+<ul>
+<li>Build in "function parts" made by the team (lights, doors that open and close, seats, lockable containers, signs, sounds, and more), and connect them with simple wiring (for example, a switch turns on a light)</li>
+<li>In the game, combine boards, posts, shapes, colors and materials to make furniture. Save it as a design and sell it</li>
+<li>Players cannot write their own code</li>
+</ul>
+</section>
+
+<section id="post">
+<h2>Post office and letters</h2>
+<p><span class="tag">⑥</span><span class="tag">#19, #29</span></p>
+<figure class="shot"><img src="img/roadmap/post_office.jpg" alt="Concept image of a post office" loading="lazy"><figcaption>Concept image: the post office in town</figcaption></figure>
+<ul>
+<li>Turn today's "Send to the team" into a building in town (the post office). Every town will have a post office, an official shop and a bank</li>
+<li>After that, let players write letters to other players too (after checking Roblox's text filter and its age-based chat rules)</li>
+</ul>
+</section>
+
+<section id="townland">
+<h2>Town plots and apartments</h2>
+<p><span class="tag">⑦</span><span class="tag">#20, #58</span></p>
+<figure class="shot"><img src="img/roadmap/danchi.jpg" alt="Concept image of an apartment block" loading="lazy"><figcaption>Concept image: an apartment block in town</figcaption></figure>
+<ul>
+<li>Make a town plan and sell town plots (shops, squares, roads and gates are not for sale)</li>
+<li>Sell apartments in the apartment block: you can buy an apartment and live there without buying land. You can place furniture inside (but you cannot build walls or floors). An apartment also counts toward the number of plots you can own</li>
+</ul>
+</section>
+
+<section id="shops">
+<h2>Official shops and bank</h2>
+<p><span class="tag">⑧</span><span class="tag">#21, #61</span></p>
+<figure class="shot"><img src="img/roadmap/town_shops.jpg" alt="Concept image of shops" loading="lazy"><figcaption>Concept image: a street with a gym, a hair salon, a clothing shop and a bank</figcaption></figure>
+<ul>
+<li>Gym (the 8-head-tall body, bought with a Game Pass), hair salon (hairstyles), clothing shop (clothes), real estate office (land sale board)</li>
+<li>Bank: buy Rivets with Robux</li>
+<li>Official shops will only sell what new players need. They will buy everything else at a low clearance price. Players trade items with each other</li>
+</ul>
+</section>
+
+<section id="trade">
+<h2>Trading between players and NPC vendors</h2>
+<p><span class="tag">⑨</span><span class="tag">#22</span></p>
+<figure class="shot"><img src="img/roadmap/trade.jpg" alt="Concept image of trading" loading="lazy"><figcaption>Concept image: trading at a market stall, and an NPC vendor</figcaption></figure>
+<ul>
+<li>Trading: the game holds both sides' items first and then swaps them, so no one can take the items and leave without giving theirs. A record is kept too</li>
+<li>NPC vendors: hire one and place it in town or in the field. It sells for you while you are away</li>
+<li>In some countries and at some ages, trading paid items is not allowed, so we follow Roblox's rules (PolicyService)</li>
+</ul>
+</section>
+
+<section id="book">
+<h2>Copying scrolls, item encyclopedia, empty bottles</h2>
+<p><span class="tag">⑩</span><span class="tag">#23</span></p>
+<ul>
+<li>Copy magic scrolls at a copying desk</li>
+<li>"First time crafted!" and an item encyclopedia (it fills up with the things you find)</li>
+<li>Empty bottles. Finishing touches inside the mountain, and for the trees, rocks and grass outside</li>
+</ul>
+</section>
+
+<section id="moving">
+<h2>Packing up your whole house (moving)</h2>
+<p><span class="tag">⑪</span><span class="tag">#24</span></p>
+<figure class="shot"><img src="img/roadmap/moving.jpg" alt="Concept image of moving" loading="lazy"><figcaption>Concept image: packing a whole house into your inventory</figcaption></figure>
+<p>You will be able to pack your whole house into your inventory and move to another plot. We will decide what happens to filled containers, machines and cables before we build it.</p>
+</section>
+
+<section id="play">
+<h2>More to do</h2>
+<p><span class="tag">⑫</span><span class="tag">#25, #64, #65, #62, #67, #60, #37, #30</span></p>
+<h3>Rebuilding fishing (#64)</h3>
+<figure class="shot"><img src="img/roadmap/fishing.jpg" alt="Concept image of fishing" loading="lazy"><figcaption>Concept image: fishing with a bamboo pole</figcaption></figure>
+<p>With a bamboo pole (no reel), you cast, lure, hook and reel in. You can only reach as far as the pole and line. It will work on PC, phone and gamepad.</p>
+<h3>More bamboo (#65)</h3>
+<figure class="shot"><img src="img/roadmap/bamboo.jpg" alt="Concept image of a bamboo forest" loading="lazy"><figcaption>Concept image: a bamboo forest in spring with bamboo shoots</figcaption></figure>
+<p>Bamboo shoots in spring, and bamboo building materials.</p>
+<h3>Cooking and fullness (#62, #67)</h3>
+<figure class="shot"><img src="img/roadmap/cooking.jpg" alt="Concept image of cooking" loading="lazy"><figcaption>Concept image: cooking with cookware and fire</figcaption></figure>
+<ul>
+<li>A fullness bar under HP. At 0, you walk slower and cannot run</li>
+<li>To cook, you need cookware (pot, camping mess tin, frying pan) and fire (campfire, induction heater). The food is made inside the cookware. Put it on a plate or in an empty bottle to carry it</li>
+<li>Add dishes like ketchup, mayonnaise and oyakodon</li>
+</ul>
+<h3>Accessories (#60)</h3>
+<figure class="shot"><img src="img/roadmap/accessories.jpg" alt="Concept image of accessories" loading="lazy"><figcaption>Concept image: a ring and a necklace</figcaption></figure>
+<p>Rings, necklaces and more. They will be a specialty of the mining town. We will decide their effects and how to make them before we build them.</p>
+<h3>Log house on the summit (#37)</h3>
+<figure class="shot"><img src="img/roadmap/log_house.jpg" alt="Concept image of a log house" loading="lazy"><figcaption>Concept image: a log house with terraces on the first and second floors</figcaption></figure>
+<p>The mountain hut on the summit will get bigger, with a door that opens and closes, chairs you can sit on, and terraces on the first and second floors.</p>
+<h3>Other</h3>
+<ul>
+<li>More seasonal finds (#30), more kinds of monsters and gathering, new tools and repairs (#25)</li>
+<li>Movement and sounds for the cage in the shaft (#31)</li>
+</ul>
+</section>
+
+<section id="ride">
+<h2>Vehicles and carrying</h2>
+<p><span class="tag">#53, #54, #55</span></p>
+<figure class="shot"><img src="img/roadmap/wagon.jpg" alt="Concept image of a horse wagon" loading="lazy"><figcaption>Concept image: a wagon pulled by two horses</figcaption></figure>
+<ul>
+<li>Horse wagon: pulled by 2 horses, holds lots of cargo. Seats 2 (only friends in the back). Its fuel is carrots</li>
+<li>Big bag: wear it in the bag slot to get more inventory slots</li>
+<li>Decide how to get horses and hoverbikes (crafting or a shop, and the price)</li>
+</ul>
+</section>
+
+<section id="ops">
+<h2>Tools for the team</h2>
+<p><span class="tag">#66, #35</span></p>
+<ul>
+<li>Sending out the AI GM: each time an alert goes off, an AI starts up and handles it. Penalties usually come only after a person approves them (see the "GM Manual" for details)</li>
+<li>GM commands /give (give items) and /teleport toplayer (jump to a player)</li>
+</ul>
+</section>
+
+<section id="launch">
+<h2>Must-do before launch</h2>
+<ul>
+<li>Keep activity records outside the game (Google Cloud). Events are kept under pseudonyms for 10 years, and the table that links them to people is kept for 2 years after their last play. Chat is not recorded (#1–#6)</li>
+<li>When someone asks for deletion, delete all of that person's data (#26)</li>
+<li>Rewrite the Terms of Use and the Privacy Policy, and have an expert check the legal side (players under 13 play too) (#5)</li>
+<li>Move the game to a group (#27)</li>
+<li>Set up income through Robux: unlocking the 8-head-tall avatar (Game Pass) and selling Rivets. No sales methods that pressure children</li>
+<li>The map, towns and villages, the look of the mine tunnels, character movements, and tools and items in 3D (the items above)</li>
+</ul>
+</section>
+
+<section id="dropped">
+<h2>Dropped and on hold</h2>
+<h3>Dropped</h3>
+<ul>
+<li>Property tax, shop spaces for rent in town, renting and selling buildings, the model house area (Decision 0122)</li>
+<li>Selling building designs as real estate (replaced by selling land with everything on it)</li>
+<li>Crafting skills, districts, tall buildings, elevators, builders and contracts, the tavern and the square (Decision 0075)</li>
+</ul>
+<h3>On hold (#28)</h3>
+<ul>
+<li>Importing 3D models for buildings and furniture (after checking whether other people's models can be loaded inside the game)</li>
+<li>Selling hairstyles and clothes as Roblox UGC and trying them on in shops (first, open the shops with items made by the team)</li>
+<li>Achievement badges, a golf course, arrows and fire magic carried by the wind</li>
+</ul>
+</section>
+</main>
+</div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

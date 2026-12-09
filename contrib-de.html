@@ -8,29 +8,32 @@
 <link rel="stylesheet" href="css/member.css">
 
 </head>
-<body class="doc-contrib">
+<body class="doc-contrib" data-doc="contrib" data-lang="de" data-bodies="ja,de,en">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>HOMECRAFT – Mitmachen</h1><p class="tagline">Wie du als Contributor und GM ins Team kommst und mit Claude entwickelst</p></div></div>
-    <nav class="doc-links"><a href="index.html">Alle Dokumente</a> · <a href="contrib-ja.html">日本語版</a> · <a href="pdf/contrib-de.pdf">PDF (zum Ausdrucken)</a></nav>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="contrib_t">HOMECRAFT – Mitmachen</h1><p data-ui="contrib_s" class="tagline">Wie du als Contributor und GM ins Team kommst und mit Claude entwickelst</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">Alle Dokumente</a></nav>
+    <label class="lang"><span data-ui="language">Sprache</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
 </header>
+<p id="lang-note" class="lang-note" hidden></p>
 
 <section class="cover">
   <div class="cover-logo">H</div>
-  <h1>HOMECRAFT – Mitmachen</h1>
-  <p class="cover-sub">Wie du als Contributor und GM ins Team kommst und mit Claude entwickelst</p>
-  <p class="cover-for">Für Contributors und GMs (Stand 2026-12-07)</p>
+  <h1 data-ui="contrib_t">HOMECRAFT – Mitmachen</h1>
+  <p data-ui="contrib_s" class="cover-sub">Wie du als Contributor und GM ins Team kommst und mit Claude entwickelst</p>
+  <p class="cover-for" data-ui="for_contrib" data-date="2026-12-09">Für Contributors und GMs (Stand 2026-12-09)</p>
   <dl class="cover-urls">
-    <dt>HTML-Version (im Browser lesen)</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-de.html">https://keeponbeat.github.io/homecraft-docs/contrib-de.html</a></dd>
-    <dt>Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+    <dt data-ui="html">Link zu diesem Dokument</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-de.html">https://keeponbeat.github.io/homecraft-docs/contrib-de.html</a></dd>
+    <dt data-ui="repo">Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
   </dl>
-  <p class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
+  <p data-ui="wip" class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2>Inhalt</h2><ol><li><a href="#s1">Ins Team kommen</a></li><li><a href="#s2">Was du brauchst</a></li><li><a href="#s3">Wo du arbeitest (Studio)</a></li><li><a href="#s4">So arbeitest du mit Claude</a></li><li><a href="#s5">Dokumente, die Claude benutzt</a></li><li><a href="#s6">So stellst du einen Pull Request</a></li><li><a href="#s7">GM-Aufgaben</a></li><li><a href="#s8">Bilder und 3D erzeugen (mit Grafikkarte)</a></li></ol></nav>
-  <main id="content"><p class="web-note">Quelle: <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.de.md">CONTRIBUTING.de.md</a> (Übersetzung; maßgeblich ist die japanische Fassung <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>)</p><p>Diese Anleitung ist für alle, die HOMECRAFT (Roblox) zusammen mit Murakami entwickeln. Die japanische Fassung ist <code>CONTRIBUTING.md</code> (sie ist maßgeblich). Lesefreundliche Fassungen (HTML und PDF) gibt es unter <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a>.</p>
-<p>Was das Spiel ist, steht im „Spielüberblick“, was als Nächstes kommt in der „Roadmap“ und die GM-Aufgaben im „GM-Handbuch“ (alles auf der Seite oben). Hier geht es darum, <strong>wie du ins Team kommst</strong> und <strong>wie du zusammen mit Claude entwickelst</strong>.</p>
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Inhalt</h2><ol><li><a href="#s1">Ins Team kommen</a></li><li><a href="#s2">Was du brauchst</a></li><li><a href="#s3">Wo du arbeitest (Studio)</a></li><li><a href="#s4">So arbeitest du mit Claude</a></li><li><a href="#s5">Dokumente, die Claude benutzt</a></li><li><a href="#s6">So stellst du einen Pull Request</a></li><li><a href="#s7">GM-Aufgaben</a></li><li><a href="#s8">Bilder und 3D erzeugen (mit Grafikkarte)</a></li></ol></nav>
+  <main id="content" lang="de"><p class="web-note">Quelle: <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.de.md">CONTRIBUTING.de.md</a> (Übersetzung; maßgeblich ist die japanische Fassung <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>)</p><p class="note"><strong>Wie man spielt, steht in der „<a href="https://keeponbeat.github.io/homecraft-docs/playguide/">HOMECRAFT-Spielanleitung</a>“</strong> (13 Sprachen, mit Bildschirmfotos aus dem Spiel). Lies sie zuerst, um das Spiel kennenzulernen.</p>
+<p>Diese Anleitung ist für alle, die HOMECRAFT (Roblox) zusammen mit Murakami entwickeln. Die japanische Fassung ist <code>CONTRIBUTING.md</code> (sie ist maßgeblich). Die englische Fassung ist <code>CONTRIBUTING.en.md</code>. Lesefreundliche Fassungen (HTML) gibt es unter <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a>.</p>
+<p>Was das Spiel ist, steht in der „Spielanleitung“, was als Nächstes kommt in der „Roadmap“ und die GM-Aufgaben im „GM-Handbuch“ (alles auf der Seite oben). Hier geht es darum, <strong>wie du ins Team kommst</strong> und <strong>wie du zusammen mit Claude entwickelst</strong>.</p>
 <section id="s1">
 <h2>1. Ins Team kommen</h2>
 <ol><li>
@@ -159,7 +162,7 @@ Bilder und 3D lassen sich nicht mergen. Bearbeitet nicht zu zweit dieselbe Datei
 </section>
 <section id="s5">
 <h2>5. Dokumente, die Claude benutzt</h2>
-<div class="table-wrap"><table><thead><tr><th>Dokument</th><th>Inhalt</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>Die verbindlichen Regeln: Aufbau, Arbeitsregeln, Regeln für Ereignisse, Regeln je Arbeitsart</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>Aktueller Stand und offene Punkte (Gesamtübersicht). Nur Murakamis Claude ändert sie</td></tr><tr><td><code>docs/notes/&lt;Art&gt;.md</code></td><td>Stand und offene Punkte je Arbeitsart (direction, modeling, motion, debug, ui, map)</td></tr><tr><td><code>docs/decisions/</code></td><td>Getroffene Entscheidungen (nummeriert, ab 0050)</td></tr><tr><td><code>src/</code></td><td>Quelle des Codes (gleiche Struktur wie in Rojo)</td></tr><tr><td><code>tests/</code></td><td>Tests (<code>&lt;Name&gt;.test.luau</code>)</td></tr><tr><td><code>web/</code></td><td>Webseite für Spieler. Daraus entsteht auch das Spielanleitung-Fenster</td></tr><tr><td><code>docs/member/</code></td><td>Unterlagen für Testspieler, GMs und Contributors (Quelle für HTML und PDF)</td></tr><tr><td>Issues (GitHub)</td><td>Liste der Aufgaben und Fehler. Reihenfolge nach Entscheidung 0123</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Dokument</th><th>Inhalt</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>Die verbindlichen Regeln: Aufbau, Arbeitsregeln, Regeln für Ereignisse, Regeln je Arbeitsart</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>Aktueller Stand und offene Punkte (Gesamtübersicht). Nur Murakamis Claude ändert sie</td></tr><tr><td><code>docs/notes/&lt;Art&gt;.md</code></td><td>Stand und offene Punkte je Arbeitsart (direction, modeling, motion, debug, ui, map)</td></tr><tr><td><code>docs/decisions/</code></td><td>Getroffene Entscheidungen (nummeriert, ab 0050)</td></tr><tr><td><code>src/</code></td><td>Quelle des Codes (gleiche Struktur wie in Rojo)</td></tr><tr><td><code>tests/</code></td><td>Tests (<code>&lt;Name&gt;.test.luau</code>)</td></tr><tr><td><code>web/</code></td><td>Webseite für Spieler. Daraus entsteht auch das Spielanleitung-Fenster</td></tr><tr><td><code>docs/member/</code></td><td>Unterlagen für Testspieler, GMs und Contributors (Quelle für die HTML-Seiten)</td></tr><tr><td>Issues (GitHub)</td><td>Liste der Aufgaben und Fehler. Reihenfolge nach Entscheidung 0123</td></tr></tbody></table></div>
 </section>
 <section id="s6">
 <h2>6. So stellst du einen Pull Request</h2>
@@ -186,5 +189,7 @@ Murakami prüft und mergt → es kommt ins Testspiel → Murakami und die GMs pr
 <p>Gib Claude <code>docs/contributing/comfyui-setup.md</code>, dann richtet Claude ComfyUI ein. Danach kann Claude mit den Skripten in <code>tools/comfyui/</code> Bilder per Sprache bearbeiten (Qwen-Image-Edit) und aus einem Bild ein 3D-Modell machen (TRELLIS.2). Hassaku XL und MiniMax H3 werden nicht benutzt.</p>
 </section></main>
 </div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
