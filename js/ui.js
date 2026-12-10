@@ -31,7 +31,8 @@ window.HC_UI = {
   "tab_landmarks": "ランドマーク",
   "tab_fieldparts": "フィールドパーツ",
   "theme": "テーマ",
-  "theme_all": "すべて"
+  "theme_all": "すべて",
+  "tab_dungeons": "ダンジョン"
  },
  "en": {
   "langName": "English",
@@ -63,7 +64,8 @@ window.HC_UI = {
   "tab_landmarks": "Landmarks",
   "tab_fieldparts": "Field parts",
   "theme": "Theme",
-  "theme_all": "All"
+  "theme_all": "All",
+  "tab_dungeons": "Dungeons"
  },
  "es": {
   "langName": "Español",
@@ -95,7 +97,8 @@ window.HC_UI = {
   "tab_landmarks": "Lugares emblemáticos",
   "tab_fieldparts": "Piezas de campo",
   "theme": "Tema",
-  "theme_all": "Todos"
+  "theme_all": "Todos",
+  "tab_dungeons": "Mazmorras"
  },
  "pt": {
   "langName": "Português",
@@ -127,7 +130,8 @@ window.HC_UI = {
   "tab_landmarks": "Pontos marcantes",
   "tab_fieldparts": "Peças de campo",
   "theme": "Tema",
-  "theme_all": "Todos"
+  "theme_all": "Todos",
+  "tab_dungeons": "Masmorras"
  },
  "id": {
   "langName": "Bahasa Indonesia",
@@ -159,7 +163,8 @@ window.HC_UI = {
   "tab_landmarks": "Landmark",
   "tab_fieldparts": "Bagian lapangan",
   "theme": "Tema",
-  "theme_all": "Semua"
+  "theme_all": "Semua",
+  "tab_dungeons": "Dungeon"
  },
  "fr": {
   "langName": "Français",
@@ -191,7 +196,8 @@ window.HC_UI = {
   "tab_landmarks": "Monuments",
   "tab_fieldparts": "Éléments de terrain",
   "theme": "Thème",
-  "theme_all": "Tous"
+  "theme_all": "Tous",
+  "tab_dungeons": "Donjons"
  },
  "de": {
   "langName": "Deutsch",
@@ -223,7 +229,8 @@ window.HC_UI = {
   "tab_landmarks": "Sehenswürdigkeiten",
   "tab_fieldparts": "Feldteile",
   "theme": "Thema",
-  "theme_all": "Alle"
+  "theme_all": "Alle",
+  "tab_dungeons": "Dungeons"
  },
  "ru": {
   "langName": "Русский",
@@ -255,7 +262,8 @@ window.HC_UI = {
   "tab_landmarks": "Достопримечательности",
   "tab_fieldparts": "Полевые части",
   "theme": "Тема",
-  "theme_all": "Все"
+  "theme_all": "Все",
+  "tab_dungeons": "Подземелья"
  },
  "ko": {
   "langName": "한국어",
@@ -287,7 +295,8 @@ window.HC_UI = {
   "tab_landmarks": "랜드마크",
   "tab_fieldparts": "필드 파츠",
   "theme": "테마",
-  "theme_all": "전체"
+  "theme_all": "전체",
+  "tab_dungeons": "던전"
  },
  "th": {
   "langName": "ไทย",
@@ -319,7 +328,8 @@ window.HC_UI = {
   "tab_landmarks": "สถานที่สำคัญ",
   "tab_fieldparts": "ชิ้นส่วนภาคสนาม",
   "theme": "ธีม",
-  "theme_all": "ทั้งหมด"
+  "theme_all": "ทั้งหมด",
+  "tab_dungeons": "ดันเจียน"
  },
  "vi": {
   "langName": "Tiếng Việt",
@@ -351,7 +361,8 @@ window.HC_UI = {
   "tab_landmarks": "Danh thắng",
   "tab_fieldparts": "Mảnh địa hình",
   "theme": "Chủ đề",
-  "theme_all": "Tất cả"
+  "theme_all": "Tất cả",
+  "tab_dungeons": "Hầm ngục"
  },
  "zh-Hans": {
   "langName": "简体中文",
@@ -383,7 +394,8 @@ window.HC_UI = {
   "tab_landmarks": "名胜",
   "tab_fieldparts": "野外部件",
   "theme": "主题",
-  "theme_all": "全部"
+  "theme_all": "全部",
+  "tab_dungeons": "地下城"
  },
  "zh-Hant": {
   "langName": "繁體中文",
@@ -415,6 +427,7 @@ window.HC_UI = {
   "tab_landmarks": "名勝",
   "tab_fieldparts": "野外部件",
   "theme": "主題",
-  "theme_all": "全部"
+  "theme_all": "全部",
+  "tab_dungeons": "地下城"
  }
 };
