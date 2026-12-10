@@ -310,7 +310,7 @@ window.WC_I18N.vi = {
 				"Đèn pin chế tạo ở Bàn chế tạo bằng cách xếp Thủy tinh, Máy phát mini, Thỏi sắt, Thỏi sắt thành một hàng ngang (đầu là thấu kính). Đèn đội đầu chế tạo ở Bàn chế tạo: hàng trên đặt Cao su, Thỏi sắt, Thủy tinh, giữa hàng dưới đặt Máy phát mini.",
 				"Đèn pin cầm ở một tay, còn đèn đội đầu đeo trên đầu (ô Mũ giáp). Cả hai chạy bằng gel slime, nạp vào bằng [Nạp thêm] trong phần mô tả của món đồ ở cửa sổ túi đồ. Gel chỉ hao khi đèn đang bật, 1 gel dùng được 1 giờ trong game (5 phút ngoài đời). Hết gel thì đèn tắt.",
 				"Dùng (nhấp đúp, phím số, hoặc chạm hai lần trên điện thoại): nếu chưa trang bị, đèn pin sẽ được cầm ở tay đang trống (tay trái nếu cả hai tay đều bận), còn đèn đội đầu được đeo lên đầu. Chỉ trang bị thì đèn chưa bật. Dùng khi đang trang bị sẽ chuyển bật/tắt (món ở ô trang bị cũng có thể nhấp đúp hoặc nhấn [Bật] / [Tắt] trong phần mô tả). Muốn tháo ra, hãy cầm món khác hoặc tháo trong cửa sổ trang bị.",
-				"Khi bật, đèn chiếu sáng phía trước và người chơi khác cũng thấy. Khi bật đèn pin, cánh tay cầm đèn duỗi ra phía trước và đèn sáng khi tay vào vị trí. Cánh tay hướng vào giữa màn hình nên ánh sáng lên xuống theo camera (trên cạn lẫn dưới nước; người khác cũng thấy đèn chỉ cùng hướng).",
+				"Khi bật, đèn chiếu sáng phía trước và người chơi khác cũng thấy. Khi bật đèn pin, cánh tay cầm đèn duỗi ra phía trước và đèn sáng khi tay vào vị trí. Cánh tay chỉ nghiêng lên xuống theo giữa màn hình nên ánh sáng lên xuống theo camera; còn trái phải thì vẫn chiếu theo hướng nhân vật đang nhìn (trên cạn lẫn dưới nước; người khác cũng thấy đèn chỉ cùng hướng).",
 			],
 		},
 		{
