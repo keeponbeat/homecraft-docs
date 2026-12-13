@@ -66,6 +66,13 @@ window.WC_DATA = {
 		{ id: "cotton", category: "material", color: "#fafaf8" },
 		{ id: "thread", category: "material", color: "#f0eee6" },
 		{ id: "cloth", category: "material", color: "#e1dccd" },
+		// 束・石油・プラスチック（決定 0161）。作り方は並べ方を問わないので文（背中の欄の段）に書く
+		{ id: "bamboo_strip", category: "material", color: "#c8b478" },
+		{ id: "bamboo_strip_bundle", category: "material", color: "#b4a064" },
+		{ id: "thread_bundle", category: "material", color: "#ebe6d7" },
+		{ id: "cloth_bundle", category: "material", color: "#d7d0bc" },
+		{ id: "crude_oil", category: "material", color: "#1e1a16" },
+		{ id: "plastic", category: "material", color: "#e6eef5" },
 		{ id: "hide", category: "material", color: "#966946" },
 		// 粘土・タイル・煉瓦（決定 0130 の 4 段目。窯は作らず炉で焼く）
 		{ id: "clay", category: "material", color: "#a08064" },
@@ -196,6 +203,7 @@ window.WC_DATA = {
 		{ id: "carrot_seed", category: "seed", color: "#c9a06a" },
 		{ id: "rice_seed", category: "seed", color: "#be9b50" }, // 籾（2026-11-27）
 		{ id: "tomato_seed", category: "seed", color: "#c8aa82" }, // トマトの種（決定 0149）
+		{ id: "cotton_seed", category: "seed", color: "#8c7a64" }, // 綿の種（決定 0161）
 		{ id: "acorn", category: "seed", color: "#825528" },
 		{ id: "walnut_nut", category: "seed", color: "#967346" },
 		{ id: "herb_seed", category: "seed", color: "#7ab450" },
@@ -282,9 +290,6 @@ window.WC_DATA = {
 		{ output: "stone_stairs_straight", amount: 1, station: "workbench", pattern: ["S..", "SS.", "SSS"] },
 		{ output: "stone_stairs_curve", amount: 1, station: "workbench", pattern: ["S...", "SS..", ".SS.", "..SS"] },
 		{ output: "retaining_wall", amount: 2, station: "workbench", pattern: ["SS", "SS", "SS"] },
-		{ output: "bag_medium", amount: 1, station: "workbench", pattern: ["WVW", "WRW"] },
-		{ output: "bag_large", amount: 1, station: "workbench", pattern: ["RBR", "RRR"] },
-		{ output: "bag_large", amount: 1, station: "workbench", pattern: ["RIR", "RRR"] },
 		{ output: "furnace", amount: 1, station: "workbench", pattern: ["SSS", "S.S", "SSS"] },
 		{ output: "wooden_sword", amount: 1, station: "workbench", pattern: ["W", "W", "T"] },
 		{ output: "wooden_bow", amount: 1, station: "workbench", pattern: [".TV", "T.V", ".TV"] },
@@ -405,6 +410,8 @@ window.WC_DATA = {
 		{ id: "carrot", item: "carrot", tool: "hand", amount: 3, regrowSeconds: 240, oneSwing: true }, // 畑で育てたニンジン（2026-11-09）
 		{ id: "rice_plant", item: "rice_sheaf", tool: "blade", amount: 2, regrowSeconds: 300, oneSwing: true, best: 1 }, // 畑で籾から育てた稲（2026-11-27）
 		{ id: "tomato_plant", item: "tomato", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true, perennial: true }, // 畑のトマトの株（決定 0149）。E キーで摘む・株は残る
+		{ id: "cotton_plant", item: "cotton", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true }, // 畑の綿の株（決定 0161）。E キーで摘む
+		{ id: "oil_seep", item: "crude_oil", tool: "bottle", amount: 5, regrowSeconds: 300, oneSwing: true }, // 石油の湧き出し（決定 0161。谷あいの自然油田）。空き瓶を振る（瓶が 1 つ減る）
 		// 季節に採れる物（決定 0130）：その季節の間だけ生える
 		{ id: "dandelion", item: "dandelion", tool: "hand", amount: 2, regrowSeconds: 300, oneSwing: true },
 		{ id: "blister_beetle", item: "blister_beetle", tool: "net", amount: 1, regrowSeconds: 600, oneSwing: true }, // マメハンミョウ（7〜9 月の草原。2026-11-19 ツチハンミョウから変えた）
@@ -466,6 +473,7 @@ window.WC_DATA = {
 		{ id: "carrot_seed", grows: "carrot", seconds: 240, chance: 0.5 },
 		{ id: "rice_seed", grows: "rice_plant", seconds: 300, chance: 0.6 }, // 籾 → 稲（2026-11-27）。籾は 6 割で 1〜3 粒
 		{ id: "tomato_seed", grows: "tomato_plant", seconds: 300, chance: 0 }, // トマトの種 → 株（決定 0149）
+		{ id: "cotton_seed", grows: "cotton_plant", seconds: 300, chance: 0.5 }, // 綿の種 → 綿の株（決定 0161）
 		{ id: "cardoon_seed", grows: "cardoon_farm", seconds: 2592000, chance: 0 }, // 多年草：12 か月で株になり、毎年採れる（決定 0133）
 		{ id: "acorn", grows: "tree", seconds: 600, chance: 0 }, // どんぐりは楢の種（決定 0130）。秋に楢の木の下で拾う
 		{ id: "walnut_nut", grows: "walnut_tree", seconds: 1200, chance: 0 }, // くるみは胡桃の種
