@@ -7800,6 +7800,8 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 </li><li>
 種類：海食洞（海のトンネル）・柱状節理の岩
 </li><li>
+<strong>口の外（仮決定。2026-12-14 村上）</strong>：口の前の海に、六角の柱の頭が高さを変えて並ぶ石道（手本はジャイアンツ・コーズウェイ）。柱を跳んで渡ると、口の上の <strong>2 階テラス</strong>へ着き、そこに<strong>宝箱</strong>がある。満ち潮でも跳んで行ける（かなり難しい）。引き潮のときは、1 階の口へは浜から楽に入れる
+</li><li>
 <strong>潮の満ち引き</strong>の仕組みと組で使う。いまのゲームには潮の満ち引きがないので、置く前に、潮をゲームに入れるかを決める（下の「気をつけること」）
 </li></ul>
 <h3>1. 場所の特徴</h3>
@@ -7826,7 +7828,9 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 </li><li>
 借りる仕組み：<strong>溶岩が冷えて六角の柱に割れた岩・岬の付け根を波が掘ったトンネル・満ち潮の水面の上の折れた柱の道・引き潮のときだけ砂の床を歩いて反対側の入り江へ抜けられる・中のこだま</strong>。名前・形は写さない
 </li><li>
-出典：<a href="https://en.wikipedia.org/wiki/Sea_cave">https://en.wikipedia.org/wiki/Sea_cave</a> ・ <a href="https://en.wikipedia.org/wiki/Merlin%27s_Cave">https://en.wikipedia.org/wiki/Merlin%27s_Cave</a> ・ <a href="https://en.wikipedia.org/wiki/Fingal%27s_Cave">https://en.wikipedia.org/wiki/Fingal%27s_Cave</a> ・ <a href="https://en.wikipedia.org/wiki/Tide">https://en.wikipedia.org/wiki/Tide</a>
+ジャイアンツ・コーズウェイ（北アイルランド）：フィンガルの洞くつと同じ溶岩でできた、六角の柱の玄武岩がぎっしり並ぶ海岸。柱の頭が高さの違う段になって海の中へ続き、飛び石のように渡れる。口の外の柱の石道の手本（2026-12-14 村上「柱状節理の外側はアイルランドの巨人の石道も参考にしてね」）
+</li><li>
+出典：<a href="https://en.wikipedia.org/wiki/Giant%27s_Causeway">https://en.wikipedia.org/wiki/Giant%27s_Causeway</a> ・ <a href="https://en.wikipedia.org/wiki/Sea_cave">https://en.wikipedia.org/wiki/Sea_cave</a> ・ <a href="https://en.wikipedia.org/wiki/Merlin%27s_Cave">https://en.wikipedia.org/wiki/Merlin%27s_Cave</a> ・ <a href="https://en.wikipedia.org/wiki/Fingal%27s_Cave">https://en.wikipedia.org/wiki/Fingal%27s_Cave</a> ・ <a href="https://en.wikipedia.org/wiki/Tide">https://en.wikipedia.org/wiki/Tide</a>
 </li></ul>
 <h3>4. 成り立ち</h3>
 <ul><li>
@@ -7836,13 +7840,15 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 <ul><li>
 置ける所への要求：<strong>溶岩の岩の岬の付け根</strong>（両側に入り江・浜がある所）。岬の高さが 20 m 以上の岩の崖。F048 柱の崖の岬の付け根に置ける
 </li><li>
-用意できる立地：両側の口の前の小さな浜 2・トンネルの中ほどの少し広い部屋 1
+用意できる立地：両側の口の前の小さな浜 2・トンネルの中ほどの少し広い部屋 1・口の前の柱の石道 1・口の上の 2 階テラス 1（宝箱）
 </li></ul>
 <h3>6. 大きさと見え方</h3>
 <ul><li>
 長さ 70〜110 マス（80〜120 m。歩いて抜けるのに約 30 秒）・高さ 9〜18 マス（10〜20 m）・幅 5〜9 マス（6〜10 m）。中ほどの部屋は幅 13 マス（15 m）ほど
 </li><li>
 満ち潮のとき：床から 4〜5 m まで水に沈む（泳いでも通れるが、息の仕組み〔決定 0159〕で潜る所がある）
+</li><li>
+2 階テラス（仮）：口の上の、柱の頭が平らに並んだ高い段。柱の石道の高さと、柱と柱の間は、ゲームの跳びの高さと距離で決める（数字はコードを確かめてから書く）
 </li><li>
 どこから見つけられるか：入り江の浜や岬の上の道から、崖のふもとの黒いアーチ（130 m ほど先から）
 </li></ul>
@@ -7854,7 +7860,11 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 </li><li>
 床：ぬれた砂。潮だまり・海藻のついた岩・貝・小さなカニ
 </li><li>
-口：岬の崖のふもとのアーチ。外の浜とつながる
+口：岬の崖のふもとのアーチ。外の浜とつながる（引き潮のときは浜から楽に入れる）
+</li><li>
+外の柱の石道（仮決定）：口の前の海に、六角の柱の頭が高さを変えて並ぶ。満ち潮のときは水面から頭だけが出て、跳んで渡る道になる。間をあけ、足場を小さくして<strong>かなり難しく</strong>する。落ちたら海（泳いで浜へ戻る）
+</li><li>
+2 階テラス（仮決定）：口の上の高い段。柱の石道を跳んで渡った先。<strong>宝箱</strong>を置く
 </li><li>
 夜：夜光虫の潮だまりが青く光る（引き潮の夜）
 </li></ul>
@@ -7871,10 +7881,10 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 弱み：潮が満ちる前に抜けないと、水に追われる。中は逃げ場がない
 </li></ul>
 <h3>10. 遊びの案</h3>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>引き潮の近道</td><td>引き潮の時間だけ、歩いて岬の反対側へ抜ける。満ちてくる前に抜けきる。満ち始めると波の音が大きくなり、床の潮だまりがつながりだす（前ぶれを必ず出す）</td><td>新しい仕組みが要る（潮の満ち引き）</td></tr><tr><td>2</td><td>満ち潮の泳ぎ</td><td>満ち潮のときも、泳いで抜けられる。天井が水に沈む所は潜って抜ける</td><td>できる（泳ぎ・息。決定 0159・0160。潮がなければ、いつも満ちた形で置ける）</td></tr><tr><td>3</td><td>潮だまりの生き物</td><td>引き潮で残った潮だまりで、カニ・貝・ヒトデを手で取る</td><td>新しい仕組みが要る（潮だまりの採集）</td></tr><tr><td>4</td><td>こだま</td><td>中で声や音を出すと、こだまが返る</td><td>できる（音の響き）</td></tr><tr><td>7</td><td>柱の道</td><td>満ち潮でも、折れた柱の頭の段を渡って奥の部屋まで歩く。足もとはすべりやすい</td><td>できる（歩く・跳ぶ）</td></tr><tr><td>5</td><td>夜光虫の道</td><td>満月の夜の引き潮に、光る潮だまりと月の光の道</td><td>新しい仕組みが要る（潮と月の満ち欠け）</td></tr><tr><td>6</td><td>隠れた浜</td><td>反対側の入り江の奥に、陸からは行けない小さな浜。流れ着いた物がたまる</td><td>できる（落とし物・採集）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>引き潮の近道</td><td>引き潮の時間だけ、歩いて岬の反対側へ抜ける。満ちてくる前に抜けきる。満ち始めると波の音が大きくなり、床の潮だまりがつながりだす（前ぶれを必ず出す）</td><td>新しい仕組みが要る（潮の満ち引き）</td></tr><tr><td>2</td><td>満ち潮の泳ぎ</td><td>満ち潮のときも、泳いで抜けられる。天井が水に沈む所は潜って抜ける</td><td>できる（泳ぎ・息。決定 0159・0160。潮がなければ、いつも満ちた形で置ける）</td></tr><tr><td>3</td><td>潮だまりの生き物</td><td>引き潮で残った潮だまりで、カニ・貝・ヒトデを手で取る</td><td>新しい仕組みが要る（潮だまりの採集）</td></tr><tr><td>4</td><td>こだま</td><td>中で声や音を出すと、こだまが返る</td><td>できる（音の響き）</td></tr><tr><td>7</td><td>柱の道</td><td>満ち潮でも、折れた柱の頭の段を渡って奥の部屋まで歩く。足もとはすべりやすい</td><td>できる（歩く・跳ぶ）</td></tr><tr><td>8</td><td>柱跳び（仮決定）</td><td>口の前の海の柱の石道を、柱から柱へ跳んで 2 階テラスへ。満ち潮でも行ける。かなり難しい。落ちたら泳いで浜からやり直し</td><td>できる（跳ぶ・泳ぐ）</td></tr><tr><td>9</td><td>テラスの宝箱（仮決定）</td><td>2 階テラスの宝箱を開ける。中身の戻り方は未決（下）</td><td>新しい仕組みが要る（宝箱。修道院 P02 と同じ仕組みを使う）</td></tr><tr><td>10</td><td>引き潮の 1 階</td><td>引き潮のときは、浜から 1 階の口へ楽に入れる</td><td>新しい仕組みが要る（潮の満ち引き）</td></tr><tr><td>5</td><td>夜光虫の道</td><td>満月の夜の引き潮に、光る潮だまりと月の光の道</td><td>新しい仕組みが要る（潮と月の満ち欠け）</td></tr><tr><td>6</td><td>隠れた浜</td><td>反対側の入り江の奥に、陸からは行けない小さな浜。流れ着いた物がたまる</td><td>できる（落とし物・採集）</td></tr></tbody></table></div>
 <h3>11. 使い方の決まり</h3>
 <ul><li>
-買えない・埋められない・掘れない（運営の土地）。潮だまりの生き物は採集できる
+買えない・埋められない・掘れない（運営の土地）。潮だまりの生き物は採集できる。柱の石道とテラスの柱は壊せない
 </li></ul>
 <h3>12. 2D（雰囲気の絵）</h3>
 <div class="table-wrap"><table><thead><tr><th>近く</th><th>遠くから見つけたところ</th><th>夜</th></tr></thead><tbody><tr><td><img src="img/worlddb/field-parts/F045-near.jpg" alt="近く" loading="lazy"></td><td><img src="img/worlddb/field-parts/F045-far.jpg" alt="遠く" loading="lazy"></td><td><img src="img/worlddb/field-parts/F045-night.jpg" alt="夜" loading="lazy"></td></tr></tbody></table></div>
@@ -7904,7 +7914,7 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
   &quot;countsAsSight&quot;: true,
   &quot;type&quot;: &quot;basalt-sea-tunnel&quot;,
   &quot;needs&quot;: [&quot;basalt-cape-neck&quot;, &quot;coves-both-sides&quot;],
-  &quot;provides&quot;: [&quot;shortcut&quot;, &quot;hidden-beach&quot;, &quot;tide-pools&quot;, &quot;column-walkway&quot;],
+  &quot;provides&quot;: [&quot;shortcut&quot;, &quot;hidden-beach&quot;, &quot;tide-pools&quot;, &quot;column-walkway&quot;, &quot;column-stepping&quot;, &quot;terrace-chest&quot;],
   &quot;sizeCells&quot;: [90, 7],
   &quot;heightCells&quot;: 14,
   &quot;visibleFromM&quot;: 130
@@ -7917,9 +7927,20 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 </li><li>
 入れないなら：いつも満ちた形（泳いで潜って抜ける、#2）で置ける。遊びは泳ぎ・息だけになる
 </li></ul>
+</li><li>
+<strong>2026-12-14 の仮決定で、まだ決めていないこと</strong>（村上「とりあえずここまで仮決定なので書いておいて」）
+<ul><li>
+宝箱の中身：だれかが開けたら全員の分がなくなるか、1 人ごとに開けられるか。戻るまでの時間
+</li><li>
+テラスへの登り口：柱の石道だけにするか（1 階の中から登れると、難しい道を通る理由がなくなる。Claude の案）
+</li><li>
+柱と柱の間・高さ：ゲームの跳びの値を確かめてから決める。スマホ・ゲームパッドでも渡れる難しさにする
+</li><li>
+潮をゲームに入れるか（上）
+</li></ul>
 </li></ul>
 <h3>16. 承認の記録</h3>
-<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-12</td><td>足した</td><td>ピンとくるのは、川の消えた涸れ谷と、潮が引くと入れる海の洞くつと、養殖の筏の浮かぶ入り江くらいかなあ</td></tr><tr><td>2026-12-14</td><td>壁を六角の柱の岩（柱状節理）に直し、柱の道を足した。絵を描き直した</td><td>海岸の洞窟は柱状節理を設置したい。F045を柱の洞窟に直す</td></tr><tr><td>2026-12-14</td><td>承認（2D）</td><td>承認します</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-12</td><td>足した</td><td>ピンとくるのは、川の消えた涸れ谷と、潮が引くと入れる海の洞くつと、養殖の筏の浮かぶ入り江くらいかなあ</td></tr><tr><td>2026-12-14</td><td>壁を六角の柱の岩（柱状節理）に直し、柱の道を足した。絵を描き直した</td><td>海岸の洞窟は柱状節理を設置したい。F045を柱の洞窟に直す</td></tr><tr><td>2026-12-14</td><td>承認（2D）</td><td>承認します</td></tr><tr><td>2026-12-14</td><td>仮決定：口の外に柱の石道（手本 ジャイアンツ・コーズウェイ）、跳んで 2 階テラスへ、テラスに宝箱、引き潮は 1 階へ楽に入れる</td><td>柱状節理の外側はアイルランドの巨人の石道も参考にしてね。潮が満ちているときも、柱をジャンプで渡ることで、洞窟の２階テラス部分に到達できる。ただし結構難しくして…潮が引いたときは１階部分の入口に容易に到達できる。テラスには宝箱を置こう。とりあえずここまで仮決定なので書いておいて</td></tr></tbody></table></div>
 </section><section id="F046" class="fieldpart" data-theme="入り江|くつろぎの場">
 <h2>F046 養殖の筏の浮かぶ入り江</h2>
 <p class="note">型：<code>../../templates/field-part.md</code>。状態：<strong>2D</strong>（2026-12-12。村上の承認待ち。3D〔Houdini・Blender〕はまだ）</p>
@@ -8365,14 +8386,14 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 </li></ul>
 <h3>9. 戦略的な強み</h3>
 <ul><li>
-満ち潮のあいだは、泳ぐか舟でしか行けない（島にいる人は守られる）
+満ち潮のあいだは、泳ぐか舟でしか行けない（島にいる人は守られる）。島のまわりの海には<strong>かなり強いサメ</strong>がいる（仮決定）ので、満ち潮に泳いで渡るのは危ない
 </li><li>
 入り江の出入りを見渡せる
 </li><li>
-弱み：潮が満ちると帰れなくなる（泳げば帰れる。決定 0159・0160）
+弱み：潮が満ちると帰れなくなる（泳げば帰れるが、サメの海を越える。決定 0159・0160）
 </li></ul>
 <h3>10. 遊びの案</h3>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>引き潮の渡り</td><td>引き潮の時間だけ、砂の道を歩いて島へ渡る。満ちてくる前に戻る。満ち始めると砂の道のふちから水がしみ出す（前ぶれを必ず出す）</td><td>新しい仕組みが要る（潮の満ち引き）</td></tr><tr><td>2</td><td>泳いで渡る</td><td>満ち潮のときは泳いで島へ</td><td>できる（泳ぎ。潮がなければ、いつも満ちた形で置ける）</td></tr><tr><td>3</td><td>城跡の探検</td><td>崩れた館・塔の跡・井戸。崩れた階段を上って城壁の上へ</td><td>できる（登る・歩く）</td></tr><tr><td>4</td><td>城跡のピクニック</td><td>草の中庭で、フレンドとまったり</td><td>できる（座る）</td></tr><tr><td>5</td><td>砂の道の拾い物</td><td>引き潮の砂の道で、貝・流れ着いた物を拾う</td><td>新しい仕組みが要る（潮の満ち引き。潮がなければ浜の採集でできる）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>遊び</th><th>中身</th><th>今ある仕組みでできるか</th></tr></thead><tbody><tr><td>1</td><td>引き潮の渡り</td><td>引き潮の時間だけ、砂の道を歩いて島へ渡る。満ちてくる前に戻る。満ち始めると砂の道のふちから水がしみ出す（前ぶれを必ず出す）</td><td>新しい仕組みが要る（潮の満ち引き）</td></tr><tr><td>2</td><td>泳いで渡る</td><td>満ち潮のときは泳いで島へ。サメの海を越える</td><td>できる（泳ぎ。潮がなければ、いつも満ちた形で置ける）</td></tr><tr><td>6</td><td>サメの海（仮決定）</td><td>島のまわりの海に、かなり強いサメがいる。引き潮で砂の道が出ているときは安全に渡れ、満ち潮に泳いで渡るとサメに襲われる</td><td>新しい仕組みが要る（水の中を泳いで追う敵。出来事の決まり〔決定 0117〕の噛みつきの種類と出どころ）</td></tr><tr><td>3</td><td>城跡の探検</td><td>崩れた館・塔の跡・井戸。崩れた階段を上って城壁の上へ</td><td>できる（登る・歩く）</td></tr><tr><td>4</td><td>城跡のピクニック</td><td>草の中庭で、フレンドとまったり</td><td>できる（座る）</td></tr><tr><td>5</td><td>砂の道の拾い物</td><td>引き潮の砂の道で、貝・流れ着いた物を拾う</td><td>新しい仕組みが要る（潮の満ち引き。潮がなければ浜の採集でできる）</td></tr></tbody></table></div>
 <h3>11. 使い方の決まり</h3>
 <ul><li>
 買えない・埋められない・掘れない（運営の土地）。城跡の壁は壊せない
@@ -8403,7 +8424,7 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
   &quot;countsAsSight&quot;: true,
   &quot;type&quot;: &quot;tidal-castle-isle&quot;,
   &quot;needs&quot;: [&quot;cove-150m&quot;, &quot;islet-near-shore&quot;, &quot;shallows&quot;],
-  &quot;provides&quot;: [&quot;ruins&quot;, &quot;viewpoint&quot;, &quot;picnic&quot;, &quot;beachcombing&quot;],
+  &quot;provides&quot;: [&quot;ruins&quot;, &quot;viewpoint&quot;, &quot;picnic&quot;, &quot;beachcombing&quot;, &quot;shark-moat&quot;],
   &quot;sizeCells&quot;: [70, 70],
   &quot;heightCells&quot;: 26,
   &quot;visibleFromM&quot;: 300
@@ -8411,9 +8432,18 @@ Houdini の地形（トンネルと、天井のくぼみの空気の溜まり）
 <h3>気をつけること</h3>
 <ul><li>
 <strong>潮の満ち引きはまだゲームにない</strong>（F045 と同じ）。潮を入れないなら、砂の道はいつも水に沈んだ形（泳いで渡る）か、いつも出ている形で置く。どちらにするかは、潮を決めるときに F045 と一緒に決める
+</li><li>
+<strong>サメ（2026-12-14 の仮決定。村上「サメは道が現れる古城の方に配置する」）</strong>：島のまわりの海に、かなり強いサメを置く。まだ決めていないこと：
+<ul><li>
+サメのいる範囲：この入り江は海の街の郊外（T05）の段々の住宅が面しているので、入り江じゅうでなく、岸と島の間の砂の道が沈む水路（城の堀）だけにする（Claude の案）
+</li><li>
+前ぶれ：水面の背びれ・近づくと鳴る音（気づけないまま倒されないように。13 歳未満も遊ぶ）
+</li><li>
+潮を入れないなら、サメのいる形（いつも沈んだ道）かいない形（いつも出た道）のどちらか。サメを生かすなら潮を入れる前提
+</li></ul>
 </li></ul>
 <h3>16. 承認の記録</h3>
-<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-14</td><td>足した</td><td>海岸沿いにこのような廃墟も置きたい（ティオラム城、スコットランド）</td></tr><tr><td>2026-12-14</td><td>承認（2D）</td><td>承認します</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>段</th><th>村上のことば</th></tr></thead><tbody><tr><td>2026-12-14</td><td>足した</td><td>海岸沿いにこのような廃墟も置きたい（ティオラム城、スコットランド）</td></tr><tr><td>2026-12-14</td><td>承認（2D）</td><td>承認します</td></tr><tr><td>2026-12-14</td><td>仮決定：島のまわりの海にかなり強いサメ</td><td>ただし結構難しくして、海には結構強いサメを配置する。サメは道が現れる古城の方に配置する。とりあえずここまで仮決定なので書いておいて</td></tr></tbody></table></div>
 </section></div></main>
 </div>
 <script src="js/ui.js"></script>
