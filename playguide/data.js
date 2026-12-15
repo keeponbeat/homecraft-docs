@@ -94,8 +94,8 @@ window.WC_DATA = {
 		{ id: "stone_stairs_straight", category: "building", color: "#8c8c91" },
 		{ id: "stone_stairs_curve", category: "building", color: "#8c8c91" },
 		// かばん（#54）：背中の欄（マントと同じ欄）。extraSlots だけ持ち物の枠が増える
-		{ id: "bag_medium", category: "armor", slot: "back", defense: 0, extraSlots: 16, color: "#8c643c" },
-		{ id: "bag_large", category: "armor", slot: "back", defense: 0, extraSlots: 24, color: "#3c3c41" },
+		{ id: "bag_medium", category: "armor", slot: "back", defense: 0, extraSlots: 24, color: "#8c643c" },
+		{ id: "bag_large", category: "armor", slot: "back", defense: 0, extraSlots: 48, color: "#3c3c41" },
 		{ id: "house_small", category: "house", color: "#ebe1cd" },
 		{ id: "workbench", category: "station", fuel: 1, color: "#aa7d50" },
 		{ id: "furnace", category: "station", color: "#6e6964" },
