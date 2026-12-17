@@ -5,7 +5,7 @@ window.WC_DATA = {
 	powers: [1, 2, 3, 4],
 	startingMoney: 1000,
 	startingItems: { stick: 1 },
-	basicTools: ["stick", "stone_knife", "stone_axe", "stone_pickaxe", "compass", "shovel", "roller", "damper", "floodlight", "genno_map"],
+	basicTools: ["stick", "stone_knife", "stone_axe", "stone_pickaxe", "compass", "shovel", "roller", "damper", "scroll_fix_land", "floodlight", "genno_map"],
 	inventorySlots: 24,
 	gridSize: { hand: 2, workbench: 4 },
 	smeltSeconds: 10,
@@ -236,6 +236,7 @@ window.WC_DATA = {
 		{ id: "shovel", category: "tool", slot: "hand", durability: 300, gather: ["clay"], attack: { damage: 6, cooldown: 0.7, reach: 6 }, color: "#8a8a90" },
 		{ id: "roller", category: "tool", slot: "hand", durability: 300, attack: { damage: 5, cooldown: 0.8, reach: 6 }, color: "#8d8d93" },
 		{ id: "damper", category: "tool", slot: "hand", durability: 300, attack: { damage: 5, cooldown: 0.8, reach: 6 }, color: "#8d8d93" },
+		{ id: "scroll_fix_land", category: "scroll", color: "#d8c89a" }, // 手に持つが、攻撃がないので武器の表には出さない
 		{ id: "genno_map", category: "scroll", color: "#d8c49a" }, // ゲンノウ国の地図（決定 0145。運営の店で 300 リベット。ダブルクリック・M で全画面の地図）
 		// 乗り物（2026-11-09。いまはまだ手に入らない）
 		{ id: "horse", category: "mount", color: "#8a5a32" },
