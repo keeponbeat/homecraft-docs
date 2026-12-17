@@ -287,7 +287,7 @@ window.WC_DATA = {
 		{ output: "brick_wall_curved", amount: 1, station: "hand", pattern: ["J.", ".J"] }, // 曲がり壁（決定 0133）
 		{ output: "stone_wall_curved", amount: 1, station: "hand", pattern: ["S.", ".S"] },
 		{ output: "stone_pillar", amount: 2, station: "workbench", pattern: ["S", "S", "S"] },
-		{ output: "iron_pillar", amount: 2, station: "workbench", pattern: ["I", "I", "I"] },
+		{ output: "iron_pillar", amount: 1, station: "workbench", pattern: ["IIII", "IIII", "IIII", "IIII"] }, // 鉄の延べ棒 16 で 1 本（2026-12-17 村上）
 		{ output: "stone_stairs_straight", amount: 1, station: "workbench", pattern: ["S..", "SS.", "SSS"] },
 		{ output: "stone_stairs_curve", amount: 1, station: "workbench", pattern: ["S...", "SS..", ".SS.", "..SS"] },
 		{ output: "retaining_wall", amount: 2, station: "workbench", pattern: ["SS", "SS", "SS"] },
