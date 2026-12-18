@@ -145,8 +145,8 @@ window.WC_DATA = {
 		{ id: "sand", category: "material", color: "#e2cd96" },
 		{ id: "glass", category: "material", color: "#c8e6eb" },
 		{ id: "empty_bottle", category: "material", color: "#cde8ee" },
-		{ id: "seawater_bottle", category: "material", color: "#7fb9d6" }, // 海でくむ（決定 0164）。水入りの瓶と同じ見た目（名前で見分ける）
-		{ id: "water_bottle", category: "material", color: "#7fb9d6" }, // 川・湖・池でくむ（決定 0164） // ホタルの瓶の材料（ホタルは虫取り網で捕まえる。2026-11-18）
+		{ id: "seawater_bottle", category: "material", color: "#d6e6ee" }, // 「海水」。海でくむ（決定 0164）。「水」と同じ見た目（すき通った液体の瓶。名前で見分ける）
+		{ id: "water_bottle", category: "material", color: "#d6e6ee" }, // 「水」。川・湖・池でくむ（決定 0164） // ホタルの瓶の材料（ホタルは虫取り網で捕まえる。2026-11-18）
 		{ id: "firefly", category: "material", color: "#c8e65a" }, // 虫取り網で捕まえる（2026-11-18）
 		{ id: "firefly_jar", category: "material", color: "#d7ff78" }, // 空き瓶 1・ホタル 1 を手で（2026-11-18）
 		{ id: "wire", category: "material", color: "#aaaaaf" }, // 作業台で金属の延べ棒 1 つ → 5 本（2026-11-18）
