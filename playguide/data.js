@@ -417,8 +417,8 @@ window.WC_DATA = {
 		{ id: "cotton_plant", item: "cotton", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true }, // 畑の綿の株（決定 0161）。E キーで摘む
 		{ id: "oil_seep", item: "crude_oil", tool: "bottle", amount: 5, regrowSeconds: 300 }, // 石油の湧き出し（決定 0161。谷あいの自然油田）。空き瓶が持ち物にあれば E キー（瓶が 1 つ減る。決定 0164）
 		// 海水・水・砂（決定 0164）：資源の置き場所はなく、地形の材質で見分ける。1 回で 1 つ、尽きない
-		{ id: "seawater", item: "seawater_bottle", tool: "bottle", amount: 1, endless: true },
-		{ id: "fresh_water", item: "water_bottle", tool: "bottle", amount: 1, endless: true },
+		{ id: "seawater", item: "seawater_bottle", tool: "bottleHand", amount: 1, endless: true },
+		{ id: "fresh_water", item: "water_bottle", tool: "bottleHand", amount: 1, endless: true },
 		{ id: "beach_sand", item: "sand", tool: "digSand", amount: 1, endless: true },
 		// 季節に採れる物（決定 0130）：その季節の間だけ生える
 		{ id: "dandelion", item: "dandelion", tool: "hand", amount: 2, regrowSeconds: 300, oneSwing: true },
