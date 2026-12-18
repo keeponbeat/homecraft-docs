@@ -144,7 +144,9 @@ window.WC_DATA = {
 		{ id: "ice", category: "material", color: "#bee1f5" }, // 冬の池と湖の薄い氷を割る（決定 0130）
 		{ id: "sand", category: "material", color: "#e2cd96" },
 		{ id: "glass", category: "material", color: "#c8e6eb" },
-		{ id: "empty_bottle", category: "material", color: "#cde8ee" }, // ホタルの瓶の材料（ホタルは虫取り網で捕まえる。2026-11-18）
+		{ id: "empty_bottle", category: "material", color: "#cde8ee" },
+		{ id: "seawater_bottle", category: "material", color: "#7fb9d6" }, // 海でくむ（決定 0164）。水入りの瓶と同じ見た目（名前で見分ける）
+		{ id: "water_bottle", category: "material", color: "#7fb9d6" }, // 川・湖・池でくむ（決定 0164） // ホタルの瓶の材料（ホタルは虫取り網で捕まえる。2026-11-18）
 		{ id: "firefly", category: "material", color: "#c8e65a" }, // 虫取り網で捕まえる（2026-11-18）
 		{ id: "firefly_jar", category: "material", color: "#d7ff78" }, // 空き瓶 1・ホタル 1 を手で（2026-11-18）
 		{ id: "wire", category: "material", color: "#aaaaaf" }, // 作業台で金属の延べ棒 1 つ → 5 本（2026-11-18）
@@ -413,7 +415,11 @@ window.WC_DATA = {
 		{ id: "rice_plant", item: "rice_sheaf", tool: "blade", amount: 2, regrowSeconds: 300, oneSwing: true, best: 1 }, // 畑で籾から育てた稲（2026-11-27）
 		{ id: "tomato_plant", item: "tomato", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true, perennial: true }, // 畑のトマトの株（決定 0149）。E キーで摘む・株は残る
 		{ id: "cotton_plant", item: "cotton", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true }, // 畑の綿の株（決定 0161）。E キーで摘む
-		{ id: "oil_seep", item: "crude_oil", tool: "bottle", amount: 5, regrowSeconds: 300, oneSwing: true }, // 石油の湧き出し（決定 0161。谷あいの自然油田）。空き瓶を振る（瓶が 1 つ減る）
+		{ id: "oil_seep", item: "crude_oil", tool: "bottle", amount: 5, regrowSeconds: 300 }, // 石油の湧き出し（決定 0161。谷あいの自然油田）。空き瓶が持ち物にあれば E キー（瓶が 1 つ減る。決定 0164）
+		// 海水・水・砂（決定 0164）：資源の置き場所はなく、地形の材質で見分ける。1 回で 1 つ、尽きない
+		{ id: "seawater", item: "seawater_bottle", tool: "bottle", amount: 1, endless: true },
+		{ id: "fresh_water", item: "water_bottle", tool: "bottle", amount: 1, endless: true },
+		{ id: "beach_sand", item: "sand", tool: "digSand", amount: 1, endless: true },
 		// 季節に採れる物（決定 0130）：その季節の間だけ生える
 		{ id: "dandelion", item: "dandelion", tool: "hand", amount: 2, regrowSeconds: 300, oneSwing: true },
 		{ id: "blister_beetle", item: "blister_beetle", tool: "net", amount: 1, regrowSeconds: 600, oneSwing: true }, // マメハンミョウ（7〜9 月の草原。2026-11-19 ツチハンミョウから変えた）
@@ -432,7 +438,6 @@ window.WC_DATA = {
 		{ id: "pine_cones", item: "pine_cone", tool: "hand", amount: 3, regrowSeconds: 600, oneSwing: true },
 		{ id: "snow_drift", item: "snowball", tool: "hand", amount: 5, regrowSeconds: 120, oneSwing: true },
 		{ id: "fireflies", item: "firefly", tool: "net", amount: 2, regrowSeconds: 600, oneSwing: true }, // 夏の夜の池と湖の岸。虫取り網で（2026-11-18）
-		{ id: "sand_patch", item: "sand", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true }, // 浜の砂だまり（1 年中）
 		{ id: "pebbles", item: "stone", tool: "hand", amount: 2, regrowSeconds: 300, oneSwing: true }, // 川岸の小石（1 年中。決定 0133）
 		{ id: "cardoon", item: "artichoke", items: ["artichoke", "cardoon", "cardoon_seed"], tool: "hand", amount: 2, regrowSeconds: 900, oneSwing: true }, // 野生のチョウセンアザミの株（5〜10 月）
 		{ id: "clay", item: "clay", tool: "clay", amount: 5, regrowSeconds: 600 }, // 粘土の採れる所（東の町のまわり・川岸・池の岸。シャベル）

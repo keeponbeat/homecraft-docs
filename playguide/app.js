@@ -110,7 +110,7 @@
 					if (r.bare) tool += paren(U.bareHandsToo);
 					if (r.oneSwing) tool += paren(U.oneSwing);
 					if (r.fell) tool += paren(U.orAxeFell);
-					return [T.resources[r.id], chip(r.item), tool, r.best ? T.powerNames[r.best] : U.none, r.yield ? r.yield[0] + "〜" + r.yield[1] : r.amountRange ? r.amountRange[0] + "〜" + r.amountRange[1] : r.amount, minutes(r.regrowSeconds)]; // 倒す木は、倒れたときに出る丸太の数の幅（決定 0130）。湧く数に幅があればその幅（朽ち木の虫・ゴムの木の樹液）
+					return [T.resources[r.id], chip(r.item), tool, r.best ? T.powerNames[r.best] : U.none, r.yield ? r.yield[0] + "〜" + r.yield[1] : r.amountRange ? r.amountRange[0] + "〜" + r.amountRange[1] : r.amount, r.endless ? U.endless : minutes(r.regrowSeconds)]; // 倒す木は、倒れたときに出る丸太の数の幅（決定 0130）。湧く数に幅があればその幅（朽ち木の虫・ゴムの木の樹液）
 				}), [4]);
 			},
 			recipes: function () {
