@@ -30,6 +30,7 @@ window.HC_UI = {
   "tab_towns": "街",
   "tab_landmarks": "ランドマーク",
   "tab_fieldparts": "フィールドパーツ",
+  "tab_architecture": "建築",
   "theme": "テーマ",
   "theme_all": "すべて",
   "tab_dungeons": "ダンジョン"
@@ -63,6 +64,7 @@ window.HC_UI = {
   "tab_towns": "Towns",
   "tab_landmarks": "Landmarks",
   "tab_fieldparts": "Field parts",
+  "tab_architecture": "Architecture",
   "theme": "Theme",
   "theme_all": "All",
   "tab_dungeons": "Dungeons"
@@ -96,6 +98,7 @@ window.HC_UI = {
   "tab_towns": "Ciudades",
   "tab_landmarks": "Lugares emblemáticos",
   "tab_fieldparts": "Piezas de campo",
+  "tab_architecture": "Arquitectura",
   "theme": "Tema",
   "theme_all": "Todos",
   "tab_dungeons": "Mazmorras"
@@ -129,6 +132,7 @@ window.HC_UI = {
   "tab_towns": "Cidades",
   "tab_landmarks": "Pontos marcantes",
   "tab_fieldparts": "Peças de campo",
+  "tab_architecture": "Arquitetura",
   "theme": "Tema",
   "theme_all": "Todos",
   "tab_dungeons": "Masmorras"
@@ -162,6 +166,7 @@ window.HC_UI = {
   "tab_towns": "Kota",
   "tab_landmarks": "Landmark",
   "tab_fieldparts": "Bagian lapangan",
+  "tab_architecture": "Arsitektur",
   "theme": "Tema",
   "theme_all": "Semua",
   "tab_dungeons": "Dungeon"
@@ -195,6 +200,7 @@ window.HC_UI = {
   "tab_towns": "Villes",
   "tab_landmarks": "Monuments",
   "tab_fieldparts": "Éléments de terrain",
+  "tab_architecture": "Architecture",
   "theme": "Thème",
   "theme_all": "Tous",
   "tab_dungeons": "Donjons"
@@ -228,6 +234,7 @@ window.HC_UI = {
   "tab_towns": "Städte",
   "tab_landmarks": "Sehenswürdigkeiten",
   "tab_fieldparts": "Feldteile",
+  "tab_architecture": "Bauwerke",
   "theme": "Thema",
   "theme_all": "Alle",
   "tab_dungeons": "Dungeons"
@@ -261,6 +268,7 @@ window.HC_UI = {
   "tab_towns": "Города",
   "tab_landmarks": "Достопримечательности",
   "tab_fieldparts": "Полевые части",
+  "tab_architecture": "Архитектура",
   "theme": "Тема",
   "theme_all": "Все",
   "tab_dungeons": "Подземелья"
@@ -294,6 +302,7 @@ window.HC_UI = {
   "tab_towns": "도시",
   "tab_landmarks": "랜드마크",
   "tab_fieldparts": "필드 파츠",
+  "tab_architecture": "건축",
   "theme": "테마",
   "theme_all": "전체",
   "tab_dungeons": "던전"
@@ -327,6 +336,7 @@ window.HC_UI = {
   "tab_towns": "เมือง",
   "tab_landmarks": "สถานที่สำคัญ",
   "tab_fieldparts": "ชิ้นส่วนภาคสนาม",
+  "tab_architecture": "สถาปัตยกรรม",
   "theme": "ธีม",
   "theme_all": "ทั้งหมด",
   "tab_dungeons": "ดันเจียน"
@@ -360,6 +370,7 @@ window.HC_UI = {
   "tab_towns": "Thị trấn",
   "tab_landmarks": "Danh thắng",
   "tab_fieldparts": "Mảnh địa hình",
+  "tab_architecture": "Kiến trúc",
   "theme": "Chủ đề",
   "theme_all": "Tất cả",
   "tab_dungeons": "Hầm ngục"
@@ -393,6 +404,7 @@ window.HC_UI = {
   "tab_towns": "城镇",
   "tab_landmarks": "名胜",
   "tab_fieldparts": "野外部件",
+  "tab_architecture": "建筑",
   "theme": "主题",
   "theme_all": "全部",
   "tab_dungeons": "地下城"
@@ -426,6 +438,7 @@ window.HC_UI = {
   "tab_towns": "城鎮",
   "tab_landmarks": "名勝",
   "tab_fieldparts": "野外部件",
+  "tab_architecture": "建築",
   "theme": "主題",
   "theme_all": "全部",
   "tab_dungeons": "地下城"
