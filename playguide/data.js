@@ -397,7 +397,7 @@ window.WC_DATA = {
 		{ id: "cherry_tree", item: "cherry_log", tool: "axe", amount: 1, yield: [1, 2], effort: 3, regrowSeconds: 450, best: 3, bare: true },
 		{ id: "walnut_tree", item: "walnut_log", tool: "axe", amount: 1, yield: [1, 2], effort: 4, regrowSeconds: 600, best: 4, bare: true },
 		{ id: "bamboo", item: "bamboo", tool: "axe", amount: 1, regrowSeconds: 240, best: 2 }, // 竹林の竹（1 本ずつ。切ると切り株、4 分で生え直す。2026-11-23）
-		{ id: "rubber_tree", item: "sap", tool: "knife", amount: 10, amountRange: [8, 12], regrowSeconds: 400, best: 1, fell: { tool: "axe", item: "rubber_log", effort: 2, yield: [1, 3] } }, // 決定 0082
+		{ id: "rubber_tree", item: "sap", tool: "knifeBottle", amount: 10, amountRange: [8, 12], regrowSeconds: 400, best: 1, fell: { tool: "axe", item: "rubber_log", effort: 2, yield: [1, 3] } }, // 決定 0082
 		{ id: "rock", item: "stone", tool: "pickaxe", amount: 5, regrowSeconds: 300, best: 3 }, // 岩・石炭・銅・錫は青銅（2026-11-11 村上「石対石は適正ではない」）
 		{ id: "coal", item: "coal", tool: "pickaxe", amount: 4, regrowSeconds: 600, best: 3 }, // 2026-11-05
 		{ id: "copper", item: "copper_ore", tool: "pickaxe", amount: 3, regrowSeconds: 600, best: 3 },
