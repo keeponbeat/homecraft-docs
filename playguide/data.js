@@ -53,7 +53,7 @@ window.WC_DATA = {
 		{ id: "dye_pink", category: "material", color: "#f0a0b9" },
 		{ id: "dye_purple", category: "material", color: "#96285a" },
 		{ id: "dye_red", category: "material", color: "#c81e23" },
-		{ id: "dye_blue", category: "material", color: "#3c64c8" }, // 藍の葉（決定 0133）
+		{ id: "dye_blue", category: "material", color: "#3c64c8" }, // タデアイの葉（決定 0133）
 		{ id: "dye_beige", category: "material", color: "#d2bea0" }, // チョウセンアザミの花
 		{ id: "wallpaper", category: "building", color: "#f5f2e8" },
 		{ id: "wallpaper_yellow", category: "building", color: "#f0dc8c" },
@@ -126,7 +126,7 @@ window.WC_DATA = {
 		{ id: "dandelion", category: "material", color: "#f5d728" }, // 花は染料の色ごと（決定 0133）
 		{ id: "safflower", category: "material", color: "#f08c28" },
 		{ id: "dayflower", category: "material", color: "#3c6ee6" },
-		{ id: "indigo_leaf", category: "material", color: "#326e3c" }, // 藍の葉（青の染料）
+		{ id: "indigo_leaf", category: "material", color: "#326e3c" }, // タデアイの葉（青の染料。2026-12-21 に藍の葉から改名）
 		{ id: "artichoke", category: "material", color: "#82a564" }, // チョウセンアザミ（多年草。決定 0133）
 		{ id: "cardoon", category: "material", color: "#965adc" },
 		{ id: "cardoon_seed", category: "seed", color: "#967850" },
