@@ -175,6 +175,13 @@ window.WC_DATA = {
 		{ id: "catfish", category: "material", color: "#505046" },
 		{ id: "smelt", category: "material", color: "#becdd7" },
 		{ id: "pufferfish", category: "material", color: "#c8b478" },
+		// 秘薬（決定 0169）：植物 4 種は摘む、ナマズのヒゲとフグの肝はすり鉢で
+		{ id: "chili", category: "material", color: "#e12d19" },
+		{ id: "poison_mushroom", category: "material", color: "#7d3caa" },
+		{ id: "dandelion_fluff", category: "material", color: "#f5f5f0" },
+		{ id: "night_cereus", category: "material", color: "#faf5e1" },
+		{ id: "catfish_whisker", category: "material", color: "#46443e" },
+		{ id: "puffer_liver", category: "material", color: "#e1aa82" },
 		// 木の斧・木のつるはしはなくした（2026-11-11 村上。木の刃で木は伐れず、岩も掘れない）
 		// 弓矢（決定 0132）：木の弓は引いて射る（手に持った攻撃は弱い）。矢は持ち物から使う
 		{ id: "wooden_bow", category: "weapon", slot: "hand", durability: 120, attack: { damage: 2, cooldown: 0.8, reach: 4 }, fuel: 1, color: "#8c5f37" },
@@ -414,6 +421,10 @@ window.WC_DATA = {
 		{ id: "grass", item: "grass", tool: "blade", amount: 1, regrowSeconds: 300, best: 1, oneSwing: true }, // 草原（決定 0080）：1 マスで 1 つ、目の前の横 3 マス
 		{ id: "herb", item: "herb", tool: "hand", amount: 2, regrowSeconds: 180, oneSwing: true },
 		{ id: "mushroom", item: "mushroom", tool: "hand", amount: 2, regrowSeconds: 180, oneSwing: true },
+		{ id: "chili", item: "chili", tool: "hand", amount: 2, regrowSeconds: 180, oneSwing: true }, // 秘薬の植物（決定 0169）。薬草・キノコの近く
+		{ id: "poison_mushroom", item: "poison_mushroom", tool: "hand", amount: 2, regrowSeconds: 180, oneSwing: true },
+		{ id: "dandelion_fluff", item: "dandelion_fluff", tool: "hand", amount: 3, regrowSeconds: 180, oneSwing: true },
+		{ id: "night_cereus", item: "night_cereus", tool: "hand", amount: 1, regrowSeconds: 300, oneSwing: true }, // 夜（19〜5 時）だけ
 		{ id: "deadwood", item: "red_longhorn", items: ["red_longhorn", "stag_beetle", "beetle"], tool: "net", amount: 2, amountRange: [1, 2], regrowSeconds: 240, oneSwing: true }, // 春〜夏だけ（決定 0133）。1 本には 1 種類だけが 1〜2 匹。カブトムシは 6〜8 月。網以外で叩くと逃げる（2026-11-19）
 		{ id: "pond", item: "crucian_carp", items: ["crucian_carp", "carp", "catfish"], tool: "rod", amount: 10, regrowSeconds: 300 }, // ナマズは夜
 		{ id: "sea", item: "pufferfish", tool: "rod", amount: 8, regrowSeconds: 400 }, // 海の釣り場（南の浜の沖。決定 0133）
@@ -450,7 +461,7 @@ window.WC_DATA = {
 		{ id: "pond_ice", item: "ice", tool: "pickaxe", amount: 1, regrowSeconds: 600, best: 2 }, // 冬の池と湖の薄い氷。割ると穴があく
 		{ id: "ice_hole", item: "smelt", tool: "rod", amount: 3, regrowSeconds: 600 }, // 氷の穴（10 分で凍り直す）
 	],
-	// 魔法（決定 0065）。秘薬の作り方と使う量はスクロールにだけ書いてあるので、ここには載せない
+	// 魔法（決定 0065）。どの秘薬をいくつ使うかはスクロールに書いてあるので、ここには載せない
 	spells: [
 		{ id: "heal", range: 30, cooldown: 1.5 },
 		{ id: "fire", range: 40, cooldown: 1.5 },
