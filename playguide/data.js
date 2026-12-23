@@ -31,11 +31,13 @@ window.WC_DATA = {
 		{ id: "copper_ore", category: "material", color: "#c8783c" },
 		{ id: "tin_ore", category: "material", color: "#b9c3cc" },
 		{ id: "iron_ore", category: "material", color: "#965040" },
+		{ id: "silver_ore", category: "material", color: "#e1ebff" }, // 決定 0167
 		{ id: "gold_ore", category: "material", color: "#f5c83c" },
 		{ id: "copper", category: "material", color: "#d9824a" },
 		{ id: "tin", category: "material", color: "#d4dce3" },
 		{ id: "bronze", category: "material", color: "#cd8c46" },
 		{ id: "iron_ingot", category: "material", color: "#a5aab4" },
+		{ id: "silver", category: "material", color: "#e1ebff" },
 		{ id: "gold", category: "material", color: "#f5c83c" },
 		{ id: "charcoal", category: "material", fuel: 8, color: "#3a3a3e" },
 		{ id: "coal", category: "material", fuel: 8, color: "#1c1c1e" }, // 鉱山の石炭の鉱床（2026-11-05）
@@ -371,6 +373,7 @@ window.WC_DATA = {
 		{ output: "brick", amount: 1, inputs: { clay: 1 } },
 		{ output: "iron_ingot", amount: 1, inputs: { iron_ore: 1 } },
 		{ output: "gold", amount: 1, inputs: { gold_ore: 1 } },
+		{ output: "silver", amount: 1, inputs: { silver_ore: 1 } }, // 決定 0167
 		{ output: "copper", amount: 1, inputs: { copper_ore: 1 } },
 		{ output: "tin", amount: 1, inputs: { tin_ore: 1 } },
 		{ output: "charcoal", amount: 1, inputs: { wood: 1 } },
@@ -404,6 +407,7 @@ window.WC_DATA = {
 		{ id: "tin", item: "tin_ore", tool: "pickaxe", amount: 3, regrowSeconds: 600, best: 3 },
 		{ id: "iron", item: "iron_ore", tool: "pickaxe", amount: 3, regrowSeconds: 900, best: 4 },
 		{ id: "quartz", item: "quartz", tool: "pickaxe", amount: 3, regrowSeconds: 900, best: 3 },
+		{ id: "silver", item: "silver_ore", tool: "pickaxe", amount: 2, regrowSeconds: 1500, best: 4 }, // 決定 0167
 		{ id: "gold", item: "gold_ore", tool: "pickaxe", amount: 2, regrowSeconds: 1800, best: 4 },
 		{ id: "grass", item: "grass", tool: "blade", amount: 1, regrowSeconds: 300, best: 1, oneSwing: true }, // 草原（決定 0080）：1 マスで 1 つ、目の前の横 3 マス
 		{ id: "herb", item: "herb", tool: "hand", amount: 2, regrowSeconds: 180, oneSwing: true },
