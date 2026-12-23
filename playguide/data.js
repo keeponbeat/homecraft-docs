@@ -174,7 +174,7 @@ window.WC_DATA = {
 		{ id: "carp", category: "material", color: "#c8783c" },
 		{ id: "catfish", category: "material", color: "#505046" },
 		{ id: "smelt", category: "material", color: "#becdd7" },
-		{ id: "pufferfish", category: "material", color: "#c8b478" },
+		{ id: "horse_mackerel", category: "material", color: "#7896a5" },
 		// 秘薬（決定 0169）：植物 5 種は摘む、ナマズのヒゲはすり鉢で
 		{ id: "chili", category: "material", color: "#e12d19" },
 		{ id: "poison_mushroom", category: "material", color: "#7d3caa" },
@@ -361,7 +361,7 @@ window.WC_DATA = {
 		{ output: "iron_helmet", amount: 1, station: "workbench", pattern: ["III", "I.I"] },
 		{ output: "iron_shield", amount: 1, station: "workbench", pattern: ["II", "II"] },
 		{ output: "large_iron_shield", amount: 1, station: "workbench", pattern: ["III", "III", ".I."] },
-		{ output: "land_glasses", amount: 1, station: "workbench", pattern: [".A..", "AQA.", ".AQA", "..A."] },
+		{ output: "land_glasses", amount: 1, station: "workbench", pattern: [".B..", "BQB.", ".BQB", "..B."] },
 		{ output: "compass", amount: 1, station: "workbench", pattern: [".I.", "ICI", ".I."] },
 		{ output: "watch", amount: 1, station: "workbench", pattern: [".A.", "RZR", ".I."] },
 		// CPU（["QAQ", ".X."]）はスマートウォッチとともに保留（2026-11-21 村上）
@@ -428,7 +428,7 @@ window.WC_DATA = {
 		{ id: "sansho_berry", item: "sansho_berry", tool: "hand", amount: 2, regrowSeconds: 180, oneSwing: true }, // 2026-12-24
 		{ id: "deadwood", item: "red_longhorn", items: ["red_longhorn", "stag_beetle", "beetle"], tool: "net", amount: 2, amountRange: [1, 2], regrowSeconds: 240, oneSwing: true }, // 春〜夏だけ（決定 0133）。1 本には 1 種類だけが 1〜2 匹。カブトムシは 6〜8 月。網以外で叩くと逃げる（2026-11-19）
 		{ id: "pond", item: "crucian_carp", items: ["crucian_carp", "carp", "catfish"], tool: "rod", amount: 10, regrowSeconds: 300 }, // ナマズは夜
-		{ id: "sea", item: "pufferfish", tool: "rod", amount: 8, regrowSeconds: 400 }, // 海の釣り場（南の浜の沖。決定 0133）
+		{ id: "sea", item: "horse_mackerel", tool: "rod", amount: 8, regrowSeconds: 400 }, // 海の釣り場（南の浜の沖。決定 0133）
 		{ id: "carrot", item: "carrot", tool: "hand", amount: 3, regrowSeconds: 240, oneSwing: true }, // 畑で育てたニンジン（2026-11-09）
 		{ id: "rice_plant", item: "rice_sheaf", tool: "blade", amount: 2, regrowSeconds: 300, oneSwing: true, best: 1 }, // 畑で籾から育てた稲（2026-11-27）
 		{ id: "tomato_plant", item: "tomato", tool: "hand", amount: 3, regrowSeconds: 300, oneSwing: true, perennial: true }, // 畑のトマトの株（決定 0149）。E キーで摘む・株は残る
