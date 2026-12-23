@@ -106,7 +106,7 @@ window.WC_I18N.ko = {
 		bronze_axe: "청동 도끼", bronze_pickaxe: "청동 곡괭이", bronze_sword: "청동 검",
 		axe: "철 도끼", pickaxe: "철 곡괭이", knife: "철 나이프", iron_sword: "철 검",
 		wooden_shield: "나무 방패", bronze_helmet: "청동 투구", bronze_shield: "청동 방패",
-		iron_helmet: "철 투구", iron_shield: "작은 철 방패", large_iron_shield: "큰 철 방패", iron_armor_top: "철 갑옷 (상의)", iron_armor_bottom: "철 갑옷 (하의)", iron_boots: "철 장화", land_glasses: "땅의 스마트 안경", compass: "나침반", watch: "아날로그 손목시계", smartwatch: "스마트워치", flashlight: "손전등", headlight: "헤드랜턴", cpu: "CPU", mini_generator: "미니 발전기",
+		iron_helmet: "철 투구", iron_shield: "작은 철 방패", large_iron_shield: "큰 철 방패", iron_armor_top: "철 갑옷 (상의)", iron_armor_bottom: "철 갑옷 (하의)", iron_boots: "철 장화", iron_gauntlets: "철 건틀릿", land_glasses: "땅의 스마트 안경", compass: "나침반", watch: "아날로그 손목시계", smartwatch: "스마트워치", flashlight: "손전등", headlight: "헤드랜턴", cpu: "CPU", mini_generator: "미니 발전기",
 		cedar_log: "삼나무 통나무", pine_log: "소나무 통나무", birch_log: "자작나무 통나무", cherry_log: "벚나무 통나무", walnut_log: "호두나무 통나무",
 		cedar_sapling: "삼나무 묘목", pine_sapling: "소나무 묘목", birch_sapling: "자작나무 묘목", cherry_sapling: "벚나무 묘목", walnut_sapling: "호두나무 묘목",
 		carrot: "당근", carrot_seed: "당근 씨앗", rice_seed: "볍씨", rice_sheaf: "볏단", rice: "쌀", cooked_rice: "밥", raw_egg: "날달걀", boiled_egg: "삶은 달걀", egg_rice: "달걀밥", tomato_seed: "토마토 씨앗", tomato: "토마토", omurice: "오므라이스", horse: "말", hover_bike: "호버 바이크",
@@ -295,6 +295,7 @@ window.WC_I18N.ko = {
 			body: [
 				"I 키를 누르면 소지품과 장비 창이 열려요 (왼쪽은 소지품, 오른쪽은 사람 모양의 장비 칸이에요. 장비 쪽은 닫을 수 있어요). 아이템에 마우스를 올리면 설명이 나와요. 소지품의 아이템을 더블클릭하면 맞는 칸에 장착하고, 장비 칸으로 드래그해도 그 칸에 장착해요. 장비 칸을 더블클릭하거나 소지품으로 드래그하면 해제해요. 스마트폰에서는 물건을 탭하면 설명이 나오고, 두 번 탭은 더블클릭과 같습니다. 설명 창의 버튼([마시기] [먹기] [열기] [착용])으로도 쓸 수 있습니다.",
 				"받는 피해 = 공격력 − 방어력 합계 (최소 1). 방어구는 공격을 받을 때마다 내구도가 1씩 줄어요.",
+				"팔 칸에는 철 건틀릿을 착용해요(작업대: 철 주괴 4개. 방어력 2, 내구도 300). 팔 칸은 하나로 양팔을 모두 덮으므로 하나면 충분해요. 착용한 모습은 아직 보이지 않아요.",
 				"착용한 아이템은 소지품 창에는 나오지 않고 장비 칸에만 나와요. 장비 칸은 소지품과 따로라서, 착용한 아이템은 소지품 24칸을 차지하지 않아요. 대신 벗을 때는 소지품에 빈칸이 필요해요.",
 				"등 칸에는 망토나 가방 중 하나만 착용합니다. 가방을 착용하면 인벤토리 칸이 늘어납니다: 등바구니 +24(작업대: 대나무 살 묶음 5와 덩굴 10. 덩굴 대신 실 10도 가능), 배낭 +48(작업대: 천 묶음 1, 실 묶음 3, 플라스틱 10). 둘 다 운영 상점에서 팔지 않으므로 재료를 모아 직접 만듭니다. 작업대는 한 칸에 하나만 놓을 수 있어서 많이 쓰는 재료는 먼저 묶습니다: 대나무 1개 → 대나무 살 5개, 대나무 살 10개 → 대나무 살 묶음, 실 10개 → 실 묶음, 천 5장 → 천 묶음(모두 작업대, 배치는 상관없음). 가방을 벗으면 칸이 줄어들기 때문에 인벤토리가 넘칠 때는 벗을 수 없습니다.",
 			],

@@ -267,6 +267,7 @@ window.WC_DATA = {
 		{ id: "iron_armor_top", category: "armor", slot: "armor_top", defense: 5, durability: 300, achievement: "iron", color: "#a5aab4" },
 		{ id: "iron_armor_bottom", category: "armor", slot: "armor_bottom", defense: 4, durability: 300, achievement: "iron", color: "#a5aab4" },
 		{ id: "iron_boots", category: "armor", slot: "boots", defense: 2, durability: 300, achievement: "iron", color: "#a5aab4" },
+		{ id: "iron_gauntlets", category: "armor", slot: "armor_arm", defense: 2, durability: 300, achievement: "iron", color: "#a5aab4" }, // 決定 0168
 		{ id: "land_glasses", category: "armor", slot: "helmet", defense: 0, color: "#5aff8c" },
 		{ id: "compass", category: "armor", slot: "wrist", defense: 0, color: "#c4a052" },
 		// 腕時計・スマートウォッチ・明かり（決定 0143）。スマートウォッチ・懐中電灯・ヘッドライトはまだ手に入らない（作っている）
@@ -363,6 +364,7 @@ window.WC_DATA = {
 		{ output: "iron_armor_top", amount: 1, station: "workbench", pattern: ["I.I", "III", "III"] },
 		{ output: "iron_armor_bottom", amount: 1, station: "workbench", pattern: ["III", "I.I", "I.I"] },
 		{ output: "iron_boots", amount: 1, station: "workbench", pattern: ["I.I", "I.I"] },
+		{ output: "iron_gauntlets", amount: 1, station: "workbench", pattern: ["I..I", "I..I"] }, // 決定 0168（並べ方は仮）
 		{ output: "empty_bottle", amount: 3, station: "workbench", pattern: ["Z.Z", ".Z."] }, // ガラス 3 つで空き瓶 3 本（決定 0130）
 	],
 	// 炉で焼く物（合わせ焼きは材料がそろっていれば先に焼く）

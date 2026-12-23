@@ -106,7 +106,7 @@ window.WC_I18N.ja = {
 		bronze_axe: "青銅の斧", bronze_pickaxe: "青銅のつるはし", bronze_sword: "青銅の剣",
 		axe: "鉄の斧", pickaxe: "鉄のつるはし", knife: "鉄のナイフ", iron_sword: "鉄の剣",
 		wooden_shield: "木の盾", bronze_helmet: "青銅の兜", bronze_shield: "青銅の盾",
-		iron_helmet: "鉄の兜", iron_shield: "スモールアイアンシールド", large_iron_shield: "ラージアイアンシールド", iron_armor_top: "鉄の鎧（上）", iron_armor_bottom: "鉄の鎧（下）", iron_boots: "鉄の靴", land_glasses: "土地のスマートグラス", compass: "コンパス", watch: "アナログ腕時計", smartwatch: "スマートウォッチ", flashlight: "懐中電灯", headlight: "ヘッドライト", cpu: "CPU", mini_generator: "ミニジェネレーター",
+		iron_helmet: "鉄の兜", iron_shield: "スモールアイアンシールド", large_iron_shield: "ラージアイアンシールド", iron_armor_top: "鉄の鎧（上）", iron_armor_bottom: "鉄の鎧（下）", iron_boots: "鉄の靴", iron_gauntlets: "鉄の籠手", land_glasses: "土地のスマートグラス", compass: "コンパス", watch: "アナログ腕時計", smartwatch: "スマートウォッチ", flashlight: "懐中電灯", headlight: "ヘッドライト", cpu: "CPU", mini_generator: "ミニジェネレーター",
 		cedar_log: "杉の丸太", pine_log: "松の丸太", birch_log: "白樺の丸太", cherry_log: "桜の丸太", walnut_log: "胡桃の丸太",
 		cedar_sapling: "杉の苗木", pine_sapling: "松の苗木", birch_sapling: "白樺の苗木", cherry_sapling: "桜の苗木", walnut_sapling: "胡桃の苗木",
 		carrot: "ニンジン", carrot_seed: "ニンジンの種", rice_seed: "籾", rice_sheaf: "稲束", rice: "米", cooked_rice: "ご飯", raw_egg: "生卵", boiled_egg: "ゆで卵", egg_rice: "卵かけご飯", tomato_seed: "トマトの種", tomato: "トマト", omurice: "オムライス", horse: "馬", hover_bike: "ホバーバイク",
@@ -296,6 +296,7 @@ window.WC_I18N.ja = {
 			body: [
 				"I キーで持ち物と装備の窓が開きます（左が持ち物、右が人の形の装備の欄。装備の部分は閉じられます）。物にマウスを重ねると説明が出ます。持ち物の物をダブルクリックすると合う欄に着け、装備の欄へドラッグしてもその欄に着けます。装備の欄をダブルクリックするか、持ち物へドラッグすると外します。スマホは物をタップすると説明が出て、ダブルタップはダブルクリックと同じです。説明の窓のボタン（［飲む］［食べる］［開く］［着ける］）でも使えます。",
 				"受けるダメージ ＝ 攻撃 − 防御の合計（少なくとも 1）。防具は攻撃を受けるたびに耐久が 1 減ります。",
+				"腕の欄には「鉄の籠手」を着けます（作業台：鉄の延べ棒 4 つ。防御 2・耐久 300）。腕の欄は 1 つで両腕分なので、籠手は 1 つで足ります。着けた見た目はまだありません。",
 				"着けている物は持ち物の窓には出ず、装備の欄にだけ出ます。装備の欄は持ち物の枠とは別なので、着けている物は持ち物の 24 枠を使いません。そのかわり、外すときは持ち物に空きが要ります。",
 				"背中の欄には、マントかかばんのどちらか 1 つを着けます。かばんを着けると持ち物の枠が増えます：背負子 ＋24（作業台：竹ひごの束 5 とつる 10。つるの代わりに糸 10 でもよい）、リュックサック ＋48（作業台：布の束 1・糸の束 3・プラスチック 10）。どちらも運営の店では売っていないので、材料を集めて作ります。作業台は 1 マスに 1 つなので、たくさん使う材料は束にまとめます：竹 1 本 → 竹ひご 5 本、竹ひご 10 本 → 竹ひごの束、糸 10 本 → 糸の束、布 5 枚 → 布の束（どれも作業台。並べ方は問いません）。かばんを外すと枠が減るので、持ち物があふれるときは外せません。",
 			],

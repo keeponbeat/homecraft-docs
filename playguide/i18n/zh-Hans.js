@@ -106,7 +106,7 @@ window.WC_I18N["zh-Hans"] = {
 		bronze_axe: "青铜斧", bronze_pickaxe: "青铜镐", bronze_sword: "青铜剑",
 		axe: "铁斧", pickaxe: "铁镐", knife: "铁刀", iron_sword: "铁剑",
 		wooden_shield: "木盾", bronze_helmet: "青铜头盔", bronze_shield: "青铜盾",
-		iron_helmet: "铁头盔", iron_shield: "小铁盾", large_iron_shield: "大铁盾", iron_armor_top: "铁铠甲（上身）", iron_armor_bottom: "铁铠甲（下身）", iron_boots: "铁靴", land_glasses: "土地智能眼镜", compass: "指南针", watch: "指针手表", smartwatch: "智能手表", flashlight: "手电筒", headlight: "头灯", cpu: "CPU", mini_generator: "迷你发电机",
+		iron_helmet: "铁头盔", iron_shield: "小铁盾", large_iron_shield: "大铁盾", iron_armor_top: "铁铠甲（上身）", iron_armor_bottom: "铁铠甲（下身）", iron_boots: "铁靴", iron_gauntlets: "铁护手", land_glasses: "土地智能眼镜", compass: "指南针", watch: "指针手表", smartwatch: "智能手表", flashlight: "手电筒", headlight: "头灯", cpu: "CPU", mini_generator: "迷你发电机",
 		cedar_log: "杉木原木", pine_log: "松木原木", birch_log: "白桦原木", cherry_log: "樱花木原木", walnut_log: "胡桃木原木",
 		cedar_sapling: "杉树苗", pine_sapling: "松树苗", birch_sapling: "白桦树苗", cherry_sapling: "樱花树苗", walnut_sapling: "胡桃树苗",
 		carrot: "胡萝卜", carrot_seed: "胡萝卜种子", rice_seed: "稻种", rice_sheaf: "稻捆", rice: "米", cooked_rice: "米饭", raw_egg: "生鸡蛋", boiled_egg: "水煮蛋", egg_rice: "鸡蛋拌饭", tomato_seed: "番茄种子", tomato: "番茄", omurice: "蛋包饭", horse: "马", hover_bike: "悬浮摩托",
@@ -295,6 +295,7 @@ window.WC_I18N["zh-Hans"] = {
 			body: [
 				"按 I 键打开背包和装备窗口（左边是背包，右边是人形上的装备栏；装备部分可以关闭）。鼠标移到物品上会显示说明。双击背包里的物品，会装进合适的装备栏；拖到装备栏上，也会装进那一栏。双击装备栏，或把物品拖回背包，即可卸下。在手机上，点一下物品会显示说明，点两下等于双击。也可以用说明窗口里的按钮（［喝］［吃］［打开］［装备］）来使用。",
 				"受到的伤害 ＝ 攻击 − 防御合计（最少 1）。每次被攻击，防具的耐久减 1。",
+				"手臂栏装备铁护手（工作台：铁锭 4 个。防御 2、耐久 300）。手臂栏只有一格，对应双臂，所以一件就够了。穿戴后的外观目前还没有。",
 				"穿戴中的物品只显示在装备栏里，不显示在背包里。装备栏和背包是分开的，所以穿戴中的物品不占用背包的 24 格。相应地，卸下物品时背包里需要有空格。",
 				"背部栏位只能装备披风或包中的一个。装备包可以增加背包格子：背篓 +24（工作台：竹篾捆 5 和藤蔓 10，也可以用线 10 代替藤蔓），双肩背包 +48（工作台：布捆 1、线束 3、塑料 10）。官方商店不卖这两样，需要收集材料自己制作。工作台每格只能放 1 个物品，所以用量大的材料要先捆起来：竹 1 根 → 竹篾 5 根，竹篾 10 根 → 竹篾捆，线 10 根 → 线束，布 5 块 → 布捆（都在工作台，摆放方式不限）。卸下包会减少格子，所以物品会溢出时无法卸下。",
 			],
