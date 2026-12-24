@@ -286,7 +286,7 @@ window.WC_DATA = {
 		{ id: "mini_generator", category: "material", color: "#c8aa82" },
 	],
 	// 作り方：pattern は上の行から 1 文字が枠 1 つ（"." は空き）。形はどこに置いてもよく、左右の裏返しもよい
-	key: { D: "thread", F: "feather", U: "aluminum", O: "clay", J: "brick", M: "lime", Z: "glass", W: "wood", S: "stone", T: "stick", V: "vine", G: "grass", B: "bronze", I: "iron_ingot", C: "copper", R: "rubber", Q: "quartz", Y: "crystal", H: "chest", L: "large_chest", A: "gold", N: "gel_tank", E: "power_generator", X: "wire", P: "mini_generator", K: "bamboo" },
+	key: { D: "thread", F: "feather", U: "aluminum", O: "clay", J: "brick", M: "lime", Z: "glass", W: "wood", S: "stone", T: "stick", V: "vine", G: "grass", B: "bronze", I: "iron_ingot", C: "copper", R: "rubber", Q: "quartz", Y: "crystal", H: "chest", L: "large_chest", A: "gold", N: "gel_tank", E: "power_generator", X: "wire", P: "mini_generator", K: "bamboo", p: "plastic" },
 	recipes: [
 		{ output: "stick", amount: 1, station: "hand", pattern: ["W"] },
 		{ output: "vine", amount: 1, station: "hand", pattern: ["GG", "G."] },
@@ -308,8 +308,8 @@ window.WC_DATA = {
 		{ output: "wooden_sword", amount: 1, station: "workbench", pattern: ["W", "W", "T"] },
 		{ output: "wooden_bow", amount: 1, station: "workbench", pattern: [".TV", "T.V", ".TV"] },
 		{ output: "wooden_bow", amount: 1, station: "workbench", pattern: [".TD", "T.D", ".TD"] },
-		{ output: "wooden_arrow", amount: 4, station: "workbench", pattern: ["T", "F"] },
-		{ output: "fishing_rod", amount: 1, station: "workbench", pattern: ["..K", ".KV", "K.V"] }, // 竹の延べ竿（竹 3 本とつる 2 本。2026-11-23）
+		{ output: "wooden_arrow", amount: 4, station: "workbench", pattern: ["I", "T", "F"] },
+		{ output: "fishing_rod", amount: 1, station: "workbench", pattern: ["..K", ".KV", "K.V", "..I"] }, // 竹の延べ竿（竹 3 本・つる 2 本・釣り針の鉄 1 つ。2026-12-24）
 		{ output: "wooden_hoe", amount: 1, station: "workbench", pattern: ["WW", ".T", ".T"] },
 		{ output: "stone_hoe", amount: 1, station: "workbench", pattern: ["SS", ".T", ".T"] },
 		{ output: "bronze_hoe", amount: 1, station: "workbench", pattern: ["BB", ".T", ".T"] },
@@ -361,7 +361,7 @@ window.WC_DATA = {
 		{ output: "iron_helmet", amount: 1, station: "workbench", pattern: ["III", "I.I"] },
 		{ output: "iron_shield", amount: 1, station: "workbench", pattern: ["II", "II"] },
 		{ output: "large_iron_shield", amount: 1, station: "workbench", pattern: ["III", "III", ".I."] },
-		{ output: "land_glasses", amount: 1, station: "workbench", pattern: [".B..", "BQB.", ".BQB", "..B."] },
+		{ output: "land_glasses", amount: 1, station: "workbench", pattern: ["pXXp", "ZPXZ"] },
 		{ output: "compass", amount: 1, station: "workbench", pattern: [".I.", "ICI", ".I."] },
 		{ output: "watch", amount: 1, station: "workbench", pattern: [".A.", "RZR", ".I."] },
 		// CPU（["QAQ", ".X."]）はスマートウォッチとともに保留（2026-11-21 村上）
