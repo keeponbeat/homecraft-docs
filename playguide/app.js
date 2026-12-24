@@ -219,7 +219,7 @@
 				box.appendChild(el("p", { class: "note", text: D.slots.map(function (s) { return T.slots[s]; }).join(" ・ ") }));
 				var armors = D.items.filter(function (it) { return it.category === "armor"; });
 				box.appendChild(table([U.item, U.slot, U.defense, U.durability], armors.map(function (it) {
-					return [chip(it.id), T.slots[it.slot], it.defense, it.durability];
+					return [chip(it.id), T.slots[it.slot], it.defense == null ? U.none : it.defense, it.durability];
 				}), [2, 3]));
 				return box;
 			},
