@@ -92,7 +92,7 @@ window.WC_DATA = {
 		// 石と煉瓦の新しい建材（決定 0133。置き方は 8 段目）
 		{ id: "brick_wall_curved", category: "building", color: "#af5037" },
 		{ id: "stone_wall_curved", category: "building", color: "#96948e" },
-		{ id: "stone_pillar", category: "building", color: "#8c8c91" },
+		{ id: "stone_pillar", category: "building", color: "#8c8c91" }, // 床・屋根を 1〜4 マス張り出せる（2026-12-24。決定 0163）
 		{ id: "iron_pillar", category: "building", color: "#c4462d" }, // 決定 0163：重量鉄骨の赤い柱。床・屋根を 6〜9 マス張り出せる
 		{ id: "stone_stairs_straight", category: "building", color: "#8c8c91" },
 		{ id: "stone_stairs_curve", category: "building", color: "#8c8c91" },
