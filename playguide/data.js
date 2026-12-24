@@ -93,7 +93,7 @@ window.WC_DATA = {
 		{ id: "brick_wall_curved", category: "building", color: "#af5037" },
 		{ id: "stone_wall_curved", category: "building", color: "#96948e" },
 		{ id: "stone_pillar", category: "building", color: "#8c8c91" },
-		{ id: "iron_pillar", category: "building", color: "#c4462d" }, // 決定 0163：重量鉄骨の赤い柱。床・屋根を 15〜30 マス張り出せる
+		{ id: "iron_pillar", category: "building", color: "#c4462d" }, // 決定 0163：重量鉄骨の赤い柱。床・屋根を 6〜9 マス張り出せる
 		{ id: "stone_stairs_straight", category: "building", color: "#8c8c91" },
 		{ id: "stone_stairs_curve", category: "building", color: "#8c8c91" },
 		// かばん（#54）：背中の欄（マントと同じ欄）。extraSlots だけ持ち物の枠が増える
