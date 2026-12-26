@@ -52,7 +52,7 @@
 </li><li>
 <strong>3D を作る</strong>：下の「3D の決まり」に従う。出す前に「点検」をする
 </li><li>
-<strong>見せる</strong>：前・横・後ろ・人と並べた絵とワイヤーフレーム、点検の結果をプルリクに貼り、.glb は自分のブランチの <code>assets/</code> にコミットする。→ <strong>村上の OK</strong>
+<strong>見せる</strong>：前・横・後ろ・人と並べた絵とワイヤーフレーム（下の 3D モデルビューアーの画面写真でよい）、点検の結果をプルリクに貼り、.glb は自分のブランチの <code>assets/</code> にコミットする。→ <strong>村上の OK</strong>
 </li><li>
 <strong>自分のプレイスで試す</strong>：［3D をインポート］で取り込み、手に持つ・置く・落とす・着けるなど、その種類の使い方を全部試して写真を撮る。終わったら自分のプレイスに保存する
 </li><li>
@@ -102,6 +102,7 @@ id は英小文字・数字・<code>_</code> だけ（例 <code>iron_sword</code
 <section id="s5">
 <h2>全部の種類に共通：見せる前の点検</h2>
 <p><code>python tools/assets/check_glb.py &lt;.glb の場所&gt;</code> で、三角形の数・内向きの面・メッシュの数が出ます（Python だけで動く）。残りは目で見ます。</p>
+<p><strong>3D モデルビューアー</strong>：<code>python tools/viewer/serve.py</code> でブラウザーに開きます。<code>assets/meshes/</code> の 3D が並び、ほかの .glb は画面に落とせば見られます（回す・ワイヤーフレーム・動き・音。使い方は <code>tools/viewer/README.md</code>）。</p>
 <ul><li>
 □ 三角形の数が上限の中
 </li><li>
