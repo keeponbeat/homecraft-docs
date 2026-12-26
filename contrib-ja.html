@@ -102,7 +102,7 @@ AI は、あなたが開けるプレイスならどれでも書きかえられ�
 </li></ol>
 <h3>何を直したいとき、どこを触るか</h3>
 <div class="table-wrap"><table><thead><tr><th>直したい・確かめたいもの</th><th>触る場所</th><th>流れ</th></tr></thead><tbody><tr><td>コード（<code>src/</code>）・テスト（<code>tests/</code>）</td><td>自分のプレイスに Rojo をつなぐ</td><td>ブランチ → 全部のテスト → プルリク</td></tr><tr><td>置き物の場所（町・建物・木・岩・鉱床・虫など）</td><td>コードの中の配置（<code>TownLayout</code>・<code>NatureLayout</code>・<code>MineLayout</code>・<code>WorldMap</code>・<code>MineProps</code> など）を、自分のプレイスで直す</td><td>コードと同じ（プルリク）。置き物はゲームが始まるときにコードが置くので、プレイスの Workspace にはほとんど何もない</td></tr><tr><td>地形の小さな直し</td><td>自分のプレイスで試す</td><td>場所（座標）・直し方・前と後の写真を Issue に書く。共有のプレイスに入れるのは村上</td></tr><tr><td>プレイスの中にしかない物（エクスプローラーで Rojo が受け持たない所：Lighting・StarterGui・SoundService・Workspace の物など）とそのプロパティ</td><td>自分のプレイスで直す</td><td>先に、コードがその値を決めていないかを確かめる（Lighting は <code>Weather</code> などのコードが動かすので、Play で戻る。そのときはコードを直す）。物の場所・プロパティの名前・前と後の値をプルリクに書く。共有のプレイスに入れるのは村上</td></tr><tr><td>地形の大きな直し（山・川・海岸の形）</td><td>Houdini の元（<code>houdini/</code>）</td><td>#gm で村上に相談してから（下の「地形の保存場所」）</td></tr><tr><td>3D・動き・画像・音</td><td><code>assets/</code> に置き、自分のプレイスで試す</td><td>プルリクに「上げる物」と「共有のプレイスに置く物」（3D）を書く。上げるのも置くのも村上（下の 4.）</td></tr><tr><td>サイト・遊び方の窓</td><td><code>web/</code>（<code>ja.js</code> が正本）</td><td>プルリク。<code>node tools/export_guide.mjs</code></td></tr><tr><td>1 人で遊んで確かめる</td><td>自分のプレイスで Play</td><td></td></tr><tr><td>何人かで確かめる（渡す・PvP など、同じサーバーの中の人どうし）</td><td>自分のプレイスで［テスト］→「クライアントとサーバー」（2 人以上）</td><td></td></tr><tr><td>置き場所（DataStore）・抜けて入り直してもデータが残るか</td><td>自分のプレイスで Play（本物の置き場所。データは自分のゲームだけの物）</td><td></td></tr><tr><td>サーバーをまたぐお知らせ（MessagingService）</td><td>自分のプレイスを［Roblox に公開］し、2 つのサーバーに入る（ゲームの最大人数を 1 にすると、2 人目は別のサーバーに入る）</td><td></td></tr><tr><td>作りかけの機能を、ほかのコントリビューターや村上と一緒に試す・話し合う</td><td>自分のプレイスを［Roblox に公開］し、相手には <strong>Studio ではなく Roblox（ゲームのページ）から</strong>入ってもらう。コードや作りを一緒に見るときは、Discord の画面共有で自分の Studio を見せる</td><td>相手の Studio で自分のプレイスを開いてもらわない（Team Create がオフなので、別々の写しになり、後から保存した方が上書きする）</td></tr><tr><td>スマホなど本物の端末・GM と一緒に</td><td>公開してあるテスト用のゲーム（Studio ではなく Roblox で遊ぶ）</td><td>マージのあと、村上が［公開］してから</td></tr><tr><td>本番のゲーム</td><td>触らない</td><td>公開は村上だけ（<code>docs/contributing/release.md</code>）</td></tr></tbody></table></div>
-<p><strong>地形の保存場所</strong>：Roblox の地形（<code>Workspace.Terrain</code>）は、プレイスの中に入って Roblox に保存される（git には入らない）。HOMECRAFT の地形の元は Houdini（<code>houdini/world.hiplc</code>）で、村上が書き出して入れ直すと、地形は全部上書きされる。だから、地形の直しは Issue に残す（残っていれば、Houdini の側にも反映できる）</p>
+<p><strong>地形の保存場所</strong>：Roblox の地形（<code>Workspace.Terrain</code>）は、プレイスの中に入って Roblox に保存される。元は Houdini（<code>houdini/world.hiplc</code>）で、そこから書き出したデータ（<code>houdini/export/</code>）と一緒に git に入っている。Studio で手で直した所は git に入らず、村上が書き出して入れ直すと、地形は全部上書きされる。だから、地形の直しは Issue に残す（残っていれば、Houdini の側にも反映できる）</p>
 <h3>自分のプレイスの使い方</h3>
 <ul><li>
 <strong>始める</strong>：Studio で自分のプレイスを開き、リポジトリのフォルダで <code>rojo serve default.project.json</code> → Studio の Rojo プラグインで［Connect］
@@ -111,7 +111,14 @@ AI は、あなたが開けるプレイスならどれでも書きかえられ�
 </li><li>
 <strong>終わる</strong>：Play を止め、自分のプレイスに保存する（上の「保存の決まり」）。Rojo を止める
 </li><li>
-<strong>地形や 3D の型を新しくしたいとき</strong>（自分のプレイスは、もらったときの写しなので、だんだん古くなる）：#gm で村上に頼む。渡し方は、村上がそのときに知らせる（決まったやり方は未定）。自分のプレイスにだけ置いた物は消えることがあるので、頼む前に写しておく。お金や持ち物のデータ（DataStore）は消えない
+<strong>地形や 3D の型を新しくしたいとき</strong>（自分のプレイスは、もらったときの写しなので、だんだん古くなる）：元はリポジトリにあるので、main を取り込めば自分で入れられる。お金や持ち物のデータ（DataStore）は消えない
+<ul><li>
+<strong>3D</strong>：main を取り込み、Rojo をつないだ状態で、AI に「自分のプレイスで <code>tools/assets/place_meshes.luau</code> を流して」と頼む（はじめに <code>dryRun = true</code> で、何が変わるかを見る）。前と同じ物は飛ばし、変わった物だけ入れかわる（前の物は <code>ServerStorage.HomecraftMeshBackup</code> に残る）。終わったら保存する。「置かない」と出た物は #gm で聞く
+</li><li>
+<strong>地形</strong>：村上が #gm で「地形を新しくした」と知らせたときだけ。<code>houdini/export/</code> の書き出しを <code>tools/terrain_import.luau</code> で入れる（流し方はファイルの頭。Studio のコマンドバーから）。<strong>自分のプレイスの地形は全部上書きされる</strong>ので、自分で直した所は先に Issue に書く
+</li><li>
+うまく入らないときは #gm で村上に知らせる
+</li></ul>
 </li><li>
 <strong>本物のサーバーで試す</strong>：自分のプレイスは［Roblox に公開］してよい（ほかのゲームの公開は村上だけ）
 </li></ul>
