@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アセットの作り方（種類別）</title>
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/member.css">
+
+</head>
+<body class="doc-assets" data-doc="assets" data-lang="ja" data-bodies="ja">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="assets_t">アセットの作り方（種類別）</h1><p data-ui="assets_s" class="tagline">料理・植物・武器・防具・材料・建材・家具などを作るときの、守ることと手順</p></div></div>
+    <nav class="doc-links"><a href="index.html" data-ui="top">資料の一覧</a></nav>
+    <label class="lang"><span data-ui="language">言語</span><select id="lang-select" aria-label="Language"></select></label>
+  </div>
+</header>
+<p id="lang-note" class="lang-note" hidden></p>
+
+<section class="cover">
+  <div class="cover-logo">H</div>
+  <h1 data-ui="assets_t">アセットの作り方（種類別）</h1>
+  <p data-ui="assets_s" class="cover-sub">料理・植物・武器・防具・材料・建材・家具などを作るときの、守ることと手順</p>
+  <p class="cover-for" data-ui="for_contrib" data-date="2026-12-26">コントリビューター兼 GM のみなさんへ（2026-12-26 版）</p>
+  <dl class="cover-urls">
+    <dt data-ui="html">この資料の URL</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/assets-ja.html">https://keeponbeat.github.io/homecraft-docs/assets-ja.html</a></dd>
+    <dt data-ui="repo">ゲームのリポジトリ</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
+  </dl>
+  <p data-ui="wip" class="cover-wip">開発中のゲームです。中身はこれから変わります。</p>
+</section>
+<div class="layout">
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">目次</h2><ol><li><a href="#s1">種類を選ぶ</a></li><li><a href="#s2">全部の種類に共通：手順</a></li><li><a href="#s3">全部の種類に共通：守ること</a></li><li><a href="#s4">全部の種類に共通：3D の決まり</a></li><li><a href="#s5">全部の種類に共通：見せる前の点検</a></li><li><a href="#s6">決まっていない所</a></li><li><a href="#s7">料理・食べ物</a></li><li><a href="#s8">植物</a></li><li><a href="#s9">武器・盾</a></li><li><a href="#s10">防具・着ける物</a></li><li><a href="#s11">道具</a></li><li><a href="#s12">材料</a></li><li><a href="#s13">ポーション・巻物・本</a></li><li><a href="#s14">建材</a></li><li><a href="#s15">家具・入れ物・明かり</a></li><li><a href="#s16">機械・作業台</a></li><li><a href="#s17">鉱床・岩・自然の置き物</a></li><li><a href="#s18">生き物（虫・魚・動物・敵）</a></li><li><a href="#s19">町・見どころ・地形</a></li><li><a href="#s20">アイコン（2D）</a></li><li><a href="#s21">動きと音</a></li></ol></nav>
+  <main id="content" lang="ja"><p class="web-note">元は GitHub の <a href="https://github.com/homecraft-dev-team/homecraft-roblox/tree/main/docs/assets">docs/assets</a>（こちらが正本）</p><p>HOMECRAFT のアイコン・3D・動き・音を作る人のための手引きです。まず、このページの「全部の種類に共通」を読み、次に作る物の種類のページを読んでください。どの AI を使う人も、AI を使わない人も同じです。</p>
+<p>ファイルの置き方とプルリクの「上げる物」の書き方は <code>docs/contributing/assets.md</code>、作業する場所と保存は <code>CONTRIBUTING.md</code> の 3. にあります。</p>
+<section id="s1">
+<h2>種類を選ぶ</h2>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>入る物</th><th>ページ</th></tr></thead><tbody><tr><td>料理・食べ物</td><td>ご飯・オムライス・焼き鶏肉・ゆで卵</td><td><a href="#s7">読む</a></td></tr><tr><td>植物</td><td>野の草花・作物・木・苗木・種・キノコ</td><td><a href="#s8">読む</a></td></tr><tr><td>武器・盾</td><td>剣・槍・ナイフ・弓矢・盾</td><td><a href="#s9">読む</a></td></tr><tr><td>防具・着ける物</td><td>兜・鎧・籠手・靴・眼鏡・かばん</td><td><a href="#s10">読む</a></td></tr><tr><td>道具</td><td>つるはし・斧・釣り竿・虫取り網・腕時計・明かり</td><td><a href="#s11">読む</a></td></tr><tr><td>材料</td><td>鉱石・延べ棒・丸太・布・糸・皮・紙・染料・秘薬</td><td><a href="#s12">読む</a></td></tr><tr><td>ポーション・巻物・本</td><td>瓶に入った薬・魔法のスクロール</td><td><a href="#s13">読む</a></td></tr><tr><td>建材</td><td>床・壁・柱・屋根・階段・窓・扉</td><td><a href="#s14">読む</a></td></tr><tr><td>家具・入れ物</td><td>椅子・机・ソファ・棚・明かり・チェスト</td><td><a href="#s15">読む</a></td></tr><tr><td>機械・作業台</td><td>作業台・炉・コンベア・タンク・組立機</td><td><a href="#s16">読む</a></td></tr><tr><td>鉱床・岩・自然の置き物</td><td>銅や鉄の鉱床・岩・朽ち木・粘土の所</td><td><a href="#s17">読む</a></td></tr><tr><td>生き物</td><td>虫・魚・鶏・スライム</td><td><a href="#s18">読む</a></td></tr><tr><td>町・見どころ・地形</td><td>町・建物・谷・橋・山</td><td><a href="#s19">読む</a></td></tr><tr><td>アイコン（2D）</td><td>品物の全部に 1 つずつ</td><td><a href="#s20">読む</a></td></tr><tr><td>動きと音</td><td>振る・採る動き、当たる音</td><td><a href="#s21">読む</a></td></tr></tbody></table></div>
+<p>ここにない種類や、どれか迷う物は、作る前に Discord の #gm か GitHub の Issue で聞いてください。</p>
+</section>
+<section id="s2">
+<h2>全部の種類に共通：手順</h2>
+<p>村上の OK が要る所が 3 つあります（<strong>2D の見た目・3D の見た目・Roblox へのアップロード</strong>）。OK をもらう前に見た目の次の段へ進まず、プルリク（下書きでよい）か Issue に「村上の確かめ待ち」と書いて止まってください。待つあいだに、コードとテストを仮の形で進めるのはかまいません。</p>
+<ol><li>
+<strong>選んで知らせる</strong>：Issue から選ぶか、案を Issue に書く。始める前に #gm に「〇〇を作る」と書く（絵と 3D は合わせられないので、同じ物を 2 人で作らない）
+</li><li>
+<strong>調べる</strong>：実物の写真をネットで見て、部品の形・比・付き方・数・色を言葉で言えるようにする。あいまいな所が残っているうちは描き始めない
+</li><li>
+<strong>決める</strong>：名前・使い道・大きさ・材料・要る物の一覧（種類のページの表から選ぶ）
+</li><li>
+<strong>2D で見た目を決める</strong>：正面・横・後ろ・使っている姿。人と並べて大きさを見せる。絵は、下書きのプルリクか Issue の画面に、人が貼る。→ <strong>村上の OK</strong>
+</li><li>
+<strong>3D を作る</strong>：下の「3D の決まり」に従う。出す前に「点検」をする
+</li><li>
+<strong>見せる</strong>：前・横・後ろ・人と並べた絵とワイヤーフレーム、点検の結果をプルリクに貼り、.glb は自分のブランチの <code>assets/</code> にコミットする。→ <strong>村上の OK</strong>
+</li><li>
+<strong>自分のプレイスで試す</strong>：［3D をインポート］で取り込み、手に持つ・置く・落とす・着けるなど、その種類の使い方を全部試して写真を撮る。終わったら自分のプレイスに保存する
+</li><li>
+<strong>コードとテスト</strong>：表に足し、種類のページのテストを流す。最後に全部のテストを流す
+</li><li>
+<strong>サイトと遊び方の窓</strong>：<code>web/data.js</code> と <code>web/i18n/</code>（13 言語。<code>ja.js</code> が正本）に名前と説明を足し、<code>node tools/export_guide.mjs</code>。まだゲームに出していない物の行には、終わりに <code>// 未公開:#Issueの番号</code> を付ける
+</li><li>
+<strong>プルリク</strong>：「上げる物」を書く。→ <strong>村上がアップロードし、共有のプレイスに取り込む</strong>
+</li></ol>
+</section>
+<section id="s3">
+<h2>全部の種類に共通：守ること</h2>
+<ul><li>
+<strong>13 歳未満も遊びます</strong>。血・傷・内臓・本物の毒や薬物・怖すぎる物は作らない。獣の皮も、四角い 1 枚の革に見せる
+</li><li>
+<strong>ほかのゲームや作品の形・名前・絵を写さない</strong>。仕組みや雰囲気を参考にするのはよい
+</li><li>
+<strong>素材の権利をはっきりさせる</strong>：写真をもとに使うなら、パブリックドメインか CC0 だけにし、出どころを書く。AI で作るなら、作った物を世界中で商用に使えるモデルだけを使い、モデルの名前をプルリクに書く。<strong>Hassaku XL と MiniMax H3 は使わない</strong>
+</li><li>
+<strong>現実と同じふるまいにする</strong>：竿は長さの分しか届かない、重い物は支えが要る、など。見た目だけのごまかしをしない
+</li><li>
+<strong>質の目安は朽ち木</strong>（<code>tools/props/hd_deadwood.py</code>）：細かい形を作ってから軽くし、色・凹凸・つやを焼き付ける。のっぺりした数百三角形の形や、プラスチックのように全体が光る物は通らない
+</li><li>
+<strong>大きさは cm とスタッドの両方で書く</strong>（1 スタッド＝28 cm、1 マス＝4 スタッド＝112 cm）
+</li><li>
+id は英小文字・数字・<code>_</code> だけ（例 <code>iron_sword</code>）。<strong>前からある id は変えない</strong>（遊んでいる人の持ち物が消える）
+</li></ul>
+</section>
+<section id="s4">
+<h2>全部の種類に共通：3D の決まり</h2>
+<ul><li>
+<code>assets/meshes/&lt;置き先&gt;/&lt;名前&gt;.glb</code> に置く。絵（色・凹凸・金属とつや）は .glb に入れる。<strong>1 つの .glb にメッシュは 1 つ</strong>（組む形の例外は種類のページに書いた）
+</li><li>
+三角形の上限は <code>docs/3d-budget.md</code> の表。表と種類のページの数字がちがうときは、種類のページ（いまの実物に合わせた数）に従う。超えそうなら、作る前に相談する。絵は、手に持つ物・着ける物は 1,024 以上
+</li><li>
+落とし物は、手に持つ形と同じ物を使う。落とし物だけの 3D は作らない
+</li><li>
+<strong>取り込むと、Y のまわりに 180 度回る</strong>（骨も一緒に）。向きに決まりのある物は、種類のページの向きで書き出し、Studio で確かめる
+</li><li>
+<strong>面の裏は描かれない</strong>：薄い板（葉・羽根・布）は、表と裏の 2 面にする
+</li><li>
+透ける所は、別の部品か別の材質にする（同じ材質だと全体が透ける）。透ける絵の UV は端まで使わず、0.01〜0.99 に収める
+</li><li>
+向いている作り方：石や木のような 1 つながりの塊は、画像から 3D を作る AI（TRELLIS.2 など）でもよい。動く・光る・角のはっきりした物、紙や羽根や細い葉のような薄い物は Blender で組む
+</li></ul>
+</section>
+<section id="s5">
+<h2>全部の種類に共通：見せる前の点検</h2>
+<p><code>python tools/assets/check_glb.py &lt;.glb の場所&gt;</code> で、三角形の数・内向きの面・メッシュの数が出ます（Python だけで動く）。残りは目で見ます。</p>
+<ul><li>
+□ 三角形の数が上限の中
+</li><li>
+□ <strong>内向きの面が 0</strong>（内向きだと Roblox では物が透けて見える。Blender やビューアーは両面を描くので気づけない）
+</li><li>
+□ 葉・布のような開いた形は、裏からも見える（表と裏の 2 面がある）
+</li><li>
+□ 穴・折れ返った面・細長い三角・ほかの部品の突き抜けがない（ワイヤーフレームでも見る）
+</li><li>
+□ 金属でない物の金属度が 0（AI で作った 3D は、布や肉も金属に焼くことがある）
+</li><li>
+□ 宙に浮いた部品がない（真横からも見る）
+</li><li>
+□ 128 ピクセルに縮めたアイコンが、ほかの物と見分けられる
+</li></ul>
+</section>
+<section id="s6">
+<h2>決まっていない所</h2>
+<p>種類のページの「決まっていない所」は、勝手に決めずに、案を Issue に書いてください。種類のページの決まりと <code>CLAUDE.md</code>・<code>docs/decisions/</code> が食い違っていたら、<code>CLAUDE.md</code> と新しい決定に従い、#gm で知らせてください。</p>
+</section>
+<section id="s7">
+<h2>料理・食べ物</h2>
+<p>例：ご飯 <code>cooked_rice</code>・卵かけご飯 <code>egg_rice</code>・オムライス <code>omurice</code>・焼き鶏肉 <code>cooked_chicken</code>・ゆで卵 <code>boiled_egg</code>・トマト <code>tomato</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>アイコン</td><td>1 つ</td></tr><tr><td>3D</td><td>1 つ。手に持つ形と落とし物で同じ物。<code>assets/meshes/items/&lt;id&gt;.glb</code></td></tr><tr><td>作物の畑の段階</td><td>畑で育つ物だけ。<a href="#s8">植物</a>のページへ</td></tr></tbody></table></div>
+<h3>守ること</h3>
+<ul><li>
+1,500 三角形まで、絵は 1,024 以上。いちばん長い辺を 1 スタッドにして作り、ゲームでの大きさは <code>ItemModelRules</code> の <code>scale</code> で合わせる
+</li><li>
+器は料理と一緒に作る（ご飯は茶碗ごと、オムライスは皿ごと）
+</li><li>
+手のひらに乗せて持つ。底を平らにし、立てたまま置ける形にする
+</li><li>
+食べ物の表面は金属度 0。<strong>全体が同じように光るとプラスチックに見える</strong>（ゆで卵で直しになった）。つやは、汁や焼き目の所だけ
+</li><li>
+色はソースや焼き目まで本物に合わせる（ケチャップが茶色いソースの色に焼けて、赤に直した）
+</li><li>
+生と焼いた物のように、色が大きくちがう物は、形を共有して色の絵を別に描く（<code>assets/images/skins/</code>）。色を掛けるだけでは、焼けた色にならない
+</li><li>
+食べると死ぬ料理・内臓・本物の毒は題材にしない
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の料理の写真で、盛り方・具の数・汁の色を調べる
+</li><li>
+2D：上から・斜めから・手に乗せた姿。村上の OK
+</li><li>
+3D：<strong>器と中身を分けて焼き、あとで 1 つにまとめる</strong>（一緒に焼くと、茶碗のふちにご飯の粒の凹凸が写る）
+</li><li>
+自分のプレイスで、手のひらに乗せる・食べる・落とすを試す。湯気の出る物は、湯気の位置も見る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code> の <code>Items</code>（<code>food = { heal = 回復する量 }</code>）と、<code>Recipes</code>（作業台）か <code>SmeltRecipes</code>（炉で焼く）
+</li><li>
+<code>ItemModelRules</code>：<code>hold = &quot;palm&quot;</code>、<code>upright = true</code>。湯気は <code>steam = true</code>
+</li><li>
+「はじめて食べた」「はじめて作った」の実績：<code>Firsts</code> と <code>Achieve</code>
+</li><li>
+テスト：<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>craftgrid</code>・<code>crafting</code>・<code>eventrules</code>・<code>firsts</code>。手本は <code>egg</code>・<code>rice</code>・<code>tomato</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+回復の量・作る秒数・値段は案として出し、村上が決める
+</li><li>
+料理の道具（フライパン・まな板など）の持ち方と大きさ
+</li></ul>
+</section>
+<section id="s8">
+<h2>植物</h2>
+<p>例：薬草 <code>herb</code>・キノコ <code>mushroom</code>・稲 <code>rice_plant</code>・トマト <code>tomato_plant</code>・綿 <code>cotton_plant</code>・桜の苗木 <code>cherry_sapling</code></p>
+<h3>用意する物</h3>
+<p>くわしい表は <code>docs/new-item-workflow.md</code> の 6. にあります。要る物だけを選びます。</p>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>要るとき</th><th>置き場所</th></tr></thead><tbody><tr><td>野の株</td><td>野に生える</td><td><code>assets/meshes/veins/&lt;株&gt;.glb</code></td></tr><tr><td>採ったあとの株</td><td>野に生える</td><td><code>veins/&lt;株&gt;_after.glb</code></td></tr><tr><td>畑の段階（芽 → 少し育った → 収穫間近 → 採れる株）</td><td>畑で育つ</td><td><code>veins/&lt;作物&gt;_sprout.glb</code>・<code>_young.glb</code> など</td></tr><tr><td>種か苗木のアイコンと 3D</td><td>畑に植える</td><td><code>items/&lt;作物&gt;_seed.glb</code>・<code>&lt;木&gt;_sapling.glb</code></td></tr><tr><td>収穫物のアイコンと 3D</td><td>いつも（2 つ以上あれば、その数だけ）</td><td><code>items/&lt;id&gt;.glb</code></td></tr></tbody></table></div>
+<h3>大きさと作り</h3>
+<ul><li>
+野の株は 4,000 三角形まで（採ったあとの形も）。平均 2,500 が目安。絵は 2,048。木は 1 本 3,000 まで
+</li><li>
+原点は地面。大きさはゲームの長さ（スタッド）のまま書き出す
+</li><li>
+足もとの土・株・摘む所・切り株を、別の部品として組む。採ったあとの形は、同じ部品から組みかえて作る（別に作ると位置がずれる）
+</li><li>
+木の高さの目安（スタッド）：杉 26・白樺 22・楢と胡桃と松 20・桜 18・ゴム 16
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+<strong>茎と枝をまっすぐな棒にしない</strong>。茎はゆるい S 字、枝は弓なりに。途中で角を付けて折ると、ひじのように見える
+</li><li>
+<strong>花・実・葉が、どこから、いくつ生えるかを調べてから作る</strong>。空中や、ちがう所から生えていると直しになる
+</li><li>
+木は、少しデフォルメした形。実物どおりの高さにはしない。葉が落ちる木は、冬の裸の枝でも見られるように枝を作り込み、根も作る
+</li><li>
+葉は板で組む。細い葉や茎は、画像から 3D を作る AI だとちぎれる。葉の透けは、半透明ではなく切り抜き（glTF の MASK）で書き出す
+</li><li>
+全部が採れる草は、採ると土だけが残る
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+図鑑と写真で、茎・葉・花・実の付き方と季節を調べる。野と畑のどちらで採れるか、何の材料になるかを決める（使い道のない植物は足さない）
+</li><li>
+2D：株の全体、採る前と後、畑の段階を並べた絵、収穫物のアイコン。村上の OK
+</li><li>
+3D：株 → 採ったあと → 段階 → 収穫物 → 種の順
+</li><li>
+点検：<strong>宙に浮いた葉や花がないか</strong>を、真横の絵でも見る
+</li><li>
+自分のプレイスで、生える・採る・生え直す・風で揺れる・畑で育つを試す
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+野：<code>Gather</code>・<code>NatureLayout</code>・<code>PropMeshes</code>（底の高さ <code>Bottom</code>、揺れ <code>sway</code>）。畑：<code>FarmRules</code>。季節：<code>SeasonalRules</code>。木：<code>TreeRules</code>
+</li><li>
+生える場所を足すときは、別の乱数と番号にする（いまある株の場所が動くと、土地の売り買いに響く）
+</li><li>
+テスト：<code>farm</code>・<code>nature</code>・<code>seasonal</code>・<code>trees</code>・<code>kinds</code>・<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>eventrules</code>・<code>firsts</code>。手本は <code>rice</code>・<code>tomato</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+株の数・生え直しの時間・場所は、どれも案として出し、村上が決める
+</li></ul>
+</section>
+<section id="s9">
+<h2>武器・盾</h2>
+<p>例：鉄の剣 <code>iron_sword</code>・石の槍 <code>stone_spear</code>・木の弓 <code>wooden_bow</code>・木の矢 <code>wooden_arrow</code>・木の盾 <code>wooden_shield</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>アイコン</td><td>1 つ</td></tr><tr><td>3D</td><td>1 つ。手に持つ形と落とし物で同じ物。<code>assets/meshes/items/&lt;id&gt;.glb</code></td></tr><tr><td>動きと音</td><td>新しい振り方のときだけ。<a href="#s21">動きと音</a>へ</td></tr></tbody></table></div>
+<h3>大きさと向き</h3>
+<ul><li>
+1,500 三角形まで。絵は 1,024 以上
+</li><li>
+<strong>剣・槍・ナイフ：柄から先が +Y、刃が X、平らな面が Z</strong>。Blender で向きを焼き込んでから書き出す
+</li><li>
+<strong>盾：表が +Y、上が +Z</strong>（ゲームの中での向き）。左右どちらの腕にも付くので、裏の持ち手は作らない
+</li><li>
+長さ（スタッド）：ナイフ 1.8・矢 2.2・弓 3.2・剣 3.5・槍 4.6。ゲームの体は手が大きいので、手に持つと 1.4 倍ほどに広げて見せる（倍率はコードの側）
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+石はつやを消し、金属にしない。鉄と青銅は金属度 1。柄の木・紐・革は金属度 0
+</li><li>
+握る所を、手の幅だけ何もない形で空けておく
+</li><li>
+盾は縦に長すぎない（大きい盾は 2 割縮める直しが入った）
+</li><li>
+血・錆びた血の跡は付けない
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の写真で、刃の厚み・つば・柄の巻き方を調べる
+</li><li>
+2D：正面・横・手に持った姿（人と並べる）。村上の OK
+</li><li>
+3D：刃・つば・柄をはっきり分ける
+</li><li>
+<strong>握る所を頂点で測る</strong>：下の端からの長さ（<code>grip</code>）と、柄の横のずれ（<code>gripAt</code>）。形の箱の真ん中が柄の真ん中とは限らない（斧で手がずれた）
+</li><li>
+自分のプレイスで、右手・左手・両手・振る・落とすを試し、前と横から写真を撮る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code> の <code>Items</code>（<code>attack</code>・<code>durability</code>・<code>twoHanded</code> など）、<code>ItemModelRules</code>（剣は <code>hold = &quot;point&quot;</code>、盾は <code>&quot;arm&quot;</code>）
+</li><li>
+ダメージと当たりはサーバーで決める。<code>CLAUDE.md</code> の「5. 出来事の決まり」に従う
+</li><li>
+テスト：<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>combat</code>・<code>combo</code>・<code>hands</code>・<code>eventrules</code>。弓は <code>bow</code>、盾は <code>shield</code>・<code>guard</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+攻撃力・耐久の数字は案として出し、村上が決める
+</li></ul>
+</section>
+<section id="s10">
+<h2>防具・着ける物</h2>
+<p>例：鉄の兜 <code>iron_helmet</code>・青銅の鎧（上）<code>bronze_armor_top</code>・鉄の籠手 <code>iron_gauntlets</code>・土地のスマートグラス <code>land_glasses</code>・リュックサック <code>bag_large</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>アイコン</td><td>1 つ</td></tr><tr><td>落とし物の 3D</td><td>着けていないときの形。いちばん長い辺を 1、底を 0 にする。<code>items/&lt;id&gt;.glb</code></td></tr><tr><td>着ける部品の 3D</td><td>体の部位ごとに 1 つ。ゲームの長さ（スタッド）のまま。<code>items/&lt;id&gt;_&lt;部位&gt;_L.glb</code> など</td></tr></tbody></table></div>
+<p>着ける部品の名前（L と R は、<strong>着ける人から見た</strong>左右）：</p>
+<div class="table-wrap"><table><thead><tr><th>防具</th><th>部品</th><th>原点</th></tr></thead><tbody><tr><td>鎧（上）</td><td><code>_torso</code>・<code>_shoulder_L</code>・<code>_shoulder_R</code></td><td>胴・肩</td></tr><tr><td>鎧（下）</td><td><code>_thigh_</code>・<code>_knee_</code>・<code>_shin_</code> の L・R</td><td>ひざの関節</td></tr><tr><td>籠手</td><td><code>_upper_</code>・<code>_elbow_</code>・<code>_lower_</code> の L・R</td><td>ひじの関節</td></tr><tr><td>靴</td><td><code>_foot_L</code>・<code>_foot_R</code></td><td>足首</td></tr><tr><td>兜・眼鏡</td><td>1 部品</td><td>頭</td></tr></tbody></table></div>
+<h3>大きさと向き</h3>
+<ul><li>
+<strong>正面 +Z・上 +Y・着ける人の左 +X</strong> で書き出す。取り込みの 180 度はコードが合わせるので、自分で直さない
+</li><li>
+三角形：防具だけの上限はまだ決めていない。いまの物は、落とし物の形で 1,700〜4,000、着ける部品は 1 つ 500〜2,600。<strong>4,000 を超えない</strong>。絵は 1,024 以上
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+<strong>体の部位ごとの固い部品に分ける</strong>。1 枚でつなぐと、ひじやひざを曲げたときに形が崩れる
+</li><li>
+ひじ当て・ひざ当ては、曲げた角度の半分だけ回る。120 度まで曲げてもすき間が開かないように、中に丸い板を差し込む
+</li><li>
+籠手は二の腕・ひじ・小手を守る（二の腕がむき出しの形は通らなかった）。鎧（下）は、もも・ひざ・すねの全部
+</li><li>
+すね当ての裾は、靴の上にかぶせ、地面に着けない
+</li><li>
+眼鏡は、昼はサングラスのように少し暗く、夜は明るく見やすく。鎧を着けても、顔の物は残る
+</li><li>
+かばんは、体の背中に合わせて作る（肩ひもの前後が逆に出たことがある。着けて横から見る）
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+手本の README（<code>tools/items3d/ready/bronze_armor/README.md</code>）を読み、いまの部品の大きさを見る
+</li><li>
+2D：前・横・後ろの着た姿、腕とひざを曲げた姿。村上の OK
+</li><li>
+3D：着た形を先に作り、部位ごとに切り分け、原点を関節に置く。最後に落とし物の形を作る
+</li><li>
+<strong>部品が全部そろってから試す</strong>。1 つでも足りないと、着けても何も出ない
+</li><li>
+自分のプレイスで、四角い体・細い体・大きい体に着け、立つ・歩く・しゃがむ・振る・ひざを曲げるを、前・横・後ろから撮る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code> の <code>Items</code>（<code>slot</code>・<code>defense</code>・<code>durability</code>）、<code>WornLookRules</code> の <code>Looks</code>、落とし物は <code>ItemModelRules</code>、かばんは <code>BackLookRules</code>
+</li><li>
+テスト：<code>wornlook</code>・<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>craftgrid</code>。手本は <code>bronzearmor</code>・<code>gauntlets</code>・<code>backlook</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+布の服のように、体に沿って伸びる重ね着の作り方（いま試している。作る前に #gm で聞く）
+</li><li>
+守り・耐久の数字は案として出し、村上が決める
+</li></ul>
+</section>
+<section id="s11">
+<h2>道具</h2>
+<p>例：鉄のつるはし <code>pickaxe</code>・鉄の斧 <code>axe</code>・釣り竿 <code>fishing_rod</code>・虫取り網 <code>bug_net</code>・アナログ腕時計 <code>watch</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>アイコン</td><td>1 つ</td></tr><tr><td>3D</td><td>手に持つ形と落とし物で同じ物。<code>assets/meshes/items/&lt;id&gt;.glb</code></td></tr><tr><td>動く所・光る所・透ける所</td><td>別の部品（針・レンズ・網・回る筒）。「手で組む」とプルリクに書く</td></tr><tr><td>動きと音</td><td>新しい使い方のとき。<a href="#s21">動きと音</a>へ</td></tr></tbody></table></div>
+<h3>大きさと向き</h3>
+<ul><li>
+1,500 三角形まで。絵は 1,024 以上
+</li><li>
+<strong>柄から先が +Y、刃や頭が X、平らな面が Z</strong>
+</li><li>
+長さ（スタッド）：斧とつるはし 2.8・鍬 3.0・シャベル 3.8・釣り竿 9
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+仕事ができそうな大きさにする（シャベルは「これでは掘れない」で 1.5 倍、ローラーは 2 倍になった）
+</li><li>
+手に着ける輪（腕時計のベルト）は、腕の太さの 1.2 倍ほどで包む。Roblox の腕は角の丸い箱なので、ちょうどの輪だと角が突き抜ける
+</li><li>
+腕時計は、着けた形と、ほどいた形（落とし物）の 2 つが要る
+</li><li>
+画面やレンズは、焼いた絵だけで黒くしない（灰色に見える）。ガラスの部品に分ける
+</li><li>
+釣り糸のように、長さが変わって揺れる物は、3D にしない（ゲームの中でロープを張る）
+</li><li>
+時計や明かりなどの工業製品は Blender で組む
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の写真で、頭の形・柄の太さと曲がり・部品の数を調べる
+</li><li>
+2D：正面・横・使っている姿。村上の OK
+</li><li>
+3D：動く部品は、回る中心を原点にする
+</li><li>
+握る所を頂点で測る（<code>grip</code>・<code>gripAt</code>）。基本は、下から長さの 0.15。斧の柄は箱の真ん中にないので必ず測る
+</li><li>
+自分のプレイスで、持つ・使う・落とす・左手に持つを試す。スマホとゲームパッドでも使えるか考える
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code> の <code>Items</code>、<code>ItemModelRules</code>（<code>hold = &quot;point&quot;</code>）、採る道具は <code>ToolGatherRules</code>・<code>ToolMotionRules</code>
+</li><li>
+テスト：<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>toolgather</code>・<code>toolmotion</code>・<code>craftgrid</code>・<code>eventrules</code>。手本は <code>watch</code>・<code>lights</code>・<code>netsway</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+槍や鍬などの、まだ専用の振り方がない道具の動き
+</li></ul>
+</section>
+<section id="s12">
+<h2>材料</h2>
+<p>例：銅鉱石 <code>copper_ore</code>・鉄の延べ棒 <code>iron_ingot</code>・楢の丸太 <code>wood</code>・布 <code>cloth</code>・紙 <code>paper</code>・赤の染料 <code>dye_red</code>・唐辛子 <code>chili</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>アイコン</td><td>1 つ</td></tr><tr><td>3D</td><td>1 つ。手のひらに乗せる形と落とし物で同じ物。<code>assets/meshes/items/&lt;id&gt;.glb</code></td></tr><tr><td>色ちがい</td><td>形を共有し、色だけ変える（染料は 1 つの形で全色）</td></tr></tbody></table></div>
+<h3>大きさと作り</h3>
+<ul><li>
+いちばん長い辺を 1 スタッドにして作る。ゲームでの大きさは <code>ItemModelRules</code> の <code>scale</code> で合わせる（あとで村上がまとめて調整するので、仮でよい）
+</li><li>
+三角形の上限は、表では 1,000。いまの物は 1,470 前後が多く、葉や毛の多い物はもっと多い。超えそうなら、作る前に相談する
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+鉱石は、鉱石ごとに形を変える。石の地は一色で、イラスト調にしない
+</li><li>
+<strong>金鉱石</strong>は白い石英の割れ目に薄い黄色の箔、<strong>銀鉱石</strong>は砂粒のような銀。枝や結晶のように突き出さない
+</li><li>
+<strong>石炭</strong>は暗い青灰で、割れた面につやがある
+</li><li>
+<strong>皮</strong>は四角っぽい 1 枚の革。獣の形・血・傷・頭や足は付けない
+</li><li>
+<strong>布と紙</strong>は金属度 0。紙は 1 枚で、束にしない。端を少し反らせる
+</li><li>
+<strong>クリスタル</strong>は、白い縁の線を入れず、面ごとに映る硬いガラスにする。透かしすぎるとゲルに見える。光る粒は別の部品
+</li><li>
+秘薬や粉は、全部を「粉の山」にしない。元の植物や生き物の形が分かる物にする
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の写真で、割れ方・束ね方・手ざわりを調べる
+</li><li>
+2D：アイコンを先に決める（材料はアイコンで見る時間がいちばん長い）。村上の OK
+</li><li>
+3D：アイコンと同じ物に見えるか、並べて比べる
+</li><li>
+自分のプレイスで、手に乗せる・落とす・コンベアに流すを試す
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code> の <code>Items</code>（値段と使い道）と <code>Recipes</code>・<code>SmeltRecipes</code>、<code>ItemModelRules</code>（<code>hold = &quot;palm&quot;</code>）
+</li><li>
+<strong>何の材料になるかを一緒に決める</strong>。使い道のない材料は足さない
+</li><li>
+テスト：<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>craftgrid</code>・<code>smelting</code>・<code>eventrules</code>・<code>firsts</code>。手本は <code>silver</code>・<code>crystal</code>・<code>reagents</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+値段・落ちる数は案として出し、村上が決める
+</li></ul>
+</section>
+<section id="s13">
+<h2>ポーション・巻物・本</h2>
+<p>例：回復のポーション <code>potion_heal</code>・水 <code>water_bottle</code>・空き瓶 <code>empty_bottle</code>・ファイアのスクロール <code>scroll_fire</code>・クリスタルブック <code>crystal_book</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>ポーションのアイコン</td><td>1 つ。液体の色で見分ける</td></tr><tr><td>ポーションの 3D</td><td><strong>新しく作らない</strong>。みんな同じ瓶（瓶・液体・コルク）で、液体の色だけ決める</td></tr><tr><td>スクロールのアイコン</td><td>1 つ。種類ごとに、リボンと封蝋の色、マークを変える</td></tr><tr><td>スクロールの 3D</td><td>巻いた形 <code>&lt;id&gt;</code> と、広げた形 <code>&lt;id&gt;_open</code>。魔法陣と印は絵に描く</td></tr></tbody></table></div>
+<h3>守ること</h3>
+<ul><li>
+薬は淡く光る。水・海水・石油・樹液は光らない
+</li><li>
+暗い色の液体は、そのままでは光って見えない。光る用の明るい色を別に決める
+</li><li>
+液体の色は、いまある薬と並べて見分けられるようにする
+</li><li>
+魔法陣に、実在の宗教のしるしや、ほかの作品の紋章を使わない
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+効き目を決め、いまある薬・巻物と、色とマークがかぶらないか見る
+</li><li>
+2D：アイコンと、広げた巻物の絵。村上の OK
+</li><li>
+自分のプレイスで、持つ・飲む・投げる・読むを試す。昼と夜の両方で色を見る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code> の <code>Items</code>、<code>MagicRules</code>、<code>ScrollRules</code>、<code>ItemModelRules</code>（瓶は <code>hold = &quot;neck&quot;</code>、巻物は <code>&quot;both&quot;</code>、色は <code>liquid</code>・<code>glowLiquid</code>）
+</li><li>
+効き目の計算はサーバーで。だれの薬かをたどれるように、<code>CLAUDE.md</code> の「5. 出来事の決まり」に従う
+</li><li>
+テスト：<code>magic</code>・<code>scrolls</code>・<code>bothhands</code>・<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>eventrules</code>・<code>firsts</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+新しい効き目そのもの。作る前に Issue で相談する
+</li></ul>
+</section>
+<section id="s14">
+<h2>建材</h2>
+<p>例：無垢フローリング・無垢の壁・柱・屋根板・まっすぐな階段・窓・扉（木は 7 種）</p>
+<h3>用意する物</h3>
+<p>くわしい表は <code>docs/new-item-workflow.md</code> の 7. にあります。</p>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>形を決める 2D</td><td>寸法・人と並べた絵・つなげた姿・家にはめた姿</td></tr><tr><td>アイコン</td><td>品物の数だけ（木の種類で分かれるなら、その数だけ）</td></tr><tr><td>3D</td><td><strong>箱でない形だけ</strong>。<code>assets/meshes/pieces/&lt;名前&gt;.glb</code>。床・壁・柱は、コードが箱と板の絵で組む</td></tr><tr><td>動く所・透ける所</td><td>扉の板・窓ガラスは別の部品</td></tr></tbody></table></div>
+<h3>大きさと作り</h3>
+<ul><li>
+面の物（床・壁・柱・板）は 300 三角形、細かい物（窓・扉・階段・手すり）は 1,000 まで。1 軒に何百個も置くので、いちばん軽く作り、同じ形と同じ絵を使い回す
+</li><li>
+横は 1 マス（4 スタッド＝112 cm）の倍数。高さは 1 スタッド単位
+</li><li>
+壁の厚みは 0.4 スタッドで、マスの辺の線のまんなかに置く
+</li><li>
+板の幅は 1、長さは床が 8・壁が 12 スタッド
+</li><li>
+まっすぐな階段は、1 マスで 1 マス上がる 5 段。いちばん下の形と、続きの形の 2 つ
+</li><li>
+扉は、幅 1 マス・高さ 2 マスの枠に入る。<strong>扉の板の原点は蝶番</strong>
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+<strong>同じ場所に同じ向きの面を重ねない</strong>（ちらちら光る）。となりの建材とのすき間とめり込みを、全部の向きで見る
+</li><li>
+板のすき間を黒く見せない。継ぎ目は、その木の色のまま少しだけ
+</li><li>
+床と壁に、柾目（まっすぐな木目）を混ぜない。柱は柾目。節は 10 枚に 1 枚くらい
+</li><li>
+木の階段の裏は空いていて、石の階段の裏は埋まっている
+</li><li>
+手すりの小柱の間を、全部そろえる
+</li><li>
+<strong>柱と梁で支える決まりがある</strong>（木と石と鉄で、張り出せる長さがちがう）。浮いた建材は作らない
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の寸法（建築の本や図面）を調べ、マスに合わせて直す
+</li><li>
+2D：寸法入りの図と、家にはめた絵。村上の OK
+</li><li>
+作り方と値段、重ね方、向きを決める。並べ方がほかの品物とかぶらないか（左右の裏返しも）を見る
+</li><li>
+3D：ほかの建材とつないだ姿を、自分のプレイスで先に試す
+</li><li>
+自分のプレイスで小さな家を 1 軒建て、置く・しまう・入り直しても残る・ほかの人から見えるを確かめる
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>WoodPieces</code>（形の表 <code>Shapes</code>）、<code>EconomyRules</code>、<code>SupportRules</code>、<code>HeightRules</code>、<code>LevelRules</code>、<code>PieceFit</code>、<code>PlotView</code>
+</li><li>
+テスト：<code>buildkit</code>・<code>placement</code>・<code>support</code>・<code>pillar</code>・<code>wallfit</code>・<code>studheight</code>・<code>level</code>・<code>craftgrid</code>・<code>kinds</code>・<code>icons</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+窓・扉・階段・手すりの置き方は、まだ作っている途中。形を作る前に #gm で聞く
+</li></ul>
+</section>
+<section id="s15">
+<h2>家具・入れ物・明かり</h2>
+<p>例：椅子・食卓・ソファ・事務机・本棚・ランタン・チェスト <code>chest</code></p>
+<p>作る家具の一覧と大きさは <code>docs/notes/furniture-list.md</code> と <code>docs/notes/furniture-catalog.md</code>。まだ案の物が多いので、作る前に #gm で「これを作ってよいか」を聞いてください。</p>
+<h3>いま頼める所</h3>
+<ul><li>
+<strong>いま進められるのは、形を決める 2D と、見た目の 3D まで</strong>。家具を家に置く「家具配置モード」と、座る・開けるなどの仕組みは、これから作ります
+</li><li>
+2D がもう決まっている家具もあります。どれが決まっていて、どれが空いているかは #gm で聞いてください
+</li></ul>
+<h3>用意する物</h3>
+<p>くわしい表は <code>docs/new-item-workflow.md</code> の 7. にあります。</p>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>形を決める 2D</td><td>寸法入り。人と並べる・使っている所（座る・開ける）・夜に光った所</td></tr><tr><td>アイコン</td><td>品物の数だけ</td></tr><tr><td>3D</td><td>.glb。置き先のフォルダはまだ決めていないので、作る前に #gm で聞く</td></tr><tr><td>別の部品</td><td>扉・引き出し・炎・ガラス・布。動く所・光る所・染める所</td></tr><tr><td>スクリプト</td><td>座る・開ける・点火する・物を入れるなど、使える家具にする</td></tr></tbody></table></div>
+<h3>大きさと作り</h3>
+<ul><li>
+2,000 三角形まで。絵は 1,024 以上
+</li><li>
+高さの目安（スタッド）：椅子の座面 1.5・ソファの座面 1.6・低い机 1.4・食卓と机 2.5・ソファの背 3.4〜4.2
+</li><li>
+布は<strong>灰色の絵</strong>で作り、ゲームの中で色を掛けて染める。木の脚と布は別の部品
+</li><li>
+当たり判定は、座面のくぼみが埋まらない設定（<code>CollisionFidelity = Default</code>）。<code>Hull</code> だと、座ったときに体が浮く
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+名前は「楢の椅子」のように、木の種類で呼ぶ（「木の椅子」にしない）。木目は木の種類ごとの絵を使う（色を掛けて済ませない）
+</li><li>
+<strong>天板の板の幅をそろえる</strong>。傷に見える白い筋は入れない。つやは少しだけ
+</li><li>
+座れる物は、人の大きさに合わせる（背が低すぎる物は作り直しになった）
+</li><li>
+明かりの光を、絵に焼き込まない（昼も夜も同じに見えてしまう）
+</li><li>
+柄のある物（敷物など）は、候補を 6 つほど並べて選んでもらう
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の寸法を調べ、cm とスタッドで書く
+</li><li>
+<strong>品物の数を数える</strong>：木 7 種 × 布の色 × 形で、すぐ何十にもなる。アイコン・名前・作り方が、その数だけ要る
+</li><li>
+2D：前・横・上・人と並べた絵。村上の OK
+</li><li>
+3D：動く部品は、蝶番や引き出しの向きが分かるように原点を置く
+</li><li>
+自分のプレイスに取り込み、人のとなりに置いて、大きさ・木目・夜の見え方を見る。座る・開けるは、仕組みができてから試す。灯りは、たくさん並べて重くならないか見る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+品物は <code>EconomyRules</code>、置き方と支えは <code>SupportRules</code>・<code>PlotView</code>
+</li><li>
+使う・開けるの決まりは、サーバーで確かめる。使っている最中にしまう・抜けるときも決める
+</li><li>
+テスト：<code>placement</code>・<code>support</code>・<code>freeplace</code>・<code>kinds</code>・<code>craftgrid</code>・<code>itemmodel</code>・<code>dropmodel</code>・<code>icons</code>・<code>eventrules</code>・<code>firsts</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+家具を好きな角度で置く「家具配置モード」は、これから作る
+</li><li>
+人の家の家具を、だれが使えるか
+</li></ul>
+</section>
+<section id="s16">
+<h2>機械・作業台</h2>
+<p>例：作業台 <code>workbench</code>・炉 <code>furnace</code>・すり鉢 <code>mortar</code>・ベルトコンベア <code>conveyor_belt</code>・ジェルタンク <code>gel_tank</code>・組立機 <code>assembler</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>形を決める 2D</td><td>前・後ろ・横・上。つなぐ口（入る・出る）の場所と高さ</td></tr><tr><td>アイコン</td><td>1 つ。形が大事なので、3D から描いてから絵の調子にそろえるとよい</td></tr><tr><td>3D</td><td>いまの機械は、コードが部品で組んでいる。3D に替える物は #gm で聞く</td></tr><tr><td>音と動き</td><td>動いているときの音、回る所</td></tr></tbody></table></div>
+<h3>大きさと作り</h3>
+<ul><li>
+作業台・炉・入れ物は 2,000 三角形、自動の機械は 3,000 まで
+</li><li>
+マスの倍数に収める。高さを 1 マスちょうどにしない（低い天井の家で、上に物が置けなくなる）
+</li><li>
+向きは 0 が北・1 が東・2 が南・3 が西。<strong>つなぐ口の高さは、前と後ろで同じ</strong>にする
+</li><li>
+天面が平らかどうかで、上に物を積めるかが変わる。決めてから形を作る
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+何をする機械か、見て分かる形にする（どこから入れ、どこから出るか）
+</li><li>
+いまの形の手本：タンクは透明な瓶に黒い丸いふた、組立機はステンレスの箱をベルトが左から右へ通る形、伐採機と採掘機は回る台にロボットの腕
+</li><li>
+工業製品を、画像の AI だけで直さない（描くたびに形が変わる）
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の機械の写真で、部品とつなぎ目を調べる
+</li><li>
+2D：口の場所を矢印で書いた図。村上の OK
+</li><li>
+3D：動く所は別の部品にし、回る中心を原点にする
+</li><li>
+自分のプレイスで、4 つの向き全部で、コンベアやタンクとつないで試す
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>EconomyRules</code>・<code>MachineRules</code>・<code>ConveyorLook</code>・<code>PlotView</code>・<code>SupportRules</code>・<code>Smelting</code>
+</li><li>
+テスト：<code>machinereview</code>・<code>conveyor</code>・<code>hub</code>・<code>tank</code>・<code>assembler</code>・<code>automation</code>・<code>smelting</code>・<code>support</code>・<code>kinds</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+いまの機械を、どの順に本番用の 3D に替えるか
+</li></ul>
+</section>
+<section id="s17">
+<h2>鉱床・岩・自然の置き物</h2>
+<p>例：銅 <code>copper</code>・鉄 <code>iron</code>・水晶 <code>quartz</code>・岩 <code>rock</code>・粘土 <code>clay</code>・朽ち木</p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>鉱床の色の絵</td><td>岩の形は 5 つを全部の鉱石で使い回し、<strong>絵だけを変える</strong></td></tr><tr><td>置き物の 3D</td><td><code>assets/meshes/veins/&lt;名前&gt;.glb</code></td></tr><tr><td>採ったあとの 3D</td><td>採れる物はいつも（<code>&lt;名前&gt;_after</code>）</td></tr><tr><td>採れる品物</td><td>アイコンと 3D。<a href="#s12">材料</a>へ</td></tr></tbody></table></div>
+<h3>大きさと作り</h3>
+<ul><li>
+鉱床は 1,500 三角形まで。床から 6.2 スタッド（人の背より高い）以上
+</li><li>
+採集の置き物は 4,000 まで、平均 2,500。絵は 2,048
+</li><li>
+細かい形（数万面）で本物の凹凸を作り、軽くして、色・凹凸・つやを焼き付ける
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+<strong>鉱床は、坑道の壁から顔を出す張り出し</strong>にする。床に転がった岩にしない。割れた面と裂け目のある、ゴツゴツした形
+</li><li>
+岩の地は一色（まだらにすると、濡れて見える）
+</li><li>
+金は薄い黄色の箔、銀は砂粒の層、水晶は硬いガラス。くわしくは<a href="#s12">材料</a>
+</li><li>
+苔や土は、実物の付く所（上の面・北側・割れ目）に付ける
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実物の写真（露頭・坑道・倒木）で、割れ方と色を調べる
+</li><li>
+2D：正面と、坑道や森に置いた絵。村上の OK
+</li><li>
+3D：深い裂け目は、軽くすると面が折れ返る。形は外の輪郭だけにし、裂け目は凹凸の絵（ノーマル）に焼く
+</li><li>
+<strong>折れ返った面の数を数え、ワイヤーフレームを見る</strong>
+</li><li>
+自分のプレイスで、暗い坑道・昼・夜の見え方と、採ったあとを見る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>Gather</code>・<code>MineProps</code>・<code>World</code>・<code>NatureLayout</code>・<code>RockFaces</code>
+</li><li>
+場所を足すと、その下の土地が買えなくなる。足す場所は村上に確かめる
+</li><li>
+テスト：<code>mineprops</code>・<code>veinwall</code>・<code>mine</code>・<code>clay</code>・<code>deadwood</code>・<code>rockfaces</code>・<code>nature</code>・<code>kinds</code>
+</li></ul>
+</section>
+<section id="s18">
+<h2>生き物（虫・魚・動物・敵）</h2>
+<p>例：クワガタ <code>stag_beetle</code>・ホタル <code>firefly</code>・コイ <code>carp</code>・ナマズ <code>catfish</code>・鶏 <code>chicken</code>・スライム <code>slime</code></p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>形を決める 2D</td><td>横・上・前。動く姿</td></tr><tr><td>虫の 3D</td><td>歩く形 <code>veins/bug_&lt;id&gt;.glb</code> と、飛ぶ形 <code>veins/bug_fly_&lt;id&gt;.glb</code>。骨入り</td></tr><tr><td>魚の 3D</td><td><code>veins/fish_&lt;id&gt;.glb</code>。背骨に骨</td></tr><tr><td>動物・敵の 3D と動き</td><td><code>veins/&lt;名前&gt;.glb</code> と、<code>assets/animations/&lt;名前&gt;_&lt;動き&gt;.rbxmx</code></td></tr><tr><td>アイコン</td><td>持ち物になる物だけ</td></tr></tbody></table></div>
+<p>フィールドと落とし物で、同じ 3D を使います。</p>
+<h3>大きさと作り</h3>
+<ul><li>
+虫 6,000 三角形・絵 1,024、魚 1,500・1,024、動物と敵 4,000・512〜1,024
+</li><li>
+虫は、羽根（<code>_wing_l</code>・<code>_wing_r</code>・<code>_fore_l</code>・<code>_fore_r</code>）と光る所（<code>_lantern</code>）を部品の名前で分ける。体は 1 つだけ。大きさはゲームの長さで書き出す
+</li><li>
+魚は、頭が +X・背が +Z、背骨は 5 本
+</li><li>
+骨の重みは、1 つの頂点に 4 本まで
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+足・ひれ・ひげ・羽根の<strong>数と付き方を、図鑑で確かめる</strong>（ナマズのひげは上 2 本・下 2 本、など）
+</li><li>
+薄いひれやひげは、軽くするときに欠けやすいので、間引かない
+</li><li>
+飛ぶ虫は、体を 45 度に傾け、足を開いた形にする
+</li><li>
+落とした魚は動かさず、横に寝かせる
+</li><li>
+倒した動物は、横に倒れるだけ。血や傷は描かない
+</li><li>
+歩く動きは、着いた足が地面を滑らないようにする
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+図鑑と動画で、形と歩き方・泳ぎ方を調べる
+</li><li>
+2D：横・上・前と、動く姿。村上の OK
+</li><li>
+3D：形 → 向きをそろえる → 軽くする → 毛や模様を描く → 骨 → 動き。毛の長い動物は、画像から 3D を作る AI だと耳や首の毛が破れるので、毛を別に作る
+</li><li>
+動きのいちばん上の骨の名前を、形の部品名と同じにする（ちがうと、体の位置が動かない）。骨も取り込みで 180 度回る
+</li><li>
+自分のプレイスで、歩く・飛ぶ・泳ぐ・捕まえる・倒れるを試す
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+虫と魚：<code>CatchRules</code>・<code>SeasonalRules</code>・<code>DeadwoodBugs</code>・<code>BugWalkRules</code>・<code>BugFlap</code>。動物と敵：<code>CombatRules</code>（<code>Monsters</code>）・<code>NatureLayout</code>
+</li><li>
+ダメージと当たりはサーバーで決める
+</li><li>
+テスト：<code>bugwalk</code>・<code>bugflap</code>・<code>deadwood</code>・<code>combat</code>・<code>carcass</code>・<code>itemmodel</code>・<code>dropmodel</code>・<code>kinds</code>・<code>eventrules</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+敵の強さ・落とす物・出る場所は案として出し、村上が決める。新しい敵は、作る前に Issue で相談する
+</li></ul>
+</section>
+<section id="s19">
+<h2>町・見どころ・地形</h2>
+<p>例：町・町の名所・谷・滝・橋・お花畑・集会場</p>
+<p>場所の案は、ワールドデータベース（<code>docs/worldgen/world-database/</code>。読みやすい版は <a href="https://keeponbeat.github.io/homecraft-docs/worlddb-ja.html">https://keeponbeat.github.io/homecraft-docs/worlddb-ja.html</a> ）に 1 か所 1 ページで集めています。寸法と考え方の決まりは <code>docs/worldgen/common.md</code> です。</p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>案のページ</td><td>型（<code>docs/worldgen/templates/</code>）を写して書く。地面・植物・水が主役なら <code>field-parts</code>、建物が主役なら <code>architecture</code>、町は <code>towns</code></td></tr><tr><td>雰囲気の絵</td><td>近く・遠く・夜の 3 枚</td></tr><tr><td>真上からの図</td><td>地形と町は、マスの目盛りを入れる</td></tr><tr><td>3D</td><td>2D の OK のあと。地形は Houdini、建物はゲームの建材で組む</td></tr></tbody></table></div>
+<h3>大きさ</h3>
+<ul><li>
+マス（112 cm）の倍数で考える。小道 2・荷馬車の道 4・すれ違える道 7 マス以上。門と橋の下は高さ 4 マス以上
+</li><li>
+部屋の入口は幅 1・高さ 2 マス、天井は 3 マス以上
+</li><li>
+町と町の間は走って 2〜3 分。見どころは、走って 30 秒（約 130 m）ごと
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+<strong>そこで遊びたくなるか、近くに住みたくなるか</strong>で考える。どの場所にも、遊びと言い伝えを持たせる。木を並べただけの広い場所は作らない
+</li><li>
+平らな所と、山・丘・谷を混ぜる
+</li><li>
+<strong>建物は、なるべくゲームの中の建材で建てる</strong>。足りない建材は提案し、専用の 3D は最後の手段
+</li><li>
+デッキ・ベンチ・焚き火を、見どころに作り付けない（置くかは場所ごとに決める）
+</li><li>
+実在の場所や、ほかの作品の形・名前を写さない。仕組みだけを参考にする
+</li><li>
+地形を足すときは、まわりに特徴のない「ふち」を付け、となりとなじませる
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実在の町や地形を調べ、なぜその形になったかを書く
+</li><li>
+案のページと絵を、プルリクに出す。村上の OK（F は採用、X は見送り）
+</li><li>
+3D：建物は自分のプレイスで建てる。<strong>地形の元（Houdini）は村上が持つ</strong>ので、形の案と図までを出す
+</li><li>
+自分のプレイスで歩き、入口・道の幅・見晴らし・夜の暗さを見る
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>WorldMap</code>・<code>TownLayout</code>・<code>NatureLayout</code>・<code>TerrainSlots</code>。置き物はコードが置くので、プレイスに手で置かない
+</li><li>
+テスト：<code>worldmap</code>・<code>townlayout</code>・<code>nature</code>・<code>terrain</code>
+</li></ul>
+</section>
+<section id="s20">
+<h2>アイコン（2D）</h2>
+<p>持ち物・ホットバー・作業台・お店・サイトで使う、品物の絵です。品物 1 つに 1 枚要ります。</p>
+<h3>用意する物</h3>
+<ul><li>
+あなたが作るのは<strong>案の絵</strong>（1,024×1,024 の PNG）。ゲームに入る形にする仕上げは、村上の PC でする
+</li><li>
+絵を作った方法（手描きか、使った AI のモデルの名前）と、見た写真の出どころ
+</li></ul>
+<h3>守ること</h3>
+<ul><li>
+絵画のような、やわらかい半写実。<strong>写真のようにリアルにしない</strong>。こどもが見て楽しい絵にする
+</li><li>
+光は左上から。影・文字・枠・手や人は入れない。物は 1 つだけ（束で 1 つの品物なら束）
+</li><li>
+物を真ん中に置き、枠の 86% ほどに収める
+</li><li>
+<strong>ゲームでは 128 ピクセルほどのマスに出る</strong>。縮めて、似た品物と見分けられるか見る
+</li><li>
+血・傷・内臓は描かない
+</li><li>
+3D と同じ物に見えること。形が決まった物は、3D から描いた絵を元にしてよい
+</li><li>
+緑や紫の背景で描いて抜くときは、その物に使わない色を選ぶ（ふつうは緑、緑の物はマゼンタ、両方ある物は青）。ふちに背景の色が残っていないか見る
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+部品の形・比・数・色を、写真で調べる
+</li><li>
+案を 2〜4 枚描き、<strong>いまあるアイコンと並べた絵</strong>を作る
+</li><li>
+プルリクか Issue で見せる。村上の OK
+</li><li>
+ここから先は村上の側でする：背景を抜く → <code>art/icons/final/</code> に <code>&lt;id&gt;.png</code> と <code>&lt;id&gt;-256.png</code> を置く → まとめ絵（ゲームが読む 1 枚の絵）を作って上げる
+</li><li>
+それまで、ゲームの中は仮のアイコンのままでよい。<code>icons.test</code> がその品物で落ちることを、プルリクに書く
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>art/icons/manifest.mjs</code>（描くための説明の一覧）に足すのは村上の側。プルリクに、絵の説明（形・色・部品の数）を書いておく
+</li><li>
+<code>ItemIconsData.luau</code> は台本が書き出すので、手で直さない
+</li><li>
+品物の種類分けは <code>web/data.js</code> の <code>category</code> で決まる。先に足さないと「そのほか」に入る
+</li><li>
+テスト：<code>icons</code>
+</li></ul>
+</section>
+<section id="s21">
+<h2>動きと音</h2>
+<p>例：剣の 3 連撃・斧で木を切る・虫取り網を振り下ろす・土を掘る音</p>
+<h3>用意する物</h3>
+<div class="table-wrap"><table><thead><tr><th>物</th><th>決まり</th></tr></thead><tbody><tr><td>人の動き</td><td>R15。右手の <code>&lt;名前&gt;_r.rbxmx</code> と左手の <code>&lt;名前&gt;_l.rbxmx</code>。<code>assets/animations/</code></td></tr><tr><td>音</td><td><code>assets/sounds/&lt;名前&gt;.wav</code>（.ogg・.mp3・.flac も可）</td></tr><tr><td>予定表</td><td>当たる瞬間・音の時刻。プルリクに書く</td></tr></tbody></table></div>
+<h3>守ること</h3>
+<ul><li>
+<strong>当たる瞬間に印（KeyframeMarker）を付ける</strong>。例 <code>apex</code>・<code>hit</code>。動き・当たり・音・土煙の時刻を、印でそろえる
+</li><li>
+重い物は遅く、軽い物は速く。振る前のためと、振ったあとの戻りを作る
+</li><li>
+右手と左手の両方を作る（左は、右を鏡に映す）
+</li><li>
+道具の向きは、ゲームと同じ向きで合わせる（Blender の中と 180 度ちがうことがある）
+</li><li>
+音は 7 分まで。頭の無音は切る。音割れさせない
+</li><li>
+音の権利をはっきりさせる：自分で録るか作る、CC0、または Roblox が配っている音だけ。出どころを書く
+</li><li>
+怖い悲鳴・苦しむ声は入れない
+</li></ul>
+<h3>手順</h3>
+<ol><li>
+実際の動きを動画で見て、足・腰・腕の順番と時間を書き出す
+</li><li>
+叩き台を作る（手付け、またはモーションの素材）。素材は、ゲームに使ってよい条件かを確かめる
+</li><li>
+Blender で直し、R15 に焼き、Studio の KeyframeSequence にして書き出す（<code>docs/contributing/assets.md</code> の「アニメーション」）
+</li><li>
+自分のプレイスで試す：前・横から見る。道具が途中で 1 回転しないか、足が滑らないか。歩きながらも試す
+</li><li>
+動画か連続写真をプルリクに付ける。村上は、動いている所を見て決める
+</li></ol>
+<h3>コードとテスト</h3>
+<ul><li>
+<code>ToolMotionRules</code>（音の名前・大きさ・始まり）、<code>ToolGatherRules</code>、<code>ComboRules</code>、<code>GatherMotionRules</code>
+</li><li>
+テスト：<code>toolmotion</code>・<code>toolcombo</code>・<code>combo</code>・<code>hittest</code>・<code>gathermotion</code>・<code>armswing</code>
+</li></ul>
+<h3>決まっていない所</h3>
+<ul><li>
+まだ専用の動きがない道具（槍・鍬など）をどう振るか。作る前に #gm で聞く
+</li></ul>
+</section></main>
+</div>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

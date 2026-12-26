@@ -11,7 +11,7 @@
 <body class="doc-contrib" data-doc="contrib" data-lang="de" data-bodies="ja,de,en">
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="contrib_t">HOMECRAFT – Mitmachen</h1><p data-ui="contrib_s" class="tagline">Wie du als Contributor und GM ins Team kommst und mit Claude entwickelst</p></div></div>
+    <div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1 data-ui="contrib_t">HOMECRAFT – Mitmachen</h1><p data-ui="contrib_s" class="tagline">Wie du als Contributor und GM ins Team kommst und mit einer KI deiner Wahl entwickelst</p></div></div>
     <nav class="doc-links"><a href="index.html" data-ui="top">Alle Dokumente</a></nav>
     <label class="lang"><span data-ui="language">Sprache</span><select id="lang-select" aria-label="Language"></select></label>
   </div>
@@ -21,8 +21,8 @@
 <section class="cover">
   <div class="cover-logo">H</div>
   <h1 data-ui="contrib_t">HOMECRAFT – Mitmachen</h1>
-  <p data-ui="contrib_s" class="cover-sub">Wie du als Contributor und GM ins Team kommst und mit Claude entwickelst</p>
-  <p class="cover-for" data-ui="for_contrib" data-date="2026-12-09">Für Contributors und GMs (Stand 2026-12-09)</p>
+  <p data-ui="contrib_s" class="cover-sub">Wie du als Contributor und GM ins Team kommst und mit einer KI deiner Wahl entwickelst</p>
+  <p class="cover-for" data-ui="for_contrib" data-date="2026-12-26">Für Contributors und GMs (Stand 2026-12-26)</p>
   <dl class="cover-urls">
     <dt data-ui="html">Link zu diesem Dokument</dt><dd><a href="https://keeponbeat.github.io/homecraft-docs/contrib-de.html">https://keeponbeat.github.io/homecraft-docs/contrib-de.html</a></dd>
     <dt data-ui="repo">Repository des Spiels</dt><dd><a href="https://github.com/homecraft-dev-team/homecraft-roblox">https://github.com/homecraft-dev-team/homecraft-roblox</a></dd>
@@ -30,10 +30,12 @@
   <p data-ui="wip" class="cover-wip">Das Spiel ist in Entwicklung. Inhalte können sich noch ändern.</p>
 </section>
 <div class="layout">
-  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Inhalt</h2><ol><li><a href="#s1">Ins Team kommen</a></li><li><a href="#s2">Was du brauchst</a></li><li><a href="#s3">Wo du arbeitest (Studio)</a></li><li><a href="#s4">So arbeitest du mit Claude</a></li><li><a href="#s5">Dokumente, die Claude benutzt</a></li><li><a href="#s6">So stellst du einen Pull Request</a></li><li><a href="#s7">GM-Aufgaben</a></li><li><a href="#s8">Bilder und 3D erzeugen (mit Grafikkarte)</a></li></ol></nav>
+  <nav class="toc" aria-label="contents"><h2 data-ui="contents">Inhalt</h2><ol><li><a href="#s1">Ins Team kommen</a></li><li><a href="#s2">Was du brauchst</a></li><li><a href="#s3">Wo du arbeitest (Studio)</a></li><li><a href="#s4">So arbeitest du mit der KI</a></li><li><a href="#s5">Dokumente, die die KI benutzt</a></li><li><a href="#s6">So stellst du einen Pull Request</a></li><li><a href="#s7">GM-Aufgaben</a></li><li><a href="#s8">Bilder und 3D erzeugen (mit Grafikkarte)</a></li></ol></nav>
   <main id="content" lang="de"><p class="web-note">Quelle: <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.de.md">CONTRIBUTING.de.md</a> (Übersetzung; maßgeblich ist die japanische Fassung <a href="https://github.com/homecraft-dev-team/homecraft-roblox/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>)</p><p class="note"><strong>Wie man spielt, steht in der „<a href="https://keeponbeat.github.io/homecraft-docs/playguide/">HOMECRAFT-Spielanleitung</a>“</strong> (13 Sprachen, mit Bildschirmfotos aus dem Spiel). Lies sie zuerst, um das Spiel kennenzulernen.</p>
 <p>Diese Anleitung ist für alle, die HOMECRAFT (Roblox) zusammen mit Murakami entwickeln. Die japanische Fassung ist <code>CONTRIBUTING.md</code> (sie ist maßgeblich). Die englische Fassung ist <code>CONTRIBUTING.en.md</code>. Lesefreundliche Fassungen (HTML) gibt es unter <a href="https://keeponbeat.github.io/homecraft-docs/">https://keeponbeat.github.io/homecraft-docs/</a>.</p>
-<p>Was das Spiel ist, steht in der „Spielanleitung“, was als Nächstes kommt in der „Roadmap“ und die GM-Aufgaben im „GM-Handbuch“ (alles auf der Seite oben). Hier geht es darum, <strong>wie du ins Team kommst</strong> und <strong>wie du zusammen mit Claude entwickelst</strong>.</p>
+<p>Was das Spiel ist, steht in der „Spielanleitung“, was als Nächstes kommt in der „Roadmap“ und die GM-Aufgaben im „GM-Handbuch“ (alles auf der Seite oben). Hier geht es darum, <strong>wie du ins Team kommst</strong> und <strong>wie du zusammen mit einer KI entwickelst</strong>.</p>
+<p><strong>Welche KI du benutzt, ist egal</strong> (Claude Code, Codex, Cursor, Gemini CLI, Copilot in VS Code usw.). „Die KI“ in dieser Anleitung ist die KI, die du benutzt. Wo in anderen Dokumenten „Claude“ steht, lies es als deine KI (nur „Murakamis Claude“ meint die KI von Murakami).</p>
+<p><strong>Wenn du Assets machst</strong> (Gegenstände, Möbel, Pflanzen usw.), lies auch die Anleitungen nach Art in <a href="assets-ja.html"><code>docs/assets/README.md</code></a> (nur auf Japanisch; deine KI kann sie lesen und dir in deiner Sprache erklären).</p>
 <section id="s1">
 <h2>1. Ins Team kommen</h2>
 <ol><li>
@@ -47,89 +49,104 @@
 </li><li>
 <strong>Eigener Place</strong>: Murakami legt deinen eigenen Place „HOMECRAFT テスト-&lt;dein GitHub-Name&gt;“ (gehört der Gruppe) an und schickt dir in Discord den Namen des Spiels und die placeId. Mit der Arbeit fängst du an, wenn er da ist.
 </li><li>
-<strong>Altersprüfung</strong>: Der gemeinsame Test-Place läuft mit Team Create (mehrere bearbeiten gleichzeitig). Um ihn zu betreten, musst du in Roblox die Altersprüfung (Ausweis oder Altersschätzung per Gesicht) abgeschlossen haben.
-</li><li>
-<strong>Fork und Klon</strong>: Das übernimmt Claude (siehe 2.). Wenn du es selbst machst: Forke das Repository auf GitHub in dein Konto und klone es lokal (<code>git clone</code>).
+<strong>Fork und Klon</strong>: Das übernimmt die KI (siehe 2.). Wenn du es selbst machst: Forke das Repository auf GitHub in dein Konto und klone es lokal (<code>git clone</code>).
 </li></ol>
 </section>
 <section id="s2">
 <h2>2. Was du brauchst</h2>
-<p><strong>Die Einrichtung kann Claude übernehmen</strong>: Installiere Claude Code (<a href="https://claude.com/claude-code">https://claude.com/claude-code</a>), öffne es und sag: „Richte meinen PC nach <code>docs/contributing/claude-setup.md</code> aus <code>homecraft-dev-team/homecraft-roblox</code> auf GitHub ein.“ (Fork und Klon macht Claude auch.) Installationen und Anmeldungen klickst du selbst; Claude zeigt die Befehle und prüft das Ergebnis.</p>
-<div class="table-wrap"><table><thead><tr><th>Was</th><th>Wofür</th></tr></thead><tbody><tr><td>Roblox Studio</td><td>Das Spiel öffnen und testen</td></tr><tr><td>Rojo 7.7.1 und das Rojo-Plugin für Studio</td><td><code>src/</code> (die Quelle des Codes) in Studio übertragen. Das Plugin kommt mit <code>rojo plugin install</code></td></tr><tr><td>git, GitHub CLI (<code>gh</code>) und Git LFS</td><td>Fork, Branches, Pull Requests. Große Dateien (3D, Sound usw.) landen in Git LFS</td></tr><tr><td>Claude Code</td><td>Die KI, mit der du entwickelst. Im Ordner des Repositorys öffnen</td></tr><tr><td>MCP-Server von Studio</td><td>Damit Claude Studio steuern kann (Tests laufen lassen, mit Play prüfen)</td></tr><tr><td>(für 3D) Blender 5.2 und MCP for Blender</td><td>Damit Claude Blender steuern kann</td></tr><tr><td>Node.js</td><td><code>node tools/export_guide.mjs</code> (erzeugt den Inhalt des Spielanleitung-Fensters aus der Webseite)</td></tr><tr><td>(für Bilder/Sound, optional) Asphalt 2.0.2</td><td>Bilder und Sounds lokal in Studio testen (<code>asphalt sync studio</code>, kein Schlüssel nötig). <code>docs/contributing/assets.md</code></td></tr><tr><td>(mit Grafikkarte) ComfyUI</td><td>Bilder und 3D erzeugen. <code>docs/contributing/comfyui-setup.md</code></td></tr></tbody></table></div>
+<p><strong>Die Einrichtung kann die KI übernehmen</strong>: Installiere das KI-Werkzeug, das du benutzen willst, öffne es und sag: „Richte meinen PC nach <code>docs/contributing/ai-setup.md</code> aus <code>homecraft-dev-team/homecraft-roblox</code> auf GitHub ein.“ (Fork und Klon macht die KI auch.) Installationen und Anmeldungen klickst du selbst; die KI zeigt die Befehle und prüft das Ergebnis.</p>
+<h3>Welche KI geht</h3>
+<p>Jede KI, die Dateien auf deinem PC lesen und schreiben, Befehle ausführen und sich mit MCP verbinden kann (so steuert eine KI Studio und andere Programme).</p>
+<div class="table-wrap"><table><thead><tr><th>KI-Werkzeug</th><th>Wie es die Regeln liest</th><th>Verbindung mit Studio</th></tr></thead><tbody><tr><td>Claude Code</td><td>Liest <code>CLAUDE.md</code> selbst</td><td>Schnellverbindung in Studio</td></tr><tr><td>Codex CLI</td><td>Liest <code>AGENTS.md</code> selbst</td><td>Schnellverbindung in Studio</td></tr><tr><td>Cursor</td><td>Liest <code>AGENTS.md</code> selbst</td><td>Schnellverbindung in Studio</td></tr><tr><td>VS Code (GitHub Copilot)</td><td>Liest <code>AGENTS.md</code> selbst</td><td>Schnellverbindung in Studio</td></tr><tr><td>Gemini CLI</td><td>Liest <code>GEMINI.md</code> selbst (führt zu <code>AGENTS.md</code>)</td><td>Schnellverbindung in Studio</td></tr><tr><td>Antigravity und andere KIs mit MCP</td><td>Gib ihr die „erste Nachricht“ unten</td><td>Schnellverbindung oder JSON-Einstellung</td></tr><tr><td>KIs nur zum Chatten im Browser (ohne MCP)</td><td>Nötige Dokumente hineinkopieren</td><td>Geht nicht. Code übertragen, testen und speichern machst du selbst</td></tr></tbody></table></div>
+<ul><li>
+Verbindlich ist bei jeder KI nur <code>CLAUDE.md</code>. <code>AGENTS.md</code> und <code>GEMINI.md</code> sind Eingänge, die dorthin führen.
+</li><li>
+Ausprobiert hat Murakami das nur mit Claude Code. Wenn du mit einer anderen KI nicht weiterkommst, schreib es in #gm oder in ein Issue (wir verbessern die Anleitung).
+</li></ul>
+<p><strong>Erste Nachricht</strong> (bei jedem neuen Chat; ersetze die Teile in 〔 〕):</p>
+<pre><code>Lies AGENTS.md und dann CLAUDE.md bis zum Ende, in der dort genannten Reihenfolge, bevor du anfängst.
+Ich bin Contributor. Mein GitHub-Name ist 〔lena-dev〕.
+In Studio darfst du nur meinen eigenen Place „HOMECRAFT テスト-〔lena-dev〕“ (placeId 〔123456789〕) öffnen.
+Sprich mit mir auf 〔Deutsch〕.</code></pre>
+<h3>Werkzeuge</h3>
+<div class="table-wrap"><table><thead><tr><th>Was</th><th>Wofür</th></tr></thead><tbody><tr><td>Roblox Studio</td><td>Das Spiel öffnen und testen</td></tr><tr><td>Rojo 7.7.1 und das Rojo-Plugin für Studio</td><td><code>src/</code> (die Quelle des Codes) in Studio übertragen. Das Plugin kommt mit <code>rojo plugin install</code></td></tr><tr><td>git, GitHub CLI (<code>gh</code>) und Git LFS</td><td>Fork, Branches, Pull Requests. Große Dateien (3D, Sound usw.) landen in Git LFS</td></tr><tr><td>Dein KI-Werkzeug (Tabelle oben)</td><td>Die KI, mit der du entwickelst. Im Ordner des Repositorys öffnen</td></tr><tr><td>MCP-Server von Studio</td><td>Damit die KI Studio steuern kann (Tests laufen lassen, mit Play prüfen, speichern). In Studio enthalten</td></tr><tr><td>(für 3D) Blender 5.2 und MCP for Blender</td><td>Damit die KI Blender steuern kann</td></tr><tr><td>Node.js</td><td><code>node tools/export_guide.mjs</code> (erzeugt den Inhalt des Spielanleitung-Fensters aus der Webseite)</td></tr><tr><td>(für Bilder/Sound, optional) Asphalt 2.0.2</td><td>Bilder und Sounds lokal in Studio testen (<code>asphalt sync studio</code>, kein Schlüssel nötig). <code>docs/contributing/assets.md</code></td></tr><tr><td>(mit Grafikkarte) ComfyUI</td><td>Bilder und 3D erzeugen. <code>docs/contributing/comfyui-setup.md</code></td></tr></tbody></table></div>
 </section>
 <section id="s3">
 <h2>3. Wo du arbeitest (Studio)</h2>
-<p>Es gibt drei Places.</p>
-<ul><li>
-<strong>Dein eigener Place</strong> „HOMECRAFT テスト-&lt;dein GitHub-Name&gt;“: gehört der Gruppe, nur du benutzt ihn. Hier bringst du den Code deines Branches mit Rojo hinein und testest. Murakami legt ihn an (nachdem du deinen GitHub-Namen genannt hast).
+<p><strong>In Studio öffnest du nur deinen eigenen Place.</strong> Es gibt zwei Abläufe (Murakami, 2026-12-26).</p>
+<p><strong>Wenn du baust</strong></p>
+<ol><li>
+<strong>Deinen eigenen Place in Studio öffnen und dort arbeiten</strong> (bei jedem Zwischenstand speichern)
 </li><li>
-<strong>Der gemeinsame Test-Place</strong> „HOMECRAFT テスト“: mit Team Create bearbeiten mehrere Leute gleichzeitig. Gemergten Code bringt Murakami hinein. Zusammen mit GMs spielt ihr das Spiel, das Murakami [veröffentlicht] hat.
+<strong>Auf GitHub einen Pull Request stellen</strong> (Code und die Dateien in <code>assets/</code>)
 </li><li>
-<strong>Das Live-Spiel</strong> „HOMECRAFT“: nicht anfassen.
-</li></ul>
+<strong>Murakami mergt und bringt es in den gemeinsamen Test-Place</strong>
+</li></ol>
+<p><strong>Wenn du zum Testen spielst</strong></p>
+<ol><li>
+<strong>In Roblox das Testspiel „HOMECRAFT テスト“ öffnen und spielen</strong> (ohne Studio. Spielbar ist es, sobald Murakami es [veröffentlicht] hat)
+</li></ol>
+<p>Die drei Places:</p>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>Was du tust</th></tr></thead><tbody><tr><td><strong>Dein eigener Place</strong> „HOMECRAFT テスト-&lt;dein GitHub-Name&gt;“ (gehört der Gruppe; Murakami legt ihn an)</td><td>Hier machst du alles. Den Code deines Branches mit Rojo hineinbringen, Tests laufen lassen, mit Play prüfen und <strong>hier speichern</strong></td></tr><tr><td><strong>Der gemeinsame Test-Place</strong> „HOMECRAFT テスト“</td><td><strong>Nicht in Studio öffnen.</strong> Gemergtes bringt Murakami hinein. Als Roblox-Spiel spielen, nachdem Murakami es [veröffentlicht] hat, ist in Ordnung</td></tr><tr><td><strong>Das Live-Spiel</strong> „HOMECRAFT“</td><td>Nicht in Studio öffnen. Spielen ist in Ordnung</td></tr></tbody></table></div>
+<h3>Regeln fürs Speichern</h3>
+<ol><li>
+<strong>Speichere bei jedem Zwischenstand und am Ende (bevor du Studio schließt) in deinen eigenen Place.</strong> In Studio: [Datei] → [In Roblox speichern] (Strg+S). Macht es die KI: <code>save_place</code> in MCP
+</li><li>
+Vor dem Speichern prüfen: Ist dein eigener Place offen (Name und placeId), ist Play beendet, sind die Tests fertig?
+</li><li>
+<strong>Der Code wird in git gespeichert.</strong> Den Place zu speichern reicht nicht; es kommt weder bei Murakami noch im Pull Request an. Ändere die Dateien in <code>src/</code>, committe in deinen Branch und pushe. In git liegen die Dateien aus <code>src/</code>, <code>tests/</code>, <code>assets/</code>, <code>web/</code>, <code>docs/</code> usw. Nur im Place liegen das Gelände, von Hand in Studio platzierte Dinge und importiertes 3D (die originale .glb gehört deshalb nach <code>assets/</code>)
+</li><li>
+Speichern ist nicht Veröffentlichen (andere sehen es nicht). Nur wenn andere es spielen sollen, wählst du bei deinem eigenen Place [In Roblox veröffentlichen]
+</li><li>
+Eine KI kann jeden Place umschreiben, den du öffnen kannst (offizieller Hinweis von Roblox). Gib ihr die placeId in der „ersten Nachricht“ oben. Taucht in <code>list_roblox_studios</code> ein anderer Place auf, hör auf und schließe ihn
+</li></ol>
 <h3>Was du ändern willst – und wo</h3>
-<div class="table-wrap"><table><thead><tr><th>Was du ändern oder prüfen willst</th><th>Wo</th><th>Ablauf</th></tr></thead><tbody><tr><td>Code (<code>src/</code>) und Tests (<code>tests/</code>)</td><td>Dein eigener Place, mit Rojo verbunden</td><td>Branch → alle Tests → Pull Request</td></tr><tr><td>Lage von Objekten (Städte, Gebäude, Bäume, Felsen, Erzadern, Insekten usw.)</td><td>Die Platzierung im Code (<code>TownLayout</code>, <code>NatureLayout</code>, <code>MineLayout</code>, <code>WorldMap</code>, <code>MineProps</code> usw.), in deinem eigenen Place</td><td>Wie Code (Pull Request). Die Objekte setzt der Code beim Spielstart; im Workspace des Place liegt fast nichts</td></tr><tr><td>Kleine Geländeänderungen</td><td>Direkt im gemeinsamen Test-Place in Studio</td><td>In #gm schreiben, was du geändert hast. [Veröffentlichen] macht Murakami</td></tr><tr><td>Dinge, die nur im Place liegen (im Explorer alles, was Rojo nicht verwaltet: Lighting, StarterGui, SoundService, Objekte im Workspace usw.) und ihre Eigenschaften</td><td>Direkt im gemeinsamen Test-Place</td><td>Prüfe vorher, ob Code den Wert setzt (Lighting wird z. B. von <code>Weather</code> gesteuert und springt bei Play zurück – dann den Code ändern, Pull Request). Danach in #gm schreiben</td></tr><tr><td>Große Geländeänderungen (Form von Bergen, Flüssen, Küsten)</td><td>Die Houdini-Quelle (<code>houdini/</code>)</td><td>Erst in #gm mit Murakami absprechen (siehe „Wo das Gelände gespeichert ist“)</td></tr><tr><td>3D, Animationen, Bilder, Sound</td><td>Nach <code>assets/</code> legen und im eigenen Place testen</td><td>Im Pull Request eintragen, was hochgeladen werden soll. Hochladen tut Murakami (siehe 4.)</td></tr><tr><td>Webseite, Spielanleitung-Fenster</td><td><code>web/</code> (<code>ja.js</code> ist die Quelle)</td><td>Pull Request. <code>node tools/export_guide.mjs</code></td></tr><tr><td>Allein spielen und prüfen</td><td>Play im eigenen Place</td><td></td></tr><tr><td>Mit mehreren prüfen (Geben, PvP usw. – Spieler auf demselben Server)</td><td>Im eigenen Place [Test] → „Clients and Servers“ (2 oder mehr Spieler)</td><td></td></tr><tr><td>Speicher (DataStore), ob Daten nach dem Neuverbinden bleiben</td><td>Play im eigenen Place (echter Speicher, die Daten gehören nur zu deinem Spiel)</td><td></td></tr><tr><td>Nachrichten über Server hinweg (MessagingService)</td><td>Den eigenen Place [In Roblox veröffentlichen] und zwei Server betreten (mit maximal 1 Spieler pro Server landet der zweite auf einem anderen Server)</td><td></td></tr><tr><td>Ein halbfertiges Feature zusammen mit anderen Contributors oder Murakami testen und besprechen</td><td>Den eigenen Place [In Roblox veröffentlichen]; die anderen kommen <strong>nicht über Studio, sondern über Roblox (die Spielseite)</strong> hinein. Code und Aufbau zeigst du per Bildschirmfreigabe in Discord in deinem Studio</td><td>Die anderen öffnen deinen Place nicht in ihrem Studio (Team Create ist aus, also entstehen getrennte Kopien und wer später speichert, überschreibt). Nicht in den gemeinsamen Test-Place bringen (dort nur main)</td></tr><tr><td>Echte Geräte (Handy), zusammen mit GMs</td><td>Das veröffentlichte gemeinsame Testspiel (in Roblox spielen)</td><td>Nach dem Merge, sobald Murakami es [veröffentlicht] hat</td></tr><tr><td>Das Live-Spiel</td><td>Nicht anfassen</td><td>Veröffentlichen tut nur Murakami (<code>docs/contributing/release.md</code>)</td></tr></tbody></table></div>
-<p><strong>Wo das Gelände gespeichert ist</strong>: Das Roblox-Gelände (<code>Workspace.Terrain</code>) steckt im Place und wird bei Roblox gespeichert (nicht im git; ältere Stände bleiben im Versionsverlauf des Place). Die Quelle des HOMECRAFT-Geländes ist Houdini (<code>houdini/world.hiplc</code>). Die exportierten Höhen- und Höhlendaten (<code>houdini/export/</code>) kommen mit <code>tools/terrain_import.luau</code> in den Test-Place. Dabei wird das ganze Gelände überschrieben – Gelände, das du im Test-Place von Hand geändert hast, verschwindet beim nächsten Import aus Houdini. Wenn du es in #gm notierst, kann es vor dem Import auch in Houdini übernommen werden.</p>
+<div class="table-wrap"><table><thead><tr><th>Was du ändern oder prüfen willst</th><th>Wo</th><th>Ablauf</th></tr></thead><tbody><tr><td>Code (<code>src/</code>) und Tests (<code>tests/</code>)</td><td>Dein eigener Place, mit Rojo verbunden</td><td>Branch → alle Tests → Pull Request</td></tr><tr><td>Lage von Objekten (Städte, Gebäude, Bäume, Felsen, Erzadern, Insekten usw.)</td><td>Die Platzierung im Code (<code>TownLayout</code>, <code>NatureLayout</code>, <code>MineLayout</code>, <code>WorldMap</code>, <code>MineProps</code> usw.), in deinem eigenen Place</td><td>Wie Code (Pull Request). Die Objekte setzt der Code beim Spielstart; im Workspace des Place liegt fast nichts</td></tr><tr><td>Kleine Geländeänderungen</td><td>Im eigenen Place ausprobieren</td><td>Ort (Koordinaten), Änderung und Fotos vorher/nachher in ein Issue schreiben. In den gemeinsamen Place bringt es Murakami</td></tr><tr><td>Dinge, die nur im Place liegen (im Explorer alles, was Rojo nicht verwaltet: Lighting, StarterGui, SoundService, Objekte im Workspace usw.) und ihre Eigenschaften</td><td>Im eigenen Place ändern</td><td>Prüfe vorher, ob Code den Wert setzt (Lighting wird z. B. von <code>Weather</code> gesteuert und springt bei Play zurück – dann den Code ändern). Schreib den Pfad des Objekts, den Namen der Eigenschaft und die Werte vorher/nachher in den Pull Request. In den gemeinsamen Place bringt es Murakami</td></tr><tr><td>Große Geländeänderungen (Form von Bergen, Flüssen, Küsten)</td><td>Die Houdini-Quelle (<code>houdini/</code>)</td><td>Erst in #gm mit Murakami absprechen (siehe „Wo das Gelände gespeichert ist“)</td></tr><tr><td>3D, Animationen, Bilder, Sound</td><td>Nach <code>assets/</code> legen und im eigenen Place testen</td><td>Im Pull Request eintragen, was hochgeladen werden soll. Hochladen tut Murakami (siehe 4.)</td></tr><tr><td>Webseite, Spielanleitung-Fenster</td><td><code>web/</code> (<code>ja.js</code> ist die Quelle)</td><td>Pull Request. <code>node tools/export_guide.mjs</code></td></tr><tr><td>Allein spielen und prüfen</td><td>Play im eigenen Place</td><td></td></tr><tr><td>Mit mehreren prüfen (Geben, PvP usw. – Spieler auf demselben Server)</td><td>Im eigenen Place [Test] → „Clients and Servers“ (2 oder mehr Spieler)</td><td></td></tr><tr><td>Speicher (DataStore), ob Daten nach dem Neuverbinden bleiben</td><td>Play im eigenen Place (echter Speicher, die Daten gehören nur zu deinem Spiel)</td><td></td></tr><tr><td>Nachrichten über Server hinweg (MessagingService)</td><td>Den eigenen Place [In Roblox veröffentlichen] und zwei Server betreten (mit maximal 1 Spieler pro Server landet der zweite auf einem anderen Server)</td><td></td></tr><tr><td>Ein halbfertiges Feature zusammen mit anderen Contributors oder Murakami testen und besprechen</td><td>Den eigenen Place [In Roblox veröffentlichen]; die anderen kommen <strong>nicht über Studio, sondern über Roblox (die Spielseite)</strong> hinein. Code und Aufbau zeigst du per Bildschirmfreigabe in Discord in deinem Studio</td><td>Die anderen öffnen deinen Place nicht in ihrem Studio (Team Create ist aus, also entstehen getrennte Kopien und wer später speichert, überschreibt).</td></tr><tr><td>Echte Geräte (Handy), zusammen mit GMs</td><td>Das veröffentlichte Testspiel (in Roblox spielen, nicht in Studio)</td><td>Nach dem Merge, sobald Murakami es [veröffentlicht] hat</td></tr><tr><td>Das Live-Spiel</td><td>Nicht anfassen</td><td>Veröffentlichen tut nur Murakami (<code>docs/contributing/release.md</code>)</td></tr></tbody></table></div>
+<p><strong>Wo das Gelände gespeichert ist</strong>: Das Roblox-Gelände (<code>Workspace.Terrain</code>) steckt im Place und wird bei Roblox gespeichert (nicht im git). Die Quelle des HOMECRAFT-Geländes ist Houdini (<code>houdini/world.hiplc</code>). Wenn Murakami es exportiert und neu importiert, wird das ganze Gelände überschrieben. Halte Geländeänderungen deshalb in einem Issue fest (dann können sie auch in Houdini übernommen werden).</p>
 <h3>So benutzt du deinen eigenen Place</h3>
 <ul><li>
 <strong>Anfangen</strong>: Öffne deinen Place in Studio, starte im Ordner des Repositorys <code>rojo serve default.project.json</code> und klicke im Rojo-Plugin auf [Connect].
 </li><li>
 <strong>Code aktualisieren</strong>: Erstelle den Branch vom neuesten main (siehe 6.) und verbinde Rojo neu.
 </li><li>
-<strong>Gelände und 3D-Vorlagen aktualisieren</strong> (wenn sich der gemeinsame Test-Place geändert hat; am 2026-12-07 mit Murakami ausprobiert):
-<ol><li>
-Ist dein eigener Place offen, schließe ihn mit [Datei] → [Place schließen].
+<strong>Aufhören</strong>: Play beenden und in deinen eigenen Place speichern (siehe „Regeln fürs Speichern“). Rojo beenden.
 </li><li>
-Öffne den gemeinsamen Test-Place und speichere ihn mit [Datei] → [Kopie herunterladen] (engl. „Download a Copy“). Öffne die Kopie mit [Datei] → [Aus Datei öffnen].
+<strong>Wenn du neueres Gelände oder neuere 3D-Vorlagen willst</strong> (dein Place ist eine Kopie von dem Tag, an dem du ihn bekommen hast, und veraltet): Bitte Murakami in #gm. Murakami sagt dir dann, wie du ihn bekommst (ein fester Weg steht noch nicht fest). Was nur in deinem Place liegt, kann verloren gehen – kopiere es vorher. Geld und Gegenstände (DataStore) bleiben erhalten
 </li><li>
-Wähle [Datei] → [In Roblox speichern unter] und dort nicht ein neues Spiel, sondern dein vorhandenes Spiel „HOMECRAFT テスト-&lt;Name&gt;“, und überschreibe es. (Das Fenster zeigt danach deinen Place, ist aber noch aus der Datei geöffnet – verbinde Rojo hier nicht, sondern schließe es. Was du hier mit Rojo hineinbringst, wird nicht gespeichert.)
-</li><li>
-Öffne deinen Place neu aus Roblox, klicke in Rojo auf [Connect], damit der Code deines Branches wieder hineinkommt, und speichere.
-</li></ol>
-<ul><li>
-Die Daten im Speicher (DataStore) bleiben erhalten (sie gehören zum Spiel, nicht zur Place-Datei). Was nur in deinem Place lag, ist weg.
-</li><li>
-Für ein einzelnes Objekt reicht es auch, beide Places zu öffnen, das Objekt im gemeinsamen Place mit Strg+C zu kopieren und im eigenen an derselben Stelle mit Strg+V einzufügen (das alte vorher löschen).
-</li></ul>
-</li><li>
-<strong>Mit echten Servern testen</strong>: Deinen eigenen Place darfst du [in Roblox veröffentlichen] (das gemeinsame Testspiel und das Live-Spiel veröffentlicht nur Murakami).
+<strong>Mit echten Servern testen</strong>: Deinen eigenen Place darfst du [in Roblox veröffentlichen] (die anderen Spiele veröffentlicht nur Murakami)
 </li></ul>
 <h3>Regeln</h3>
 <ul><li>
-Das Live-Spiel (HOMECRAFT) <strong>öffnest und veröffentlichst du nicht</strong>. Veröffentlichen tut nur Murakami.
+Den gemeinsamen Test-Place, das Live-Spiel und die „HOMECRAFT テスト-&lt;Name&gt;“ der anderen <strong>öffnest du nicht in Studio, verbindest Rojo nicht damit und veröffentlichst sie nicht</strong>. Deine Rolle erlaubt das Öffnen vielleicht technisch; lass es trotzdem
 </li><li>
-Verbinde Rojo nicht mit dem gemeinsamen Test-Place (wegen Team Create kommen die Skripte deines Branches sofort bei allen an). Was in den von Rojo verwalteten Ordnern liegt (<code>ReplicatedStorage.Homecraft</code>, <code>ServerScriptService.Homecraft</code>, <code>StarterPlayerScripts</code>, <code>ServerStorage.HomecraftTests</code>), änderst du nicht von Hand in Studio (beim nächsten Rojo-Abgleich ist es weg).
+Was in den von Rojo verwalteten Ordnern liegt (<code>ReplicatedStorage.Homecraft</code>, <code>ServerScriptService.Homecraft</code>, <code>StarterPlayerScripts</code>, <code>ServerStorage.HomecraftTests</code>), änderst du nicht von Hand in Studio (beim nächsten Rojo-Abgleich ist es weg)
 </li><li>
-Tests und Claudes <code>execute_luau</code> laufen in deinem eigenen Place, nicht im gemeinsamen Test-Place (Tests verändern den Place kurzzeitig und stören die anderen, die gerade mitarbeiten).
+Tests und <code>execute_luau</code> der KI laufen nur in deinem eigenen Place
 </li><li>
-Die „HOMECRAFT テスト-&lt;Name&gt;“ der anderen kannst du öffnen, fass sie aber nicht an.
+Wenn du versehentlich einen anderen Place öffnest: ohne Speichern schließen und in #gm schreiben
 </li><li>
-Wenn du im gemeinsamen Test-Place etwas änderst (das läuft nicht über Pull Requests), schreib in Discord in #gm, was du geändert hast.
-</li><li>
-Wenn du Testobjekte in den gemeinsamen Test-Place legst, beginne ihren Namen mit <code>_</code> (sie werden beim Release automatisch entfernt; <code>docs/contributing/release.md</code>).
-</li><li>
-Der Speicher (DataStore) ist pro Spiel getrennt. Wenn du in deinem Place Geld oder Gegenstände vermehrst, hat das keine Folgen für andere oder das Live-Spiel.
+Der Speicher (DataStore) ist pro Spiel getrennt. Wenn du in deinem Place Geld oder Gegenstände vermehrst, hat das keine Folgen für andere oder das Live-Spiel
 </li></ul>
 </section>
 <section id="s4">
-<h2>4. So arbeitest du mit Claude</h2>
-<p>Claude liest vor der Arbeit <code>CLAUDE.md</code> (die verbindlichen Regeln des Projekts) und <code>docs/HANDOFF.md</code> (den aktuellen Stand). In <code>CLAUDE.md</code> steht auch, was gilt, wenn nicht Murakami, sondern du mit Claude arbeitest. Du kannst in deiner Sprache schreiben (Deutsch, Japanisch usw.). Code-Kommentare und Dokumente schreibt Claude auf Japanisch.</p>
+<h2>4. So arbeitest du mit der KI</h2>
+<p>Die KI liest vor der Arbeit <code>CLAUDE.md</code> (die verbindlichen Regeln des Projekts; trotz des Namens gelten sie für jede KI), <code>docs/HANDOFF.md</code> (den aktuellen Stand) und <code>memory/</code> (Murakamis Vorlieben). In <code>CLAUDE.md</code> steht auch, was gilt, wenn nicht Murakami, sondern du mit der KI arbeitest. Du kannst in deiner Sprache schreiben (Deutsch, Japanisch usw.). Code-Kommentare und Dokumente schreibt die KI auf Japanisch.</p>
 <h3>Ablauf</h3>
 <ol><li>
-<strong>Im Debattenmodus den Inhalt schärfen</strong>: Erzähl Claude, was du bauen willst, und sag „Debattenmodus“ (japanisch „ディベートモード“). Claude sagt klar, ob es zustimmt oder nicht, und zeigt Lücken auf: Logik, Belege, Vollständigkeit, Spieler, Technik, Geld, Aufwand, Risiken. Wenn der Inhalt steht: „Debatte beenden“ (japanisch „ディベート終わり“).
+<strong>Im Debattenmodus den Inhalt schärfen</strong>: Erzähl der KI, was du bauen willst, und sag „Debattenmodus“ (japanisch „ディベートモード“). Die KI sagt klar, ob sie zustimmt oder nicht, und zeigt Lücken auf: Logik, Belege, Vollständigkeit, Spieler, Technik, Geld, Aufwand, Risiken. Wenn der Inhalt steht: „Debatte beenden“ (japanisch „ディベート終わり“).
 </li><li>
-<strong>Das Abschlusskriterium festlegen</strong>: Vor der Arbeit fragt Claude „Bitte lege das Abschlusskriterium fest“. Normalerweise legst du es selbst fest. Mit „Zeig mir einen Entwurf“ (japanisch „たたき台を示して“) schlägt Claude einen vor. Claude wiederholt das Kriterium zu Beginn in einer Zeile und berichtet am Ende daran gemessen.
+<strong>Das Abschlusskriterium festlegen</strong>: Vor der Arbeit fragt die KI „Bitte lege das Abschlusskriterium fest“. Normalerweise legst du es selbst fest. Mit „Zeig mir einen Entwurf“ (japanisch „たたき台を示して“) schlägt die KI einen vor. Die KI wiederholt das Kriterium zu Beginn in einer Zeile und berichtet am Ende daran gemessen.
 </li><li>
 <strong>Den Entwicklungsmodus wählen</strong>:
 <ul><li>
-<strong>① Schleifenmodus</strong>: Für jede Funktion Tests schreiben; Claude prüft mit Play in Studio (mit Screenshots). Für neue Systeme.
+<strong>① Schleifenmodus</strong>: Für jede Funktion Tests schreiben; die KI prüft mit Play in Studio (mit Screenshots). Für neue Systeme.
 </li><li>
-<strong>② Modus „Mensch prüft“</strong>: Bei kleinen Änderungen (Texte, Farben, Zahlen) prüft Claude nur, ob es kompiliert; du schaust selbst.
+<strong>② Modus „Mensch prüft“</strong>: Bei kleinen Änderungen (Texte, Farben, Zahlen) prüft die KI nur, ob es kompiliert; du schaust selbst.
 </li></ul>
 </li><li>
 <strong>Mit TDD bauen (Tests zuerst)</strong>: Regeln (Preise, Plätze, Rezepte, Treffer usw.) kommen in ein ModuleScript. <strong>Schreib zuerst die Tests</strong> in <code>tests/</code>, dann den Inhalt. Tests berühren nie den echten Speicher, sondern prüfen mit einer Attrappe im Speicher.
 </li><li>
-<strong>Alle Tests laufen lassen</strong>: Die Tests aus <code>tests/</code> landen über Rojo in Studio unter <code>ServerStorage.HomecraftTests</code>. Sag Claude „Lass alle Tests laufen“. (Auf GitHub laufen keine Tests automatisch; sie laufen in deinem Studio.)
+<strong>Alle Tests laufen lassen</strong>: Die Tests aus <code>tests/</code> landen über Rojo in Studio unter <code>ServerStorage.HomecraftTests</code>. Sag der KI „Lass alle Tests laufen“. (Auf GitHub laufen keine Tests automatisch; sie laufen in deinem Studio.)
 </li><li>
 <strong>Pull Request stellen</strong> (siehe 6.)
 </li></ol>
@@ -147,7 +164,9 @@ Geheimnisse (API-Schlüssel usw.) kommen nicht ins Repository.
 </li></ul>
 <h3>3D, Animationen, Bilder, Sound</h3>
 <ul><li>
-Die genaue Anleitung steht in <code>docs/contributing/assets.md</code> (du kannst Claude sagen: „Füge … nach assets.md hinzu“). Die Regeln stehen in Entscheidung 0152.
+<strong>Drei Schritte brauchen das OK von Murakami: das Aussehen in 2D, das Aussehen in 3D und das Hochladen zu Roblox.</strong> Halte dort an und schreib „wartet auf Murakami“ („村上の確かめ待ち“) in einen Pull-Request-Entwurf oder ein Issue. Die Schritte je Art stehen in <code>docs/assets/README.md</code>
+</li><li>
+Die genaue Anleitung steht in <code>docs/contributing/assets.md</code> (du kannst der KI sagen: „Füge … nach assets.md hinzu“). Die Regeln stehen in Entscheidung 0152.
 </li><li>
 Dateien in der Form, in der sie zu Roblox hochgeladen werden (.glb, .rbxmx mit KeyframeSequence, .png, .wav usw.), kommen nach <code>assets/</code>. Sie landen in <strong>Git LFS</strong> (Regeln in <code>.gitattributes</code>; vorher einmal <code>git lfs install</code>). Arbeitsdateien (.blend usw.) kommen nach <code>art/</code>.
 </li><li>
@@ -161,8 +180,8 @@ Bilder und 3D lassen sich nicht mergen. Bearbeitet nicht zu zweit dieselbe Datei
 </li></ul>
 </section>
 <section id="s5">
-<h2>5. Dokumente, die Claude benutzt</h2>
-<div class="table-wrap"><table><thead><tr><th>Dokument</th><th>Inhalt</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>Die verbindlichen Regeln: Aufbau, Arbeitsregeln, Regeln für Ereignisse, Regeln je Arbeitsart</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>Aktueller Stand und offene Punkte (Gesamtübersicht). Nur Murakamis Claude ändert sie</td></tr><tr><td><code>docs/notes/&lt;Art&gt;.md</code></td><td>Stand und offene Punkte je Arbeitsart (direction, modeling, motion, debug, ui, map)</td></tr><tr><td><code>docs/decisions/</code></td><td>Getroffene Entscheidungen (nummeriert, ab 0050)</td></tr><tr><td><code>src/</code></td><td>Quelle des Codes (gleiche Struktur wie in Rojo)</td></tr><tr><td><code>tests/</code></td><td>Tests (<code>&lt;Name&gt;.test.luau</code>)</td></tr><tr><td><code>web/</code></td><td>Webseite für Spieler. Daraus entsteht auch das Spielanleitung-Fenster</td></tr><tr><td><code>docs/member/</code></td><td>Unterlagen für Testspieler, GMs und Contributors (Quelle für die HTML-Seiten)</td></tr><tr><td>Issues (GitHub)</td><td>Liste der Aufgaben und Fehler. Reihenfolge nach Entscheidung 0123</td></tr></tbody></table></div>
+<h2>5. Dokumente, die die KI benutzt</h2>
+<div class="table-wrap"><table><thead><tr><th>Dokument</th><th>Inhalt</th></tr></thead><tbody><tr><td><code>AGENTS.md</code>, <code>GEMINI.md</code></td><td>Eingang für andere KIs als Claude Code. Sie führen zu <code>CLAUDE.md</code></td></tr><tr><td><code>CLAUDE.md</code></td><td>Die verbindlichen Regeln: Aufbau, Arbeitsregeln, Regeln für Ereignisse, Regeln je Arbeitsart</td></tr><tr><td><code>docs/HANDOFF.md</code></td><td>Aktueller Stand und offene Punkte (Gesamtübersicht). Nur Murakamis Claude ändert sie</td></tr><tr><td><code>docs/notes/&lt;Art&gt;.md</code></td><td>Stand und offene Punkte je Arbeitsart (direction, modeling, motion, debug, ui, map)</td></tr><tr><td><code>docs/assets/</code></td><td>Regeln und Schritte für Assets nach Art (Essen, Pflanzen, Waffen, Rüstung, Materialien, Bauteile, Möbel usw.). Nur auf Japanisch</td></tr><tr><td><code>docs/decisions/</code></td><td>Getroffene Entscheidungen (nummeriert, ab 0050)</td></tr><tr><td><code>src/</code></td><td>Quelle des Codes (gleiche Struktur wie in Rojo)</td></tr><tr><td><code>tests/</code></td><td>Tests (<code>&lt;Name&gt;.test.luau</code>)</td></tr><tr><td><code>web/</code></td><td>Webseite für Spieler. Daraus entsteht auch das Spielanleitung-Fenster</td></tr><tr><td><code>docs/member/</code></td><td>Unterlagen für Testspieler, GMs und Contributors (Quelle für die HTML-Seiten)</td></tr><tr><td>Issues (GitHub)</td><td>Liste der Aufgaben und Fehler. Reihenfolge nach Entscheidung 0123</td></tr></tbody></table></div>
 </section>
 <section id="s6">
 <h2>6. So stellst du einen Pull Request</h2>
@@ -171,7 +190,7 @@ Leg einen Branch vom neuesten main an: <code>git fetch upstream</code> → <code
 </li><li>
 Bau es und lass alle Tests laufen.
 </li><li>
-Schreib ans Ende der Betreffzeile des Commits <code>[claude] &lt;dein GitHub-Name&gt;</code> (z. B. <code>釣りのエサを足す [claude] lena-dev</code>).
+Schreib ans Ende der Betreffzeile des Commits <code>[&lt;die benutzte KI&gt;] &lt;dein GitHub-Name&gt;</code> (z. B. <code>釣りのエサを足す [codex] lena-dev</code>; <code>[claude]</code>, <code>[cursor]</code>, <code>[gemini]</code> usw. Ohne KI nur deinen Namen).
 </li><li>
 Stell den Pull Request auf main von <code>homecraft-dev-team/homecraft-roblox</code>. Füll die Vorlage aus (Abschlusskriterium, Testergebnis, Webseite, Regeln für Ereignisse, 3D/Sound). Bei 3D, Animationen, Bildern oder Sound: trag ein, was hochgeladen werden soll, und schalte [Allow edits by maintainers] ein (<code>docs/contributing/assets.md</code>).
 </li><li>
@@ -186,7 +205,7 @@ Murakami prüft und mergt → es kommt ins Testspiel → Murakami und die GMs pr
 </section>
 <section id="s8">
 <h2>8. Bilder und 3D erzeugen (mit Grafikkarte)</h2>
-<p>Gib Claude <code>docs/contributing/comfyui-setup.md</code>, dann richtet Claude ComfyUI ein. Danach kann Claude mit den Skripten in <code>tools/comfyui/</code> Bilder per Sprache bearbeiten (Qwen-Image-Edit) und aus einem Bild ein 3D-Modell machen (TRELLIS.2). Hassaku XL und MiniMax H3 werden nicht benutzt.</p>
+<p>Gib der KI <code>docs/contributing/comfyui-setup.md</code>, dann richtet sie ComfyUI ein. Danach kann die KI mit den Skripten in <code>tools/comfyui/</code> Bilder per Sprache bearbeiten (Qwen-Image-Edit) und aus einem Bild ein 3D-Modell machen (TRELLIS.2). Hassaku XL und MiniMax H3 werden nicht benutzt.</p>
 </section></main>
 </div>
 <script src="js/ui.js"></script>
