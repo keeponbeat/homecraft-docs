@@ -81,7 +81,10 @@ const T = {
   en: { models: '3D models', find: 'Search by name', hint: 'Drag to rotate · wheel to zoom · right-drag to move · middle button to re-center · drop a .glb here (with its .wav sounds) to view it', light: 'Light', rot: 'Auto-rotate', wire: 'Wireframe', dark: 'Dark background', reset: 'Reset view', anim: 'Animation', play: 'Play', loop: 'Loop', sound: 'Sound', tris: 'triangles', lfs: 'The file content is not here yet. Run git lfs pull', fail: 'Could not open', down: 'The viewer server has stopped.\nRun python tools/viewer/serve.py again. This page reconnects by itself.', dropped: 'local file', open: 'Open', empty: 'Drop a .glb here, or choose one with “Open”.\nThe file is opened only inside this browser. It is not sent anywhere.' },
   de: { models: '3D-Modelle', find: 'Nach Namen suchen', hint: 'Ziehen zum Drehen · Mausrad zum Zoomen · rechts ziehen zum Verschieben · mittlere Taste zentriert · .glb (mit den .wav-Sounds) hier ablegen, um es anzusehen', light: 'Licht', rot: 'Automatisch drehen', wire: 'Drahtgitter', dark: 'Dunkler Hintergrund', reset: 'Ansicht zurücksetzen', anim: 'Animation', play: 'Abspielen', loop: 'Wiederholen', sound: 'Ton', tris: 'Dreiecke', lfs: 'Der Inhalt fehlt noch. Führ git lfs pull aus', fail: 'Konnte nicht geöffnet werden', down: 'Der Server des Viewers läuft nicht mehr.\nStarte python tools/viewer/serve.py noch einmal. Diese Seite verbindet sich dann von selbst.', dropped: 'lokale Datei', open: 'Öffnen', empty: 'Leg eine .glb hier ab oder wähl sie mit „Öffnen“.\nDie Datei wird nur in diesem Browser geöffnet und nirgendwohin gesendet.' },
 };
-const lang = [params.get('lang'), (navigator.language || '').slice(0, 2), 'en'].find(l => T[l]);
+// 公開サイトでは、書類のページで選んだ言葉（wc-lang）に合わせる
+let chosen = null;
+try { chosen = localStorage.getItem('wc-lang'); } catch (e) { /* 使えなくてもよい */ }
+const lang = [params.get('lang'), chosen, (navigator.language || '').slice(0, 2), 'en'].find(l => T[l]);
 const t = T[lang];
 document.documentElement.lang = lang;
 document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });

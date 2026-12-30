@@ -26,6 +26,8 @@ window.HC_UI = {
   "contrib_s": "コントリビューター兼 GM の入り方と、AI と一緒に作る進め方（使う AI は自由）",
   "assets_t": "アセットの作り方（種類別）",
   "assets_s": "料理・植物・武器・防具・材料・建材・家具などを作るときの、守ることと手順",
+  "viewer_t": "3D モデルビューアー",
+  "viewer_s": "ゲームのおもな 3D を、ブラウザーで回して見る。手元の .glb も開けます",
   "worlddb_t": "HOMECRAFT ワールドデータベース",
   "worlddb_s": "国・ダンジョン・街・街の名所・フィールドパーツの案を、言葉と雰囲気の絵で集めたもの",
   "tab_world": "国",
@@ -35,7 +37,7 @@ window.HC_UI = {
   "tab_architecture": "建築",
   "theme": "テーマ",
   "theme_all": "すべて",
-  "tab_dungeons": "ダンジョン"
+  "tab_dungeons": "ダンジョン",
  },
  "en": {
   "langName": "English",
@@ -62,6 +64,8 @@ window.HC_UI = {
   "contrib_s": "How to join as a contributor and GM, and how to build the game with the AI of your choice",
   "assets_t": "Making assets, by type",
   "assets_s": "Rules and steps for making food, plants, weapons, armor, materials, building parts, furniture and more",
+  "viewer_t": "3D model viewer",
+  "viewer_s": "Turn the main 3D models of the game around in your browser. You can open your own .glb too",
   "worlddb_t": "HOMECRAFT World Database",
   "worlddb_s": "Ideas for countries, dungeons, towns, town landmarks and field parts, in words and mood pictures",
   "tab_world": "Countries",
@@ -71,7 +75,7 @@ window.HC_UI = {
   "tab_architecture": "Architecture",
   "theme": "Theme",
   "theme_all": "All",
-  "tab_dungeons": "Dungeons"
+  "tab_dungeons": "Dungeons",
  },
  "es": {
   "langName": "Español",
@@ -98,6 +102,8 @@ window.HC_UI = {
   "contrib_s": "Cómo unirse como colaborador y GM, y cómo crear el juego con la IA que prefieras",
   "assets_t": "Cómo crear recursos, por tipo",
   "assets_s": "Reglas y pasos para crear comida, plantas, armas, armaduras, materiales, piezas de construcción, muebles y más",
+  "viewer_t": "Visor de modelos 3D",
+  "viewer_s": "Gira en el navegador los principales modelos 3D del juego. También puedes abrir tus propios .glb",
   "worlddb_t": "Base de datos del mundo de HOMECRAFT",
   "worlddb_s": "Ideas de países, mazmorras, ciudades, lugares emblemáticos y piezas de campo, con textos e imágenes de ambiente",
   "tab_world": "Países",
@@ -107,7 +113,7 @@ window.HC_UI = {
   "tab_architecture": "Arquitectura",
   "theme": "Tema",
   "theme_all": "Todos",
-  "tab_dungeons": "Mazmorras"
+  "tab_dungeons": "Mazmorras",
  },
  "pt": {
   "langName": "Português",
@@ -134,6 +140,8 @@ window.HC_UI = {
   "contrib_s": "Como entrar como colaborador e GM, e como criar o jogo com a IA que você preferir",
   "assets_t": "Como criar recursos, por tipo",
   "assets_s": "Regras e passos para criar comida, plantas, armas, armaduras, materiais, peças de construção, móveis e mais",
+  "viewer_t": "Visualizador de modelos 3D",
+  "viewer_s": "Gire no navegador os principais modelos 3D do jogo. Você também pode abrir seus próprios .glb",
   "worlddb_t": "Banco de dados do mundo de HOMECRAFT",
   "worlddb_s": "Ideias de países, masmorras, cidades, pontos marcantes e peças de campo, com textos e imagens de clima",
   "tab_world": "Países",
@@ -143,7 +151,7 @@ window.HC_UI = {
   "tab_architecture": "Arquitetura",
   "theme": "Tema",
   "theme_all": "Todos",
-  "tab_dungeons": "Masmorras"
+  "tab_dungeons": "Masmorras",
  },
  "id": {
   "langName": "Bahasa Indonesia",
@@ -170,6 +178,8 @@ window.HC_UI = {
   "contrib_s": "Cara bergabung sebagai kontributor dan GM, dan cara membuat game bersama AI pilihanmu",
   "assets_t": "Membuat aset, menurut jenis",
   "assets_s": "Aturan dan langkah membuat makanan, tanaman, senjata, zirah, bahan, bagian bangunan, perabot, dan lainnya",
+  "viewer_t": "Penampil model 3D",
+  "viewer_s": "Putar model 3D utama game ini di browser. Kamu juga bisa membuka file .glb milikmu",
   "worlddb_t": "Basis Data Dunia HOMECRAFT",
   "worlddb_s": "Ide negara, dungeon, kota, landmark kota, dan bagian lapangan, dengan teks dan gambar suasana",
   "tab_world": "Negara",
@@ -179,7 +189,7 @@ window.HC_UI = {
   "tab_architecture": "Arsitektur",
   "theme": "Tema",
   "theme_all": "Semua",
-  "tab_dungeons": "Dungeon"
+  "tab_dungeons": "Dungeon",
  },
  "fr": {
   "langName": "Français",
@@ -206,6 +216,8 @@ window.HC_UI = {
   "contrib_s": "Rejoindre l'équipe comme contributeur et GM, et créer le jeu avec l'IA de votre choix",
   "assets_t": "Créer des ressources, par type",
   "assets_s": "Règles et étapes pour créer nourriture, plantes, armes, armures, matériaux, éléments de construction, meubles, etc.",
+  "viewer_t": "Visionneuse de modèles 3D",
+  "viewer_s": "Faites tourner les principaux modèles 3D du jeu dans le navigateur. Vous pouvez aussi ouvrir vos propres .glb",
   "worlddb_t": "Base de données du monde HOMECRAFT",
   "worlddb_s": "Idées de pays, de donjons, de villes, de monuments et d'éléments de terrain, en textes et images d'ambiance",
   "tab_world": "Pays",
@@ -215,7 +227,7 @@ window.HC_UI = {
   "tab_architecture": "Architecture",
   "theme": "Thème",
   "theme_all": "Tous",
-  "tab_dungeons": "Donjons"
+  "tab_dungeons": "Donjons",
  },
  "de": {
   "langName": "Deutsch",
@@ -242,6 +254,8 @@ window.HC_UI = {
   "contrib_s": "Wie du als Contributor und GM ins Team kommst und mit einer KI deiner Wahl entwickelst",
   "assets_t": "Assets erstellen, nach Art",
   "assets_s": "Regeln und Schritte für Essen, Pflanzen, Waffen, Rüstung, Materialien, Bauteile, Möbel und mehr",
+  "viewer_t": "3D-Modell-Viewer",
+  "viewer_s": "Die wichtigsten 3D-Modelle des Spiels im Browser drehen und ansehen. Eigene .glb-Dateien gehen auch",
   "worlddb_t": "HOMECRAFT – Welt-Datenbank",
   "worlddb_s": "Entwürfe für Länder, Dungeons, Städte, Sehenswürdigkeiten und Feldteile, mit Texten und Stimmungsbildern",
   "tab_world": "Länder",
@@ -251,7 +265,7 @@ window.HC_UI = {
   "tab_architecture": "Bauwerke",
   "theme": "Thema",
   "theme_all": "Alle",
-  "tab_dungeons": "Dungeons"
+  "tab_dungeons": "Dungeons",
  },
  "ru": {
   "langName": "Русский",
@@ -278,6 +292,8 @@ window.HC_UI = {
   "contrib_s": "Как присоединиться как участник и GM и как делать игру вместе с ИИ на ваш выбор",
   "assets_t": "Создание ассетов по видам",
   "assets_s": "Правила и шаги: еда, растения, оружие, доспехи, материалы, строительные детали, мебель и другое",
+  "viewer_t": "Просмотр 3D-моделей",
+  "viewer_s": "Основные 3D-модели игры можно вращать прямо в браузере. Можно открыть и свой файл .glb",
   "worlddb_t": "База данных мира HOMECRAFT",
   "worlddb_s": "Идеи стран, подземелий, городов, достопримечательностей и полевых частей — тексты и атмосферные картинки",
   "tab_world": "Страны",
@@ -287,7 +303,7 @@ window.HC_UI = {
   "tab_architecture": "Архитектура",
   "theme": "Тема",
   "theme_all": "Все",
-  "tab_dungeons": "Подземелья"
+  "tab_dungeons": "Подземелья",
  },
  "ko": {
   "langName": "한국어",
@@ -314,6 +330,8 @@ window.HC_UI = {
   "contrib_s": "컨트리뷰터 겸 GM으로 들어오는 방법과 원하는 AI와 함께 만드는 방법",
   "assets_t": "에셋 만드는 법(종류별)",
   "assets_s": "음식·식물·무기·방어구·재료·건축 자재·가구 등을 만들 때 지킬 점과 순서",
+  "viewer_t": "3D 모델 뷰어",
+  "viewer_s": "게임의 주요 3D 모델을 브라우저에서 돌려 볼 수 있습니다. 내 .glb 파일도 열 수 있습니다",
   "worlddb_t": "HOMECRAFT 월드 데이터베이스",
   "worlddb_s": "나라・던전・도시・도시의 명소・필드 파츠 아이디어를 글과 분위기 그림으로 모은 것",
   "tab_world": "나라",
@@ -323,7 +341,7 @@ window.HC_UI = {
   "tab_architecture": "건축",
   "theme": "테마",
   "theme_all": "전체",
-  "tab_dungeons": "던전"
+  "tab_dungeons": "던전",
  },
  "th": {
   "langName": "ไทย",
@@ -350,6 +368,8 @@ window.HC_UI = {
   "contrib_s": "วิธีเข้าร่วมเป็นผู้ร่วมพัฒนาและ GM และการสร้างเกมร่วมกับ AI ที่คุณเลือก",
   "assets_t": "วิธีสร้างแอสเซ็ต แยกตามประเภท",
   "assets_s": "ข้อควรปฏิบัติและขั้นตอนในการสร้างอาหาร พืช อาวุธ ชุดเกราะ วัสดุ ชิ้นส่วนก่อสร้าง เฟอร์นิเจอร์ และอื่นๆ",
+  "viewer_t": "โปรแกรมดูโมเดล 3D",
+  "viewer_s": "หมุนดูโมเดล 3D หลักของเกมในเบราว์เซอร์ และเปิดไฟล์ .glb ของคุณเองได้ด้วย",
   "worlddb_t": "ฐานข้อมูลโลก HOMECRAFT",
   "worlddb_s": "ไอเดียของประเทศ ดันเจียน เมือง สถานที่สำคัญในเมือง และชิ้นส่วนภาคสนาม ด้วยข้อความและภาพบรรยากาศ",
   "tab_world": "ประเทศ",
@@ -359,7 +379,7 @@ window.HC_UI = {
   "tab_architecture": "สถาปัตยกรรม",
   "theme": "ธีม",
   "theme_all": "ทั้งหมด",
-  "tab_dungeons": "ดันเจียน"
+  "tab_dungeons": "ดันเจียน",
  },
  "vi": {
   "langName": "Tiếng Việt",
@@ -386,6 +406,8 @@ window.HC_UI = {
   "contrib_s": "Cách tham gia với vai trò người đóng góp và GM, và cách làm game cùng AI bạn chọn",
   "assets_t": "Cách làm tài nguyên, theo loại",
   "assets_s": "Quy tắc và các bước làm món ăn, cây cối, vũ khí, giáp, nguyên liệu, vật liệu xây dựng, nội thất và hơn thế",
+  "viewer_t": "Trình xem mô hình 3D",
+  "viewer_s": "Xoay và xem các mô hình 3D chính của trò chơi ngay trong trình duyệt. Bạn cũng có thể mở tệp .glb của mình",
   "worlddb_t": "Cơ sở dữ liệu thế giới HOMECRAFT",
   "worlddb_s": "Ý tưởng về quốc gia, hầm ngục, thị trấn, danh thắng trong thị trấn và mảnh địa hình, bằng chữ và tranh không khí",
   "tab_world": "Quốc gia",
@@ -395,7 +417,7 @@ window.HC_UI = {
   "tab_architecture": "Kiến trúc",
   "theme": "Chủ đề",
   "theme_all": "Tất cả",
-  "tab_dungeons": "Hầm ngục"
+  "tab_dungeons": "Hầm ngục",
  },
  "zh-Hans": {
   "langName": "简体中文",
@@ -422,6 +444,8 @@ window.HC_UI = {
   "contrib_s": "以贡献者兼 GM 加入的方法，以及与自选的 AI 一起开发的方式",
   "assets_t": "素材制作方法（按种类）",
   "assets_s": "制作料理、植物、武器、防具、材料、建材、家具等时要遵守的事项与步骤",
+  "viewer_t": "3D 模型查看器",
+  "viewer_s": "在浏览器中旋转查看游戏的主要 3D 模型，也可以打开自己的 .glb",
   "worlddb_t": "HOMECRAFT 世界数据库",
   "worlddb_s": "用文字和氛围图收集的国家、地下城、城镇、城镇名胜和野外部件的方案",
   "tab_world": "国家",
@@ -431,7 +455,7 @@ window.HC_UI = {
   "tab_architecture": "建筑",
   "theme": "主题",
   "theme_all": "全部",
-  "tab_dungeons": "地下城"
+  "tab_dungeons": "地下城",
  },
  "zh-Hant": {
   "langName": "繁體中文",
@@ -458,6 +482,8 @@ window.HC_UI = {
   "contrib_s": "以貢獻者兼 GM 加入的方法，以及與自選的 AI 一起開發的方式",
   "assets_t": "素材製作方法（按種類）",
   "assets_s": "製作料理、植物、武器、防具、材料、建材、家具等時要遵守的事項與步驟",
+  "viewer_t": "3D 模型檢視器",
+  "viewer_s": "在瀏覽器中旋轉檢視遊戲的主要 3D 模型，也可以開啟自己的 .glb",
   "worlddb_t": "HOMECRAFT 世界資料庫",
   "worlddb_s": "以文字與氛圍圖收集的國家、地下城、城鎮、城鎮名勝與野外部件的方案",
   "tab_world": "國家",
@@ -467,6 +493,6 @@ window.HC_UI = {
   "tab_architecture": "建築",
   "theme": "主題",
   "theme_all": "全部",
-  "tab_dungeons": "地下城"
+  "tab_dungeons": "地下城",
  }
 };
