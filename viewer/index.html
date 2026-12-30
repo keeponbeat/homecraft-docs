@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOMECRAFT 3D</title>
-<!-- 配る用のビューアー（tools/viewer/README.md）。serve.py で開くと assets/meshes の一覧が出る。公開サイト（viewer/）には一覧がなく、手元の .glb を開いて見る -->
+<!-- 配る用のビューアー（tools/viewer/README.md）。serve.py で開くと assets/meshes の一覧が出る。公開サイト（viewer/）の一覧は publish_models.py が作る -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <style>
   :root { --bg: #f4f4f2; --panel: #ffffff; --line: #ddd; --text: #222; --sub: #777; --accent: #2a6df4; }
@@ -41,7 +41,7 @@
   .anim select, .anim button { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
   .anim button { cursor: pointer; }
   .anim button.on { border-color: var(--accent); color: var(--accent); }
-  @media (max-width: 600px) { body { flex-direction: column; } aside { width: auto; height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 600px) { body { flex-direction: column; } aside { width: auto; height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); } .hint { display: none; } #title { right: 12px; } }
 </style>
 </head>
 <body>
@@ -122,6 +122,9 @@ async function checkServer() {
   return false;
 }
 
+// 品物の名前（一覧にあるときだけ。画面の言葉で）
+const label = e => e.label?.[lang] || e.label?.en || e.name;
+
 function show(e) {
   current = e;
   if (!waiting) notice('');
@@ -131,10 +134,11 @@ function show(e) {
   history.replaceState(null, '', '?' + q);
   dropped = {};
   stopSounds();
-  info = `${e.folder}/${e.name}.glb　${e.mb}MB　${e.created}`;
+  info = `${label(e)}　${e.folder}/${e.name}.glb　${e.mb}MB　${e.created}`;
   if (e.pointer) { mv.removeAttribute('src'); notice(t.lfs); setTitle(null); return; }
   // 同じ名前の GLB を作り直すと、ブラウザーが前のを覚えていて古いまま出るので、作った時刻を付けて読み直させる
-  mv.src = e.glb + '?v=' + encodeURIComponent(e.created) + '&n=' + Date.now();
+  // 公開サイトの物（size がある）は、大きさが変わるまで同じ物を使い回す
+  mv.src = e.glb + (e.size ? '?v=' + e.size : '?v=' + encodeURIComponent(e.created) + '&n=' + Date.now());
   setTitle(null);
 }
 
@@ -180,8 +184,8 @@ fetch('models.json?' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [
     el.dataset.glb = e.glb;
     const box = document.createElement('div');
     const small = document.createElement('small');
-    box.textContent = e.name;
-    small.textContent = `${e.folder} ・ ${e.mb}MB`;
+    box.textContent = label(e);
+    small.textContent = `${e.label ? e.name + ' ・ ' : ''}${e.folder} ・ ${e.mb}MB`;
     box.append(small);
     el.append(box);
     el.onclick = () => show(e);
